@@ -1,0 +1,114 @@
+#version 330 core
+
+// Task 5: declare "in" variables for the world-space position and normal,
+//         received post-interpolation from the vertex shader
+
+in vec3 worldPos;
+in vec3 worldNormal;
+
+// Task 10: declare an out vec4 for your output color
+out vec4 fragColor;
+
+// Task 12: declare relevant uniform(s) here, for ambient lighting
+uniform float k_a;
+
+// Task 13: declare relevant uniform(s) here, for diffuse lighting
+uniform float k_d;
+
+// Task 14: declare relevant uniform(s) here, for specular lighting
+uniform float k_s;
+uniform vec3 camPos;
+
+// material
+uniform vec3 cAmbient;
+uniform vec3 cDiffuse;
+uniform vec3 cSpecular;
+uniform float shininess;
+
+// light struct
+struct Light {
+    int type;
+    vec3 color;
+    vec3 pos;
+    vec3 dir;
+    vec3 att;
+    float angle;
+    float penumbra;
+};
+
+uniform Light lights[8];
+uniform int numLights;
+
+// genertaed with Claude (start)
+float calcAttenuation(Light light, float d) {
+    vec3 f = light.att;
+    return min(1.0, 1.0 / (f.x + f.y * d + f.z * d * d));
+}
+// generated with Claude (end)
+
+// using falloff from Raytrace
+float spotFalloff(Light light, vec3 L) {
+    float x = acos(clamp(dot(normalize(-L), normalize(light.dir)), -1.0, 1.0));
+    float outer = light.angle;
+    float inner = light.angle - light.penumbra;
+
+    if (x <= inner) return 1.0;
+    if (x >= outer) return 0.0;
+    float t = (x - inner) / (outer - inner);
+    return 1.0 - (-2.0 * t * t * t + 3.0 * t * t);
+}
+
+void main() {
+    vec3 N = normalize(worldNormal);
+    vec3 camNorm = normalize(camPos - worldPos);
+
+    // add ambient component to output color
+    vec3 color = vec3(k_a*cAmbient);
+
+    // for each light
+    for (int i = 0; i < numLights; i++) {
+        Light light = lights[i];
+        float intensity = 1.0;
+        vec3 lightVec = light.pos - worldPos;
+        float lightLength = length(lightVec);
+        vec3 L;
+
+        switch(light.type) {
+        case 0:
+            // point light
+            L = normalize(lightVec);
+            intensity = calcAttenuation(light, lightLength);
+            break;
+        case 1:
+            L = normalize(-light.dir);
+            break;
+        case 2:
+            // spot lgiht
+            L = normalize(lightVec);
+            intensity = calcAttenuation(light, lightLength) * spotFalloff(light, L);
+            break;
+        default:
+            continue;
+        }
+
+        // add diffuse component to output color
+        float NL = clamp(dot(N, L), 0.0, 1.0);
+        vec3 diffIntensity = k_d * NL * cDiffuse;
+
+        // add specular component to output color
+
+        vec3 R = 2.0 * dot(N, L) * N - L; // generated with Claude
+
+        float specIntensity = clamp(dot(R, camNorm), 0.0, 1.0);
+        float reflIntensity = 0.0;
+
+        // generated with Claude
+        if (specIntensity > 0.0 && NL > 0.0) {
+            reflIntensity = k_s * pow(specIntensity, shininess);
+        }
+        // generated with Claude
+        color += intensity * light.color * (diffIntensity + reflIntensity * cSpecular);
+    }
+
+    fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
