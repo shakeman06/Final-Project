@@ -18,7 +18,7 @@ class ParticleGenerator {
 public:
     void initialize(unsigned int maxParticles);
     void update(float dt, int newParticles, float lifespan, glm::vec3 emitterPos);
-    void draw(GLuint shader) const;
+    void paint(GLuint shader) const;
     void finish();
 
 private:

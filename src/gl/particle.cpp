@@ -10,11 +10,24 @@ static float randRange(float min, float max) {
 // generated with Claude (end)
 
 void ParticleGenerator::initialize(unsigned int maxParticles) {
-    unsigned int nr_particles = 500;
-    std::vector<Particle> particles;
+    m_particles.assign(maxParticles, Particle());   // all start dead (life = 0)
 
-    for (unsigned int i = 0; i < nr_particles; ++i)
-        particles.push_back(Particle());
+    // one quad = 2 triangles, corners from -0.5 to 0.5 (counter-clockwise)
+    float quad[] = {
+        -0.5f, -0.5f,   0.5f, -0.5f,   0.5f,  0.5f,
+        -0.5f, -0.5f,   0.5f,  0.5f,  -0.5f,  0.5f
+    };
+
+    glGenVertexArrays(1, &m_vao);
+    glGenBuffers(1, &m_vbo);
+    glBindVertexArray(m_vao);
+    glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(quad), quad, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), (void*)0);
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
 }
 
 void ParticleGenerator::update(float dt, int newParticles, float life, glm::vec3 emitPos) {
@@ -37,7 +50,7 @@ void ParticleGenerator::update(float dt, int newParticles, float life, glm::vec3
     }
 }
 
-void ParticleGenerator::draw(GLuint shader) const {
+void ParticleGenerator::paint(GLuint shader) const {
     glUseProgram(shader);
 
     glBlendFunc(GL_SRC_ALPHA, GL_ONE);
@@ -94,9 +107,14 @@ unsigned int ParticleGenerator::firstUnusedParticle() {
 
 // Places a particle on the emitter sphere's surface with a fresh color, lifespan and velocity.
 void ParticleGenerator::respawnParticle(Particle &p, float life, glm::vec3 emitPos) {
-    float random = ((rand() % 100) - 50) / 10.0f;
+    //float random = ((rand() % 100) - 50) / 10.0f;
+
+    glm::vec3 dir(randRange(-1.f, 1.f), randRange(-1.f, 1.f), randRange(-1.f, 1.f));
     float rColor = 0.5f + ((rand() % 100) / 100.0f);
-    p.position = emitPos + random;
+
+    if (glm::length(dir) < 0.001f) dir = glm::vec3(0.f, 1.f, 0.f);   // avoid normalizing zero
+
+    p.position = emitPos + glm::normalize(dir) * 0.55f;            // sphere radius 0.5
     p.color = glm::vec4(rColor, rColor, rColor, 1.0f);
     p.life = 1.0f;
 

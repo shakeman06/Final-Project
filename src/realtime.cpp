@@ -37,6 +37,9 @@ void Realtime::finish() {
     m_meshes.finish();
     glDeleteProgram(m_shader);
 
+    m_particles.finish();
+    glDeleteProgram(m_particleShader);
+
     this->doneCurrent();
 }
 
@@ -67,10 +70,15 @@ void Realtime::initializeGL() {
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
 
     m_shader = ShaderLoader::createShaderProgram(":/resources/shaders/default.vert", ":/resources/shaders/default.frag");
+
+    m_particleShader = ShaderLoader::createShaderProgram(":/resources/shaders/particle.vert",
+                                                         ":/resources/shaders/particle.frag");
+
+    m_particles.initialize(5000);
 }
 
 void Realtime::paintGL() {
-    // Students: anything requiring OpenGL calls every frame should be done here
+    // default shader first
     // clear the screen here
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     // Bind the shader
@@ -93,6 +101,23 @@ void Realtime::paintGL() {
 
         m_meshes.paint(type);
     }
+
+    // particle shader
+    glUseProgram(m_particleShader);
+    ShaderSetter::setCamera(m_particleShader, camera.getViewMatrix(),
+                            camera.getProjectionMatrix(), glm::vec3(camera.getPosition()));
+
+    // blending shaders
+    // generated with Claude (start)
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+    glDepthMask(GL_FALSE);
+    // generated with Claude (end)
+
+    m_particles.paint(m_particleShader);
+
+    glDepthMask(GL_TRUE);
+    glDisable(GL_BLEND);
 
     glBindVertexArray(0);
     // Unbind the shader
@@ -118,6 +143,15 @@ void Realtime::sceneChanged() {
         return;
     }
     // generated with Claude
+
+    // temp emitter at first spehre in scene
+    m_emitterPos = glm::vec3(0.f);
+    for (const RenderShapeData &s : renderData.shapes) {
+        if (s.primitive.type == PrimitiveType::PRIMITIVE_SPHERE) {
+            m_emitterPos = glm::vec3(s.ctm[3]);   // translation = last column of the CTM
+            break;
+        }
+    }
 
     // set camera
     camera = Camera(renderData.cameraData, size().width(), size().height());
@@ -184,6 +218,8 @@ void Realtime::timerEvent(QTimerEvent *event) {
     int elapsedms   = m_elapsedTimer.elapsed();
     float deltaTime = elapsedms * 0.001f;
     m_elapsedTimer.restart();
+
+    m_particles.update(deltaTime, settings.density, settings.life, m_emitterPos);
 
     // Use deltaTime and m_keyMap here to move around
     float speed = 5.0f * deltaTime;
