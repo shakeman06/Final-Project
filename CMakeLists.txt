@@ -36,11 +36,13 @@ add_executable(${PROJECT_NAME}
     src/mainwindow.h
     src/realtime.h
     src/settings.h
+
     src/utils/scenedata.h
     src/utils/scenefilereader.h
     src/utils/sceneparser.h
     src/utils/shaderloader.h
     src/utils/aspectratiowidget/aspectratiowidget.hpp
+
     src/camera.h
     src/camera.cpp
 
@@ -50,14 +52,16 @@ add_executable(${PROJECT_NAME}
     src/shapes/Cube.cpp src/shapes/Cube.h
     src/shapes/Cylinder.cpp src/shapes/Cylinder.h
     src/shapes/Sphere.cpp src/shapes/Sphere.h
+
     src/gl/meshrenderer.h src/gl/meshrenderer.cpp
     src/gl/shapemesh.h src/gl/shapemesh.cpp
     src/shaderloader.h
     src/gl/shadersetter.h src/gl/shadersetter.cpp
-    src/particle.h
+
     resources/shaders/particle.frag
     resources/shaders/particle.vert
-    src/particle.cpp
+    src/gl/particle.h
+    src/gl/particle.cpp
 
 
 )

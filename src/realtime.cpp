@@ -8,6 +8,7 @@
 #include "camera.h"
 #include "shaderloader.h"
 #include "gl/shadersetter.h"
+#include "gl/particle.h"
 
 // ================== Rendering the Scene!
 
