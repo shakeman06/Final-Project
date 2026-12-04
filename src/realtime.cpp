@@ -134,9 +134,6 @@ void Realtime::resizeGL(int w, int h) {
 }
 
 void Realtime::sceneChanged() {
-    // parse scene
-    SceneParser::parse(settings.sceneFilePath, renderData);
-
     // generated with Claude
     if (!SceneParser::parse(settings.sceneFilePath, renderData)) {
         std::cerr << "Failed to load scene: " << settings.sceneFilePath << std::endl;

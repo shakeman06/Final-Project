@@ -62,6 +62,7 @@ add_executable(${PROJECT_NAME}
     resources/shaders/particle.vert
     src/gl/particle.h
     src/gl/particle.cpp
+    src/lsystempreset.h src/lsystempreset.cpp
 
 
 )
