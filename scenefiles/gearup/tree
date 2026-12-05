@@ -1,0 +1,6 @@
+    {
+      "name": "tree",
+      "translate": [0.0, -1.0, 0.0],
+      "scale": [2.5, 2.5, 2.5],
+      "primitives": [ { "type": "lsystem", "lsystem": "tree" } ]
+    }

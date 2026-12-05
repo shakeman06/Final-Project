@@ -15,6 +15,9 @@
 #include "camera.h"
 #include "gl/shapemesh.h"
 #include "gl/particle.h"
+#include "lsystem/lsystemoperation.h"
+#include "lsystem/lsystems.h"
+#include "lsystem/plantrenderer.h"
 
 class Realtime : public QOpenGLWidget
 {
@@ -57,10 +60,14 @@ private:
     Shapemesh m_meshes;
     GLuint m_particleShader = 0;
     ParticleGenerator m_particles;
-    glm::vec3 m_emitterPos{0.f};
 
     Camera camera;
     RenderData renderData;
 
     GLuint m_shader;
+
+    std::vector<PlantRenderer> m_plants;
+    void clearPlants();
+
+    void drawShapes(const std::vector<RenderShapeData> &shapes);
 };

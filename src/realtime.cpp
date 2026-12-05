@@ -9,6 +9,7 @@
 #include "shaderloader.h"
 #include "gl/shadersetter.h"
 #include "gl/particle.h"
+#include "lsystem/lsystemoperation.h"
 
 // ================== Rendering the Scene!
 
@@ -35,6 +36,8 @@ void Realtime::finish() {
 
     // Students: anything requiring OpenGL calls when the program exits should be done here
     m_meshes.finish();
+    clearPlants();
+
     glDeleteProgram(m_shader);
 
     m_particles.finish();
@@ -90,16 +93,10 @@ void Realtime::paintGL() {
     ShaderSetter::setGlobals(m_shader, renderData.globalData);
     ShaderSetter::setLights(m_shader, renderData.lights);
 
-    // for each shape in scene
-    for (const RenderShapeData &obj : renderData.shapes) {
-        // genertaed with Claude (start)
-        PrimitiveType type = obj.primitive.type;
-        if (!m_meshes.has(type)) continue;   // skip .obj meshes, etc.
-        // genertaed with Claude (end)
+    drawShapes(renderData.shapes);
 
-        ShaderSetter::setObject(m_shader, obj.ctm, obj.primitive.material);
-
-        m_meshes.paint(type);
+    for (const PlantRenderer &plant : m_plants) {
+        plant.paint(m_shader);
     }
 
     // particle shader
@@ -124,6 +121,20 @@ void Realtime::paintGL() {
     glUseProgram(0);
 }
 
+void Realtime::drawShapes(const std::vector<RenderShapeData> &shapes) {
+    // for each shape in scene
+    for (const RenderShapeData &obj : shapes) {
+        // genertaed with Claude (start)
+        PrimitiveType type = obj.primitive.type;
+        if (!m_meshes.has(type)) continue;   // skip .obj meshes, etc.
+        // genertaed with Claude (end)
+
+        ShaderSetter::setObject(m_shader, obj.ctm, obj.primitive.material);
+
+        m_meshes.paint(type);
+    }
+}
+
 void Realtime::resizeGL(int w, int h) {
     // Tells OpenGL how big the screen is
     glViewport(0, 0, size().width() * m_devicePixelRatio, size().height() * m_devicePixelRatio);
@@ -134,24 +145,55 @@ void Realtime::resizeGL(int w, int h) {
 }
 
 void Realtime::sceneChanged() {
-    // generated with Claude
+    // generated with Claude (start)
     if (!SceneParser::parse(settings.sceneFilePath, renderData)) {
         std::cerr << "Failed to load scene: " << settings.sceneFilePath << std::endl;
         return;
     }
-    // generated with Claude
+    // generated with Claude (end)
 
-    // temp emitter at first spehre in scene
-    m_emitterPos = glm::vec3(0.f);
+    // particle emitters: every primitive marked "emitter": true
+    std::vector<ParticleEmitter> emitters;
     for (const RenderShapeData &s : renderData.shapes) {
-        if (s.primitive.type == PrimitiveType::PRIMITIVE_SPHERE) {
-            m_emitterPos = glm::vec3(s.ctm[3]);   // translation = last column of the CTM
-            break;
+        if (!s.primitive.isEmitter) continue;
+        emitters.push_back({ s.primitive.type,
+                            s.ctm,
+                            glm::inverse(glm::transpose(glm::mat3(s.ctm))) });
+    }
+    m_particles.setEmitters(emitters);
+    std::cout << "particle emitters: " << emitters.size() << std::endl;   // temporary check
+
+    makeCurrent();
+    clearPlants();
+
+    // check for l systems
+    for (const RenderShapeData &s : renderData.shapes) {
+        if (s.primitive.type == PrimitiveType::PRIMITIVE_LSYSTEM) {
+
+            LSystemType type;
+
+            // check that l system exists
+            if (!LSystems::fromName(s.primitive.lsystem, type)) {
+                std::cerr << "Unknown L-system \"" << s.primitive.lsystem << "\"" << std::endl;
+                continue;
+            }
+
+            // 1. generate (CPU): a unit-height plant at the origin
+            LSystemStateManager state;
+            state.setPreset(LSystems::get(type));
+            state.setPlacement(glm::vec3(0.f), 1.f);
+            state.update();
+
+            // 2. bake (GPU): the scene's CTM moves, rotates and scales it
+            m_plants.emplace_back();
+            m_plants.back().initialize();
+            m_plants.back().bake(state.getShapes(), s.ctm);
         }
     }
 
     // set camera
     camera = Camera(renderData.cameraData, size().width(), size().height());
+
     update(); // asks for a PaintGL() call to occur
 }
 
@@ -162,6 +204,13 @@ void Realtime::settingsChanged() {
     // update mesh params
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
     update(); // asks for a PaintGL() call to occur
+}
+
+void Realtime::clearPlants() {
+    for (PlantRenderer &plant : m_plants) {
+        plant.finish();     // delete each plant's VAO/VBOs
+    }
+    m_plants.clear();
 }
 
 // ================== Camera Movement!
@@ -216,7 +265,7 @@ void Realtime::timerEvent(QTimerEvent *event) {
     float deltaTime = elapsedms * 0.001f;
     m_elapsedTimer.restart();
 
-    m_particles.update(deltaTime, settings.density, settings.life, m_emitterPos);
+    m_particles.update(deltaTime, settings.density, settings.life);
 
     // Use deltaTime and m_keyMap here to move around
     float speed = 5.0f * deltaTime;

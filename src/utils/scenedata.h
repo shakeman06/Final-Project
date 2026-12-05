@@ -18,7 +18,8 @@ enum class PrimitiveType {
     PRIMITIVE_CONE,
     PRIMITIVE_CYLINDER,
     PRIMITIVE_SPHERE,
-    PRIMITIVE_MESH
+    PRIMITIVE_MESH,
+    PRIMITIVE_LSYSTEM
 };
 
 // Enum of the types of transformations that can be applied
@@ -147,6 +148,8 @@ struct ScenePrimitive {
     PrimitiveType type;
     SceneMaterial material;
     std::string meshfile; // Used for triangle meshes
+    std::string lsystem; // used for l systems
+    bool isEmitter = false;
 };
 
 // Struct which contains data for a transformation.

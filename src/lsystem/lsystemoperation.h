@@ -1,7 +1,7 @@
 #ifndef LSYSTEMOPERATION_H
 #define LSYSTEMOPERATION_H
 
-#include "utils/scenedata.h"
+#include "utils/sceneparser.h"
 #include <glm/glm.hpp>
 #include <vector>
 
@@ -30,28 +30,20 @@ bool isOperation3D(LSystemOperation op);
 
 struct LSystemPreset;   // defined in lsystempreset.h
 
-// This class holds the L-system currently in use: which preset, its parameters, and the
-// generated plant. It only regenerates when something has changed (the dirty flag).
 class LSystemStateManager {
 public:
     LSystemStateManager();
 
-    // Choose which L-system to grow. Resets angle, iterations and step length to the preset's defaults.
-    // The preset must stay alive while it is in use (presets from LSystems::get() always do).
     void setPreset(const LSystemPreset &preset);
 
-    // Override the preset's defaults. Each marks the state dirty only if the value changes.
     void setAngle(float angleDegrees);
     void setIterations(int iterations);
     void setStepLength(float stepLength);
 
-    // Where the plant stands (bottom-center) and how tall it is, in world units.
     void setPlacement(glm::vec3 basePosition, float height);
 
-    // Regenerates the plant if anything changed since last time. Returns true if it regenerated.
     bool update();
 
-    // Getters
     bool hasPreset() const;
     float getAngle() const;
     int getIterations() const;

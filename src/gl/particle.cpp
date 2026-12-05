@@ -30,11 +30,24 @@ void ParticleGenerator::initialize(unsigned int maxParticles) {
 
 }
 
-void ParticleGenerator::update(float dt, int newParticles, float life, glm::vec3 emitPos) {
-    // add new particles
-    for (int i = 0; i < newParticles; i++) {
-        unsigned int unusedParticle = firstUnusedParticle();
-        respawnParticle(m_particles[unusedParticle], life, emitPos);
+void ParticleGenerator::setEmitters(const std::vector<ParticleEmitter> &emitters) {
+    m_emitters = emitters;
+    for (Particle &p : m_particles) p.life = 0.f;   // start fresh for the new scene
+    lastUsed = 0;
+}
+
+void ParticleGenerator::update(float dt, int newParticles, float life) {
+
+    // check for emitters or no lifespan
+    if (m_particles.empty() || life <= 0.f) return;
+
+    // Spawn: reuse dead slots instead of growing the list.
+    if (!m_emitters.empty()) {
+        // add new particles
+        for (int i = 0; i < newParticles; i++) {
+            unsigned int unusedParticle = firstUnusedParticle();
+            respawnParticle(m_particles[unusedParticle], life);
+        }
     }
 
     // update all particles
@@ -60,7 +73,7 @@ void ParticleGenerator::paint(GLuint shader) const {
 
     glBindVertexArray(m_vao);
 
-    for (Particle p : m_particles)
+    for (const Particle &p : m_particles)
     {
         if (p.life > 0.0f)
         {
@@ -106,21 +119,90 @@ unsigned int ParticleGenerator::firstUnusedParticle() {
 }
 
 // Places a particle on the emitter sphere's surface with a fresh color, lifespan and velocity.
-void ParticleGenerator::respawnParticle(Particle &p, float life, glm::vec3 emitPos) {
-    //float random = ((rand() % 100) - 50) / 10.0f;
-
-    glm::vec3 dir(randRange(-1.f, 1.f), randRange(-1.f, 1.f), randRange(-1.f, 1.f));
-    float rColor = 0.5f + ((rand() % 100) / 100.0f);
-
-    if (glm::length(dir) < 0.001f) dir = glm::vec3(0.f, 1.f, 0.f);   // avoid normalizing zero
-
-    p.position = emitPos + glm::normalize(dir) * 0.55f;            // sphere radius 0.5
-    p.color = glm::vec4(rColor, rColor, rColor, 1.0f);
-    p.life = 1.0f;
+void ParticleGenerator::respawnParticle(Particle &p, float life) {
+    const ParticleEmitter &e = m_emitters[rand() % m_emitters.size()];
 
     // generated with Claude (start)
-    p.velocity = glm::vec3(randRange(-0.2f, 0.2f),    // slight sideways drift
-                           randRange( 0.5f, 1.0f),    // gentle upward start
-                           randRange(-0.2f, 0.2f));
+    glm::vec3 localPoint, localNormal;
+    sampleSurface(e.type, localPoint, localNormal);
+
+    glm::vec3 worldPoint  = glm::vec3(e.ctm * glm::vec4(localPoint, 1.f));
+    glm::vec3 worldNormal = glm::normalize(e.normalMatrix * localNormal);
+    // generated with Claude (end)
+
+    float rColor = randRange(0.5f, 1.0f);
+
+    p.position = worldPoint + worldNormal * 0.02f;     // just outside the surface
+    p.color = glm::vec4(rColor, rColor, rColor, 1.0f);
+    p.life = life;
+
+    // generated with Claude (start)
+    p.velocity = worldNormal * randRange(0.2f, 0.5f)   // push away from the surface
+                 + glm::vec3(randRange(-0.1f, 0.1f),
+                             randRange( 0.3f, 0.7f),     // gentle upward drift
+                             randRange(-0.1f, 0.1f));
     // generated with Claude (end)
 }
+
+// generated with Claude (start)
+void ParticleGenerator::sampleSurface(PrimitiveType type, glm::vec3 &point, glm::vec3 &normal) {
+    const float pi = 3.1415;
+
+    switch (type) {
+    case PrimitiveType::PRIMITIVE_CUBE: {
+        // 6 faces of equal area: pick a face, then a random spot on it
+        int face = rand() % 6;
+        int axis = face / 2;                        // 0 = x, 1 = y, 2 = z
+        float side = (face % 2 == 0) ? 0.5f : -0.5f;
+        point = glm::vec3(randRange(-0.5f, 0.5f), randRange(-0.5f, 0.5f), randRange(-0.5f, 0.5f));
+        point[axis] = side;
+        normal = glm::vec3(0.f);
+        normal[axis] = (side > 0.f) ? 1.f : -1.f;
+        return;
+    }
+    case PrimitiveType::PRIMITIVE_CYLINDER: {
+        // areas: side 2*pi*r*h = pi, each cap pi*r^2 = pi/4  ->  side 2/3, caps 1/6 each
+        float theta = randRange(0.f, 2.f * pi);
+        float pick = randRange(0.f, 1.f);
+        if (pick < 2.f / 3.f) {
+            point = glm::vec3(0.5f * std::cos(theta), randRange(-0.5f, 0.5f), 0.5f * std::sin(theta));
+            normal = glm::vec3(std::cos(theta), 0.f, std::sin(theta));
+        } else {
+            float r = 0.5f * std::sqrt(randRange(0.f, 1.f));    // sqrt spreads points evenly on a disk
+            float y = (pick < 5.f / 6.f) ? 0.5f : -0.5f;
+            point = glm::vec3(r * std::cos(theta), y, r * std::sin(theta));
+            normal = glm::vec3(0.f, (y > 0.f) ? 1.f : -1.f, 0.f);
+        }
+        return;
+    }
+    case PrimitiveType::PRIMITIVE_CONE: {
+        // areas: slope pi*r*slant ~ 1.756, base pi/4 ~ 0.785  ->  slope ~ 69%
+        float theta = randRange(0.f, 2.f * pi);
+        float slopeArea = pi * 0.5f * std::sqrt(1.25f);
+        float baseArea = pi * 0.25f;
+        if (randRange(0.f, slopeArea + baseArea) < slopeArea) {
+            float t = std::sqrt(randRange(0.f, 1.f));          // 0 = tip, 1 = base (even by area)
+            float r = 0.5f * t;
+            point = glm::vec3(r * std::cos(theta), 0.5f - t, r * std::sin(theta));
+            normal = glm::normalize(glm::vec3(std::cos(theta), 0.5f, std::sin(theta)));
+        } else {
+            float r = 0.5f * std::sqrt(randRange(0.f, 1.f));
+            point = glm::vec3(r * std::cos(theta), -0.5f, r * std::sin(theta));
+            normal = glm::vec3(0.f, -1.f, 0.f);
+        }
+        return;
+    }
+    case PrimitiveType::PRIMITIVE_SPHERE:
+    default: {
+        // random direction (retry if it lands too close to the center to normalize)
+        glm::vec3 dir;
+        do {
+            dir = glm::vec3(randRange(-1.f, 1.f), randRange(-1.f, 1.f), randRange(-1.f, 1.f));
+        } while (glm::length(dir) < 0.01f || glm::length(dir) > 1.f);
+        normal = glm::normalize(dir);
+        point = 0.5f * normal;
+        return;
+    }
+    }
+}
+// generated with Claude (end)

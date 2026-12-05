@@ -808,7 +808,8 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
     QStringList requiredFields = {"type"};
     QStringList optionalFields = {
         "meshFile", "ambient", "diffuse", "specular", "reflective", "transparent", "shininess", "ior",
-        "blend", "textureFile", "textureU", "textureV", "bumpMapFile", "bumpMapU", "bumpMapV"};
+        "blend", "textureFile", "textureU", "textureV", "bumpMapFile", "bumpMapU", "bumpMapV", "lsystem",
+        "emitter"};
 
     QStringList allFields = requiredFields + optionalFields;
     for (auto field : prim.keys()) {
@@ -863,9 +864,28 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
         std::filesystem::path relativePath(prim["meshFile"].toString().toStdString());
         primitive->meshfile = (basepath / relativePath).string();
     }
+    // generated with Claude (start)
+    else if (primType == "lsystem") {
+        primitive->type = PrimitiveType::PRIMITIVE_LSYSTEM;
+        if (!prim.contains("lsystem") || !prim["lsystem"].isString()) {
+            std::cout << "primitive type lsystem must contain string field \"lsystem\"" << std::endl;
+            return false;
+        }
+        primitive->lsystem = prim["lsystem"].toString().toStdString();
+    }
+    // generated with Claude (end)
     else {
         std::cout << "unknown primitive type \"" << primType << "\"" << std::endl;
         return false;
+    }
+
+    if (prim.contains("emitter")) {
+        if (!prim["emitter"].isBool()) {
+            std::cout << "primitive emitter must be true or false" << std::endl;
+            return false;
+        }
+        primitive->isEmitter = prim["emitter"].toBool();
+        std::cout << "parsed emitter: " << primitive->isEmitter << std::endl;   // temporary
     }
 
     if (prim.contains("ambient")) {

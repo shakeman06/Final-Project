@@ -61,8 +61,6 @@ void traverse(SceneNode* currNode, glm::mat4 ctm, RenderData& renderData) {
         RenderShapeData shape;
         shape.primitive = *p;
         shape.ctm = currCTM;
-        //= RenderShapeData(*p, currCTM);
-        // append to renderdata
         renderData.shapes.insert(renderData.shapes.end(), shape);
     }
     // create RSD with primitive and its ctm, then append to renderdata.shapes

@@ -75,6 +75,7 @@ add_executable(${PROJECT_NAME}
     src/lsystem/lsystemoperation.h src/lsystem/lsystemoperation.cpp
     src/lsystem/lsystempreset.h src/lsystem/lsystempreset.cpp
     src/lsystem/lsystems.h src/lsystem/lsystems.cpp
+    src/lsystem/plantrenderer.h src/lsystem/plantrenderer.cpp
 
 
 
@@ -85,6 +86,7 @@ add_subdirectory(glm)
 
 # GLEW: this creates its library and allows you to `#include "GL/glew.h"`
 add_library(StaticGLEW STATIC glew/src/glew.c
+
 
 
 )
