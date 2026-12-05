@@ -1,0 +1,9 @@
+{
+  "name": "ABOP 1.24a",
+  "alphabet": { "F": "ForwardDraw", "+": "TurnLeft", "-": "TurnRight", "[": "Push", "]": "Pop" },
+  "initiator": ["F"],
+  "generator": { "F": ["F","[","+","F","]","F","[","-","F","]","F"] },
+  "angle": 25.7,
+  "iterations": 5,
+  "is3D": false
+}

@@ -62,7 +62,20 @@ add_executable(${PROJECT_NAME}
     resources/shaders/particle.vert
     src/gl/particle.h
     src/gl/particle.cpp
-    src/lsystempreset.h src/lsystempreset.cpp
+
+
+
+
+
+
+    src/lsystem/segment.h
+    src/lsystem/lsystemgenerator.h src/lsystem/lsystemgenerator.cpp
+    src/lsystem/turtle.h src/lsystem/turtle.cpp
+    src/lsystem/lsystemmesher.h src/lsystem/lsystemmesher.cpp
+    src/lsystem/lsystemoperation.h src/lsystem/lsystemoperation.cpp
+    src/lsystem/lsystempreset.h src/lsystem/lsystempreset.cpp
+    src/lsystem/lsystems.h src/lsystem/lsystems.cpp
+
 
 
 )
