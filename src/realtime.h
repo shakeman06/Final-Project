@@ -66,8 +66,11 @@ private:
 
     GLuint m_shader;
 
+    // lsystems
     std::vector<PlantRenderer> m_plants;
     void clearPlants();
+    void buildPlants();
+    int m_lastIterations = 0;
 
     void drawShapes(const std::vector<RenderShapeData> &shapes);
 };

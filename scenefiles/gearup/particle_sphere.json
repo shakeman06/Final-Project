@@ -1,16 +1,15 @@
 {
-  "name": "root",
+  "name": "particles_sphere",
   "globalData": {
-    "ambientCoeff": 0.5,
-    "diffuseCoeff": 0.5,
-    "specularCoeff": 0.5,
-    "transparentCoeff": 0
+    "ambientCoeff": 0.4,
+    "diffuseCoeff": 0.8,
+    "specularCoeff": 0.4
   },
   "cameraData": {
-    "position": [0.0, 0.0, 6.0],
+    "position": [0.0, 0.5, 5.0],
     "up": [0.0, 1.0, 0.0],
-    "focus": [0.0, 0.0, 0.0],
-    "heightAngle": 30.0
+    "focus": [0.0, 0.2, 0.0],
+    "heightAngle": 40.0
   },
   "groups": [
     {
@@ -19,17 +18,27 @@
           "type": "directional",
           "color": [1.0, 1.0, 1.0],
           "direction": [-1.0, -1.0, -1.0]
+        },
+        {
+          "type": "point",
+          "color": [0.6, 0.6, 0.6],
+          "attenuationCoeff": [1.0, 0.1, 0.0]
         }
-      ]
+      ],
+      "translate": [0.0, 3.0, 3.0]
     },
     {
+      "name": "sphere",
+      "translate": [0.0, -0.4, 0.0],
+      "scale": [1.2, 1.2, 1.2],
       "primitives": [
         {
           "type": "sphere",
-          "ambient": [0.2, 0.1, 0.05],
-          "diffuse": [1.0, 0.5, 0.2],
-          "specular": [1.0, 1.0, 1.0],
-          "shininess": 25.0
+          "ambient": [0.075, 0.12, 0.255],
+          "diffuse": [0.25, 0.4, 0.85],
+          "specular": [0.4, 0.4, 0.4],
+          "shininess": 20.0,
+          "emitter": true
         }
       ]
     }

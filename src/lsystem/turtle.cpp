@@ -23,8 +23,6 @@ std::vector<Segment> Turtle::interpret(const std::vector<std::string> &symbols,
         if (entry == preset.alphabet.end()) continue;    // unknown symbol: ignore
         LSystemOperation op = entry->second;
 
-        if (!preset.is3D && isOperation3D(op)) continue; // 2D presets ignore pitch/roll
-
         switch (op) {
         case LSystemOperation::ForwardDraw: {
             Segment s;

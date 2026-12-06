@@ -68,7 +68,7 @@ add_executable(${PROJECT_NAME}
 
 
 
-    src/lsystem/segment.h
+
     src/lsystem/lsystemgenerator.h src/lsystem/lsystemgenerator.cpp
     src/lsystem/turtle.h src/lsystem/turtle.cpp
     src/lsystem/lsystemmesher.h src/lsystem/lsystemmesher.cpp

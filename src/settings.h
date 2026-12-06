@@ -14,6 +14,8 @@ struct Settings {
     int density = 10;
     float life = 1.f;
 
+    int iterations = 4;
+
     bool perPixelFilter = false;
     bool kernelBasedFilter = false;
     bool extraCredit1 = false;

@@ -6,7 +6,6 @@
 #include <string>
 #include <vector>
 
-// One drawn branch, produced by an F-type symbol.
 struct Segment {
     glm::vec3 start;
     glm::vec3 end;

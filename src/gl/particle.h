@@ -41,6 +41,7 @@ private:
     unsigned int lastUsed = 0;
     GLuint m_vao = 0;
     GLuint m_vbo = 0;
+
 };
 
 #endif // PARTICLE_H

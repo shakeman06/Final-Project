@@ -6,19 +6,6 @@
 
 #include <iostream>
 
-bool isOperation3D(LSystemOperation op) {
-    switch (op) {
-    case LSystemOperation::PitchDown:
-    case LSystemOperation::PitchUp:
-    case LSystemOperation::RollLeft:
-    case LSystemOperation::RollRight:
-    case LSystemOperation::TurnAround:
-        return true;
-    default:
-        return false;
-    }
-}
-
 LSystemStateManager::LSystemStateManager()
     : m_preset(nullptr),
     m_angle(25.f),
@@ -71,26 +58,30 @@ float LSystemStateManager::getStepLength() const {
     return m_stepLength;
 }
 
-const std::vector<RenderShapeData> &LSystemStateManager::getShapes() const { return m_shapes; }
+const std::vector<RenderShapeData> &LSystemStateManager::getShapes() const {
+    return m_shapes;
+}
 
-void LSystemStateManager::regenerate() {
+/**
+ * @brief regenerate lsystem from symbols
+ */
+void LSystemStateManager::update() {
     m_shapes.clear();
-    if (m_preset == nullptr) return;
 
+    // check that preset/tree exists
+    if (m_preset == nullptr) {
+        return;
+    }
+
+    // generate symbols to follow
     std::vector<std::string> symbols = LSystemGenerator::generate(*m_preset, m_iterations);
 
+    // use turtle to decode symbols into movement
     TurtleSettings turtleSettings;
     turtleSettings.angleDegrees = m_angle;
     turtleSettings.stepLength = m_stepLength;
     std::vector<Segment> segments = Turtle::interpret(symbols, *m_preset, turtleSettings);
 
+    // turn movement/list into meshes/shapes
     m_shapes = LSystemMesher::buildShapes(segments, *m_preset, m_basePosition, m_height);
-
-    std::cout << "L-system \"" << m_preset->name << "\": " << symbols.size() << " symbols, "
-              << segments.size() << " branches, " << m_shapes.size() << " objects." << std::endl;
-}
-
-bool LSystemStateManager::update() {
-    regenerate();
-    return true;
 }

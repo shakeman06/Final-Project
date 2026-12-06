@@ -165,6 +165,20 @@ void Realtime::sceneChanged() {
 
     makeCurrent();
     clearPlants();
+    buildPlants();
+
+    // set camera
+    camera = Camera(renderData.cameraData, size().width(), size().height());
+
+    update(); // asks for a PaintGL() call to occur
+}
+
+/**
+ * @brief rebuild plants whenever plant setting changes
+ */
+void Realtime::buildPlants() {
+    clearPlants();
+    m_lastIterations = settings.iterations;
 
     // check for l systems
     for (const RenderShapeData &s : renderData.shapes) {
@@ -178,23 +192,21 @@ void Realtime::sceneChanged() {
                 continue;
             }
 
-            // 1. generate (CPU): a unit-height plant at the origin
+            // generate tree
             LSystemStateManager state;
             state.setPreset(LSystems::get(type));
+
+            int clampIterations = std::clamp(settings.iterations, 1, 8);
+            state.setIterations(clampIterations);
             state.setPlacement(glm::vec3(0.f), 1.f);
             state.update();
 
-            // 2. bake (GPU): the scene's CTM moves, rotates and scales it
+            // bake tree using ctm
             m_plants.emplace_back();
             m_plants.back().initialize();
             m_plants.back().bake(state.getShapes(), s.ctm);
         }
     }
-
-    // set camera
-    camera = Camera(renderData.cameraData, size().width(), size().height());
-
-    update(); // asks for a PaintGL() call to occur
 }
 
 void Realtime::settingsChanged() {
@@ -203,6 +215,13 @@ void Realtime::settingsChanged() {
     this->makeCurrent();
     // update mesh params
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
+
+    // update lsystem params, rebuild if changed
+    int lastIterations = 0;
+    if (settings.iterations != m_lastIterations) {
+        buildPlants();
+    }
+
     update(); // asks for a PaintGL() call to occur
 }
 

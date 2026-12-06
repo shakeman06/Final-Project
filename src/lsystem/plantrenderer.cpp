@@ -3,6 +3,7 @@
 #include "shapes/Cylinder.h"
 #include "shapes/Sphere.h"
 
+// tesselaiton params for l systems
 static const int BRANCH_PARAM1 = 1;
 static const int BRANCH_PARAM2 = 8;
 static const int LEAF_PARAM1 = 4;
@@ -13,12 +14,18 @@ void PlantRenderer::initialize() {
     m_leaves.initialize();
 }
 
+/**
+ * @brief bake trees and generate shapes to build as mesh
+ * @param shapes
+ * @param objCtm
+ */
 void PlantRenderer::bake(const std::vector<RenderShapeData> &shapes, const glm::mat4 &objCtm) {
     Cylinder cylinder;
     cylinder.updateParams(BRANCH_PARAM1, BRANCH_PARAM2);
     Sphere sphere;
     sphere.updateParams(LEAF_PARAM1, LEAF_PARAM2);
 
+    // vertex lists
     std::vector<float> branchData = bakeShapes(shapes, PrimitiveType::PRIMITIVE_CYLINDER,
                                                cylinder.generateShape(), objCtm);
     std::vector<float> leafData = bakeShapes(shapes, PrimitiveType::PRIMITIVE_SPHERE,
@@ -29,6 +36,7 @@ void PlantRenderer::bake(const std::vector<RenderShapeData> &shapes, const glm::
     m_branches.upload(branchData);
     m_leaves.upload(leafData);
 
+    // apply materials based on branch or leaf
     for (const RenderShapeData &shape : shapes) {
         if (shape.primitive.type == PrimitiveType::PRIMITIVE_CYLINDER) {
             m_branchMaterial = shape.primitive.material;
@@ -61,26 +69,29 @@ void PlantRenderer::finish() {
     m_leaves.finish();
 }
 
+/**
+ * @brief same as proj 5, turns every mesh into vertex list for vbo
+ * @param shapes
+ * @param type
+ * @param unitMesh
+ * @param objCtm
+ * @return
+ */
 std::vector<float> PlantRenderer::bakeShapes(const std::vector<RenderShapeData> &shapes,
                                              PrimitiveType type,
                                              const std::vector<float> &unitMesh, const glm::mat4 &objCtm) {
     std::vector<float> out;
 
-    std::size_t count = 0;
-    for (const RenderShapeData &shape : shapes) {
-        if (shape.primitive.type == type) count++;
-    }
-    out.reserve(count * unitMesh.size());
-
+    // for each shape in scene
     for (const RenderShapeData &shape : shapes) {
         if (shape.primitive.type != type) continue;
 
-        glm::mat3 normalMatrix = glm::inverse(glm::transpose(glm::mat3(shape.ctm)));
+        glm::mat4 ctm = objCtm * shape.ctm;
+        glm::mat3 normalMatrix = glm::inverse(glm::transpose(glm::mat3(ctm)));
 
         for (std::size_t i = 0; i + 5 < unitMesh.size(); i += 6) {
-            glm::mat4 ctm = objCtm * shape.ctm;
-            glm::mat3 normalMatrix = glm::inverse(glm::transpose(glm::mat3(ctm)));
-            glm::vec4 p = shape.ctm * glm::vec4(unitMesh[i], unitMesh[i + 1], unitMesh[i + 2], 1.f);
+
+            glm::vec4 p = ctm * glm::vec4(unitMesh[i], unitMesh[i + 1], unitMesh[i + 2], 1.f);
             glm::vec3 n = glm::normalize(normalMatrix *
                                          glm::vec3(unitMesh[i + 3], unitMesh[i + 4], unitMesh[i + 5]));
 

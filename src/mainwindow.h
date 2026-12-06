@@ -29,6 +29,8 @@ private:
     void connectDensity();
     void connectLife();
 
+    void connectIterations();
+
     // From old Project 6
     // void connectPerPixelFilter();
     // void connectKernelBasedFilter();
@@ -62,6 +64,9 @@ private:
     QSpinBox *densityBox;
     QDoubleSpinBox *lifeBox;
 
+    QSlider *iterationSlider;
+    QSpinBox *iterationBox;
+
     // Extra Credit:
     QCheckBox *ec1;
     QCheckBox *ec2;
@@ -88,6 +93,9 @@ private slots:
     void onValChangeLifeSlider(int newValue);
     void onValChangeDensityBox(int newValue);
     void onValChangeLifeBox(double newValue);
+
+    void onValChangeIterationSlider(int newValue);
+    void onValChangeIterationBox(int newValue);
 
     // Extra Credit:
     void onExtraCredit1();

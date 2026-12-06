@@ -61,6 +61,8 @@ void MainWindow::initialize() {
     QLabel *life_label = new QLabel(); // particle life label
     life_label->setText("Life:");
 
+    QLabel *iteration_label = new QLabel(); // particle density label
+    iteration_label->setText("Iterations:");
 
     // From old Project 6
     // // Create checkbox for per-pixel filter
@@ -199,6 +201,28 @@ void MainWindow::initialize() {
     lLife->addWidget(lifeBox);
     lifeLayout->setLayout(lLife);
 
+    // Creates the boxes containing the iteration sldier and box
+    QGroupBox *iterationLayout = new QGroupBox(); // horizonal density slider alignment
+    QHBoxLayout *lIteration = new QHBoxLayout();
+
+    // Create slider controls to control iteration count
+    iterationSlider = new QSlider(Qt::Orientation::Horizontal);
+    iterationSlider->setTickInterval(1);
+    iterationSlider->setMinimum(1);
+    iterationSlider->setMaximum(8);
+    iterationSlider->setValue(10);
+
+    iterationBox = new QSpinBox();
+    iterationBox->setMinimum(1);
+    iterationBox->setMaximum(8);
+    iterationBox->setSingleStep(1);
+    iterationBox->setValue(10);
+
+    // Adds the slider and number box to the parameter layouts
+    lIteration->addWidget(iterationSlider);
+    lIteration->addWidget(iterationBox);
+    iterationLayout->setLayout(lIteration);
+
     // Extra Credit:
     ec1 = new QCheckBox();
     ec1->setText(QStringLiteral("Extra Credit 1"));
@@ -237,6 +261,9 @@ void MainWindow::initialize() {
     vLayout->addWidget(life_label);
     vLayout->addWidget(lifeLayout);
 
+    vLayout->addWidget(iteration_label);
+    vLayout->addWidget(iterationLayout);
+
     // From old Project 6
     // vLayout->addWidget(filters_label);
     // vLayout->addWidget(filter1);
@@ -262,6 +289,9 @@ void MainWindow::initialize() {
     // Set default values for particles
     onValChangeDensityBox(10);
     onValChangeLifeBox(1.f);
+
+    // Set default values for iterations
+    onValChangeIterationBox(1);
 }
 
 void MainWindow::finish() {
@@ -284,6 +314,8 @@ void MainWindow::connectUIElements() {
 
     connectDensity();
     connectLife();
+
+    connectIterations();
 
     connectExtraCredit();
 }
@@ -339,6 +371,12 @@ void MainWindow::connectLife() {
     connect(lifeSlider, &QSlider::valueChanged, this, &MainWindow::onValChangeLifeSlider);
     connect(lifeBox, static_cast<void(QDoubleSpinBox::*)(double)>(&QDoubleSpinBox::valueChanged),
             this, &MainWindow::onValChangeLifeBox);
+}
+
+void MainWindow::connectIterations() {
+    connect(iterationSlider, &QSlider::valueChanged, this, &MainWindow::onValChangeIterationSlider);
+    connect(iterationBox, static_cast<void(QSpinBox::*)(int)>(&QSpinBox::valueChanged),
+            this, &MainWindow::onValChangeIterationBox);
 }
 
 void MainWindow::connectExtraCredit() {
@@ -466,6 +504,18 @@ void MainWindow::onValChangeLifeBox(double newValue) {
     lifeSlider->setValue(int(newValue*100.f));
     //farBox->setValue(newValue);
     settings.life = lifeBox->value();
+    realtime->settingsChanged();
+}
+
+void MainWindow::onValChangeIterationSlider(int newValue) {
+    iterationBox->setValue(newValue);
+    settings.iterations = iterationSlider->value();
+    realtime->settingsChanged();
+}
+
+void MainWindow::onValChangeIterationBox(int newValue) {
+    iterationSlider->setValue(newValue);
+    settings.iterations = iterationBox->value();
     realtime->settingsChanged();
 }
 

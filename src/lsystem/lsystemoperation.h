@@ -41,8 +41,7 @@ public:
     void setStepLength(float stepLength);
 
     void setPlacement(glm::vec3 basePosition, float height);
-
-    bool update();
+    void update();
 
     bool hasPreset() const;
     float getAngle() const;
@@ -51,7 +50,6 @@ public:
     const std::vector<RenderShapeData> &getShapes() const;
 
 private:
-    void regenerate();
 
     const LSystemPreset *m_preset;
     float m_angle;

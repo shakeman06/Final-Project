@@ -134,7 +134,7 @@ void ParticleGenerator::respawnParticle(Particle &p, float life) {
 
     p.position = worldPoint + worldNormal * 0.02f;     // just outside the surface
     p.color = glm::vec4(rColor, rColor, rColor, 1.0f);
-    p.life = life;
+    p.life = life * randRange(0.7f, 1.0f);
 
     // generated with Claude (start)
     p.velocity = worldNormal * randRange(0.2f, 0.5f)   // push away from the surface

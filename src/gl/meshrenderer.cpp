@@ -1,6 +1,9 @@
 #include "meshrenderer.h"
 #include <iostream>
 
+/**
+ * @brief create VAO and VBO, one for each tree
+ */
 void MeshRenderer::initialize()
 {
     // generate VBO and VAO
