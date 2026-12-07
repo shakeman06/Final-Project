@@ -32,6 +32,9 @@ struct LSystemPreset {
     std::map<std::string, std::vector<std::string>> rules;
 
     float angleDegrees = 25.f;
+    float angleJitter = 0.f;
+    float lengthJitter = 0.f;
+
     int iterations = 4;
     SceneMaterial branchMaterial{};
     SceneMaterial leafMaterial{};

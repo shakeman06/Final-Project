@@ -28,6 +28,8 @@ struct TurtleState {
 struct TurtleSettings {
     float angleDegrees = 25.f;
     float stepLength = 1.f;
+    float angleJitter = 0.f;
+    float lengthJitter = 0.f;
 };
 
 class Turtle {

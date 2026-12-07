@@ -3,6 +3,7 @@
 #include <cmath>
 #include <stack>
 #include <glm/gtc/constants.hpp>
+#include <random>
 
 /**
  * Reads each symbol, looks up its operation in the preset's alphabet, and moves or turns the turtle.
@@ -16,18 +17,26 @@ std::vector<Segment> Turtle::interpret(const std::vector<std::string> &symbols,
     TurtleState t;
     t.length = settings.stepLength;
 
-    const float angle = glm::radians(settings.angleDegrees);
+    // factor in jitter:
+    // generated with Claude (start)
+    std::mt19937 rng(38292);
+    std::uniform_real_distribution<float> dist(-1.f, 1.f);
+    auto angle = [&]() {
+        return glm::radians(preset.angleDegrees + preset.angleJitter * dist(rng));
+    };
+    // generated with Claude (end)
 
     for (const std::string &symbol : symbols) {
         auto entry = preset.alphabet.find(symbol);
         if (entry == preset.alphabet.end()) continue;    // unknown symbol: ignore
         LSystemOperation op = entry->second;
+        float len = t.length * (1.f + preset.lengthJitter * dist(rng));
 
         switch (op) {
         case LSystemOperation::ForwardDraw: {
             Segment s;
             s.start = t.pos;
-            s.end = t.pos + t.H * t.length;
+            s.end = t.pos + t.H * len;
             s.radius = t.radius;
             s.depth = t.depth;
             segments.push_back(s);
@@ -36,15 +45,15 @@ std::vector<Segment> Turtle::interpret(const std::vector<std::string> &symbols,
             break;
         }
         case LSystemOperation::ForwardNoDraw:
-            t.pos += t.H * t.length;
+            t.pos += t.H * len;
             break;
 
-        case LSystemOperation::TurnLeft:   rotatePair(t.H, t.L, t.U,  angle); break;
-        case LSystemOperation::TurnRight:  rotatePair(t.H, t.L, t.U, -angle); break;
-        case LSystemOperation::PitchDown:  rotatePair(t.H, t.U, t.L,  angle); break;
-        case LSystemOperation::PitchUp:    rotatePair(t.H, t.U, t.L, -angle); break;
-        case LSystemOperation::RollLeft:   rotatePair(t.L, t.U, t.H,  angle); break;
-        case LSystemOperation::RollRight:  rotatePair(t.L, t.U, t.H, -angle); break;
+        case LSystemOperation::TurnLeft:   rotatePair(t.H, t.L, t.U,  angle()); break;
+        case LSystemOperation::TurnRight:  rotatePair(t.H, t.L, t.U, -angle()); break;
+        case LSystemOperation::PitchDown:  rotatePair(t.H, t.U, t.L,  angle()); break;
+        case LSystemOperation::PitchUp:    rotatePair(t.H, t.U, t.L, -angle()); break;
+        case LSystemOperation::RollLeft:   rotatePair(t.L, t.U, t.H,  angle()); break;
+        case LSystemOperation::RollRight:  rotatePair(t.L, t.U, t.H, -angle()); break;
         case LSystemOperation::TurnAround: rotatePair(t.H, t.L, t.U, glm::pi<float>()); break;
 
         case LSystemOperation::Push:

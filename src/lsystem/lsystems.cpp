@@ -34,6 +34,8 @@ LSystemPreset LSystems::buildFanCoral() {
 
     preset.angleDegrees = 15.f;   // small fork angle keeps the fan dense and mostly upright
     preset.iterations = 9;
+    preset.angleJitter = 7.f;
+    preset.lengthJitter = .2f;
 
     // coral orange, no leaves, thin branches
     preset.branchMaterial = LSystemPreset::makeMaterial({0.25f, 0.08f, 0.05f},
@@ -60,6 +62,8 @@ LSystemPreset LSystems::buildTree() {
 
     preset.angleDegrees = 25.f;
     preset.iterations = 6;
+    preset.angleJitter = 20.f;
+    preset.lengthJitter = .5f;
 
     preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.08f, 0.03f},
                                                         {0.45f, 0.28f, 0.12f},
