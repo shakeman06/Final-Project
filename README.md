@@ -1,3 +1,2 @@
-# Project 6: Final Project Gear Up
-
-The project handout can be found [here](https://cs1230.graphics/projects/final/gear-up/).
+# Final-Project
+>>>>>>> 4390a83ba40cb3e0772d8bb5561965270b3f1e50
