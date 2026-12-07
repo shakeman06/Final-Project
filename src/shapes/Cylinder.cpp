@@ -1,5 +1,10 @@
 #include "Cylinder.h"
 
+Cylinder::Cylinder() {
+    minP1 = 1;
+    minP2 = 3;
+}
+
 void Cylinder::makeCapSlice(float currentTheta, float nextTheta){
     // bottom of cylinder cap
 

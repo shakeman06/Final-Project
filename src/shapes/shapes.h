@@ -18,9 +18,9 @@ protected:
     // generated with Claude (end)
 
     std::vector<float> m_vertexData;
-    int m_param1 = 1;
-    int m_param2 = 1;
+    int m_param1 = 5;
+    int m_param2 = 5;
 
-    int minP1 = 1;
-    int minP2 = 1;
+    int minP1 = 3;
+    int minP2 = 3;
 };

@@ -7,6 +7,7 @@
 class Cylinder : public shapes
 {
 public:
+    Cylinder();
     std::vector<float> generateShape() { return m_vertexData; }
 
 private:

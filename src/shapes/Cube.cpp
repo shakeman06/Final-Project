@@ -1,5 +1,10 @@
 #include "Cube.h"
 
+Cube::Cube() {
+    minP1 = 1;
+    minP2 = 1;
+}
+
 void Cube::makeTile(glm::vec3 topLeft,
                     glm::vec3 topRight,
                     glm::vec3 bottomLeft,

@@ -7,6 +7,7 @@
 class Cube : public shapes
 {
 public:
+    Cube();
     std::vector<float> generateShape() { return m_vertexData; }
 
 private:

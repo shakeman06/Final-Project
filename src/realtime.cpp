@@ -47,6 +47,9 @@ void Realtime::finish() {
 }
 
 void Realtime::initializeGL() {
+    // set scenefile path
+    settings.sceneFilePath = "scenefiles/gearup/lsystem_both.json";
+
     m_devicePixelRatio = this->devicePixelRatio();
 
     m_timer = startTimer(1000/60);
@@ -78,6 +81,7 @@ void Realtime::initializeGL() {
                                                          ":/resources/shaders/particle.frag");
 
     m_particles.initialize(5000);
+    sceneChanged();
 }
 
 void Realtime::paintGL() {

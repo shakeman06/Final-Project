@@ -5,8 +5,8 @@
 
 void shapes::updateParams(int p1, int p2) {
     m_vertexData = std::vector<float>();
-    m_param1 = std::max(p1, minP1);;
-    m_param2 = std::max(p2, minP2);;
+    m_param1 = std::max(p1, minP1);
+    m_param2 = std::max(p2, minP2);
     setVertexData();
 }
 

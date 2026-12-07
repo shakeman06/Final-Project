@@ -5,11 +5,11 @@
 
 struct Settings {
     std::string sceneFilePath;
-    int shapeParameter1 = 1;
-    int shapeParameter2 = 1;
+    int shapeParameter1 = 5;
+    int shapeParameter2 = 5;
 
     float nearPlane = 1;
-    float farPlane = 1;
+    float farPlane = 10;
 
     int density = 10;
     float life = 1.f;

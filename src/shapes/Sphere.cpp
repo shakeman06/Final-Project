@@ -1,5 +1,10 @@
 #include "Sphere.h"
 
+Sphere::Sphere() {
+    minP1 = 2;
+    minP2 = 3;
+}
+
 static glm::vec3 findSpherePoint(float r, float phi, float theta) {
     return glm::vec3(r * glm::sin(phi) * glm::cos(theta),
                      r * glm::cos(phi),

@@ -7,6 +7,7 @@
 class Cone : public shapes
 {
 public:
+    Cone();
     std::vector<float> generateShape() { return m_vertexData; }
 
 private:

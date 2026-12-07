@@ -1,7 +1,9 @@
 #include "Cone.h"
 
-// Task 8: create function(s) to make tiles which you can call later on
-// Note: Consider your makeTile() functions from Sphere and Cube
+Cone::Cone() {
+    minP1 = 1;
+    minP2 = 3;
+}
 
 void Cone::makeCapSlice(float currentTheta, float nextTheta){
     // Task 8: create a slice of the cap face using your

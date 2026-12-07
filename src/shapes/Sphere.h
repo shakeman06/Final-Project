@@ -7,6 +7,7 @@
 class Sphere : public shapes
 {
 public:
+    Sphere();
     std::vector<float> generateShape() { return m_vertexData; }
 
 private:
