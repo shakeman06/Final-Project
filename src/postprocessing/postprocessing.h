@@ -1,34 +1,33 @@
 #pragma once
 
 #include "GL/glew.h"
-#include <vector>
-#include <string>
+#include <array>
 #include "ascii.h"
 
 struct PostEffect {
-    std::string name;
     GLuint shader;
-    bool enabled = true;
+    bool enabled = false;
 };
 
 class PostProcessing
 {
 public:
-    void initialize(int width, int height, GLuint defaultFBO);
+    void initialize(int width, int height, GLuint defaultFBO, const ASCII &ascii);
     void resize(int width, int height, GLuint defaultFBO);
     void finish();
 
-    GLuint applyPingPong(GLuint texture);
-    void paintTexture(GLuint texture, GLuint shader);
+    void configure(bool toneMapping, float exposure, bool ascii);
+    GLuint applyPingPong(GLuint texture, const ASCII &ascii);
+    void present(GLuint texture);
 
     GLuint getFBO() const;
     GLuint getTexture() const;
-    GLuint getPassthroughShader() const;
-
-    std::vector<PostEffect> m_effects;
-    ASCII m_ascii;
 
 private:
+    void paintTexture(GLuint texture, GLuint shader, const ASCII *ascii = nullptr);
+    enum Effect { ToneMapping, Ascii, EffectCount };
+    std::array<PostEffect, EffectCount> m_effects{};
+    float m_exposure = 0.5f;
     void makeFBOA(GLuint defaultFBO);
     void makeFBOB(GLuint defaultFBO);
     void deleteFBOs();

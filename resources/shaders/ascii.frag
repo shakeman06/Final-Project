@@ -6,6 +6,7 @@ uniform vec2 screenSize;
 uniform vec2 cellSize;
 uniform sampler2D myTexture;
 uniform sampler2D asciiAtlas;
+uniform bool useColor;
 
 out vec4 fragColor;
 
@@ -18,17 +19,15 @@ void main()
 
     // Calculate cell luminance
     vec3 cellColor = texture(myTexture, uvSnapped).rgb;
-    float L = dot(cellColor, vec3(0.299, 0.587, 0.114));
-    L = pow(L, 1);
+    float luminance = clamp(dot(cellColor, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
 
     // Find ASCII char coordinates
-    float char_index  = min(floor(L * 10.0), 9.0);
+    float char_index  = min(floor(luminance * 10.0), 9.0);
     vec2 localPixel = mod(p, cellSize);
     vec2 atlasUV = vec2((char_index + localPixel.x / cellSize.x) / 10.0,
                         localPixel.y / cellSize.y);
 
     // Sample and color ASCII char
     float ascii_char = texture(asciiAtlas, atlasUV).r;
-    fragColor = vec4(ascii_char * cellColor, 1.0);
-    //fragColor = vec4(vec3(ascii_char), 1.0);
+    fragColor = vec4(ascii_char * (useColor ? cellColor : vec3(1.0)), 1.0);
 }

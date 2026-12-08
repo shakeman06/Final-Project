@@ -14,6 +14,7 @@
 #include <QTimer>
 #include "camera.h"
 #include "postprocessing/postprocessing.h"
+#include "postprocessing/bloom.h"
 #include "gl/shapemesh.h"
 #include "gl/particle.h"
 #include "lsystem/lsystemoperation.h"
@@ -54,8 +55,9 @@ private:
     glm::vec2 m_prev_mouse_pos;                         // Stores mouse position
     std::unordered_map<Qt::Key, bool> m_keyMap;         // Stores whether keys are pressed or not
 
-    // Device Correction Variables
-    double m_devicePixelRatio;
+    QSize m_renderSize;
+    void updateRenderSize(int width, int height);
+    void updatePostProcessingSettings();
 
     // mesh list/map
     Shapemesh m_meshes;
@@ -63,6 +65,8 @@ private:
     ParticleGenerator m_particles;
 
     PostProcessing m_post;
+    ASCII m_ascii;
+    Bloom m_bloom;
     Camera camera;
     RenderData renderData;
 

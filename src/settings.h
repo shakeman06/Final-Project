@@ -9,12 +9,21 @@ struct Settings {
     int shapeParameter2 = 5;
 
     float nearPlane = 1;
-    float farPlane = 10;
+    float farPlane = 30;
 
     int density = 10;
     float life = 1.f;
 
     int iterations = 6;
+
+    bool bloomEnabled = false;
+    bool toneMappingEnabled = false;
+    bool asciiEnabled = false;
+    bool asciiColor = true;
+    float exposure = 0.5f;
+    float bloomThreshold = 1.0f;
+    float bloomIntensity = 0.6f;
+    int asciiCellSize = 8;
 
     bool perPixelFilter = false;
     bool kernelBasedFilter = false;

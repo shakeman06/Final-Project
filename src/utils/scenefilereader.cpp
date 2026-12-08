@@ -149,7 +149,7 @@ bool ScenefileReader::readJSON() {
  */
 bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
     QStringList requiredFields = {"ambientCoeff", "diffuseCoeff", "specularCoeff"};
-    QStringList optionalFields = {"transparentCoeff"};
+    QStringList optionalFields = {"transparentCoeff", "useHDRLighting"};
     QStringList allFields = requiredFields + optionalFields;
     for (auto field : globalData.keys()) {
         if (!allFields.contains(field)) {
@@ -195,6 +195,13 @@ bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
             return false;
         }
     }
+
+    const QJsonValue hdrLighting = globalData["useHDRLighting"];
+    if (!hdrLighting.isUndefined() && !hdrLighting.isBool()) {
+        std::cout << "globalData useHDRLighting must be a boolean" << std::endl;
+        return false;
+    }
+    m_globalData.useHDRLighting = hdrLighting.toBool();
 
     return true;
 }

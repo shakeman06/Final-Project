@@ -3,6 +3,7 @@
 #include <QCoreApplication>
 #include <QMouseEvent>
 #include <QKeyEvent>
+#include <algorithm>
 #include <iostream>
 #include "settings.h"
 #include "camera.h"
@@ -40,6 +41,8 @@ void Realtime::finish() {
 
     glDeleteProgram(m_shader);
     m_post.finish();
+    m_ascii.finish();
+    m_bloom.finish();
 
     m_particles.finish();
     glDeleteProgram(m_particleShader);
@@ -51,9 +54,7 @@ void Realtime::initializeGL() {
     // set scenefile path
     settings.sceneFilePath = "scenefiles/gearup/lsystem_both.json";
 
-    m_devicePixelRatio = devicePixelRatio();
-    int newW = int(size().width()  * m_devicePixelRatio);
-    int newH = int(size().height() * m_devicePixelRatio);
+    updateRenderSize(width(), height());
 
     m_timer = startTimer(1000/60);
     m_elapsedTimer.start();
@@ -72,14 +73,18 @@ void Realtime::initializeGL() {
     // Tells OpenGL to only draw the front face
     glEnable(GL_CULL_FACE);
     // Tells OpenGL how big the screen is
-    glViewport(0, 0, newW, newH);
+    glViewport(0, 0, m_renderSize.width(), m_renderSize.height());
 
     // Students: anything requiring OpenGL calls when the program starts should be done here
     m_meshes.initialize();
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
 
     m_shader = ShaderLoader::createShaderProgram(":/resources/shaders/default.vert", ":/resources/shaders/default.frag");
-    m_post.initialize(newW, newH, defaultFramebufferObject());
+    m_ascii.initialize();
+    m_ascii.resize(m_renderSize.width(), m_renderSize.height());
+    m_post.initialize(m_renderSize.width(), m_renderSize.height(), defaultFramebufferObject(), m_ascii);
+    m_bloom.initialize(m_renderSize.width(), m_renderSize.height());
+    updatePostProcessingSettings();
 
     m_particleShader = ShaderLoader::createShaderProgram(":/resources/shaders/particle.vert",
                                                          ":/resources/shaders/particle.frag");
@@ -89,10 +94,14 @@ void Realtime::initializeGL() {
 }
 
 void Realtime::paintGL() {
-    m_post.getFBO();
-    // default shader first
+    GLint prevFBO, prevReadFBO, viewport[4];
+    glGetIntegerv(GL_FRAMEBUFFER_BINDING, &prevFBO);
+    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &prevReadFBO);
+    glGetIntegerv(GL_VIEWPORT, viewport);
 
-    // clear the screen here
+    glBindFramebuffer(GL_FRAMEBUFFER, m_post.getFBO());
+    glViewport(0, 0, m_renderSize.width(), m_renderSize.height());
+    glClearColor(0.f, 0.f, 0.f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     // Bind the shader
     glUseProgram(m_shader);
@@ -114,21 +123,40 @@ void Realtime::paintGL() {
     ShaderSetter::setCamera(m_particleShader, camera.getViewMatrix(),
                             camera.getProjectionMatrix(), glm::vec3(camera.getPosition()));
 
-    // blending shaders
-    // generated with Claude (start)
+    const GLboolean blendEnabled = glIsEnabled(GL_BLEND);
+    GLint srcRGB, dstRGB, srcAlpha, dstAlpha, equationRGB, equationAlpha;
+    GLboolean depthWrite;
+    glGetIntegerv(GL_BLEND_SRC_RGB, &srcRGB);
+    glGetIntegerv(GL_BLEND_DST_RGB, &dstRGB);
+    glGetIntegerv(GL_BLEND_SRC_ALPHA, &srcAlpha);
+    glGetIntegerv(GL_BLEND_DST_ALPHA, &dstAlpha);
+    glGetIntegerv(GL_BLEND_EQUATION_RGB, &equationRGB);
+    glGetIntegerv(GL_BLEND_EQUATION_ALPHA, &equationAlpha);
+    glGetBooleanv(GL_DEPTH_WRITEMASK, &depthWrite);
+
     glEnable(GL_BLEND);
+    glBlendEquation(GL_FUNC_ADD);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE);
     glDepthMask(GL_FALSE);
-    // generated with Claude (end)
-
     m_particles.paint(m_particleShader);
+    glDepthMask(depthWrite);
+    glBlendFuncSeparate(srcRGB, dstRGB, srcAlpha, dstAlpha);
+    glBlendEquationSeparate(equationRGB, equationAlpha);
 
-    glDepthMask(GL_TRUE);
     glDisable(GL_BLEND);
+    glDisable(GL_DEPTH_TEST);
+    GLuint texture = m_post.getTexture();
+    if (settings.bloomEnabled) {
+        texture = m_bloom.apply(texture);
+    }
+    texture = m_post.applyPingPong(texture, m_ascii);
 
-    glBindVertexArray(0);
-    // Unbind the shader
-    glUseProgram(0);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, prevFBO);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, prevReadFBO);
+    glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+    m_post.present(texture);
+    glEnable(GL_DEPTH_TEST);
+    if (blendEnabled) glEnable(GL_BLEND);
 }
 
 void Realtime::drawShapes(const std::vector<RenderShapeData> &shapes) {
@@ -145,17 +173,27 @@ void Realtime::drawShapes(const std::vector<RenderShapeData> &shapes) {
     }
 }
 
-void Realtime::resizeGL(int w, int h) {
-    int newW = int(size().width()  * m_devicePixelRatio);
-    int newH = int(size().height() * m_devicePixelRatio);
+void Realtime::updateRenderSize(int width, int height) {
+    const qreal dpr = devicePixelRatioF();
+    m_renderSize = QSize(std::max(1, qRound(width * dpr)), std::max(1, qRound(height * dpr)));
+}
 
-    // Tells OpenGL how big the screen is
-    glViewport(0, 0, newW, newH);
+void Realtime::resizeGL(int w, int h) {
+    updateRenderSize(w, h);
+    glViewport(0, 0, m_renderSize.width(), m_renderSize.height());
     camera.setDimensions(w, h);
     camera.setProjectionMatrix();
-    m_post.resize(newW, newH, defaultFramebufferObject());
+    m_post.resize(m_renderSize.width(), m_renderSize.height(), defaultFramebufferObject());
+    m_ascii.resize(m_renderSize.width(), m_renderSize.height());
+    m_bloom.resize(m_renderSize.width(), m_renderSize.height());
+}
 
-    // Students: anything requiring OpenGL calls when the program starts should be done here
+void Realtime::updatePostProcessingSettings() {
+    m_bloom.setThreshold(settings.bloomThreshold);
+    m_bloom.setIntensity(settings.bloomIntensity);
+    m_ascii.setCellSize(settings.asciiCellSize);
+    m_ascii.setColor(settings.asciiColor);
+    m_post.configure(settings.toneMappingEnabled, settings.exposure, settings.asciiEnabled);
 }
 
 void Realtime::sceneChanged() {
@@ -230,8 +268,9 @@ void Realtime::settingsChanged() {
     // update mesh params
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
 
+    updatePostProcessingSettings();
+
     // update lsystem params, rebuild if changed
-    int lastIterations = 0;
     if (settings.iterations != m_lastIterations) {
         buildPlants();
     }
@@ -342,63 +381,41 @@ void Realtime::saveViewportImage(std::string filePath) {
     // Make sure we have the right context and everything has been drawn
     makeCurrent();
 
-    GLint viewport[4];
-    glGetIntegerv(GL_VIEWPORT, viewport);
-    int fixedWidth = viewport[2];
-    int fixedHeight = viewport[3];
+    GLint previousDrawFBO, previousReadFBO, previousViewport[4];
+    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &previousDrawFBO);
+    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &previousReadFBO);
+    glGetIntegerv(GL_VIEWPORT, previousViewport);
+    const int fixedWidth = m_renderSize.width();
+    const int fixedHeight = m_renderSize.height();
 
-    // Create Frame Buffer
-    GLuint fbo;
+    GLuint fbo, texture;
     glGenFramebuffers(1, &fbo);
     glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-
-    // Create a color attachment texture
-    GLuint texture;
     glGenTextures(1, &texture);
     glBindTexture(GL_TEXTURE_2D, texture);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, fixedWidth, fixedHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, fixedWidth, fixedHeight,
+                 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
 
-    // Optional: Create a depth buffer if your rendering uses depth testing
-    GLuint rbo;
-    glGenRenderbuffers(1, &rbo);
-    glBindRenderbuffer(GL_RENDERBUFFER, rbo);
-    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, fixedWidth, fixedHeight);
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rbo);
+    QImage image;
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE) {
+        glViewport(0, 0, fixedWidth, fixedHeight);
+        paintGL();
 
-    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-        std::cerr << "Error: Framebuffer is not complete!" << std::endl;
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        return;
+        image = QImage(fixedWidth, fixedHeight, QImage::Format_RGBA8888);
+        glReadPixels(0, 0, fixedWidth, fixedHeight, GL_RGBA, GL_UNSIGNED_BYTE, image.bits());
+    } else {
+        std::cerr << "Error: Image capture framebuffer is incomplete" << std::endl;
     }
 
-    // Render to the FBO
-    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-    glViewport(0, 0, fixedWidth, fixedHeight);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, previousDrawFBO);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, previousReadFBO);
+    glViewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
+    glDeleteTextures(1, &texture);
+    glDeleteFramebuffers(1, &fbo);
 
-    // Clear and render your scene here
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    paintGL();
-
-    // Read pixels from framebuffer
-    std::vector<unsigned char> pixels(fixedWidth * fixedHeight * 3);
-    glReadPixels(0, 0, fixedWidth, fixedHeight, GL_RGB, GL_UNSIGNED_BYTE, pixels.data());
-
-    // Unbind the framebuffer to return to default rendering to the screen
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-
-    // Convert to QImage
-    QImage image(pixels.data(), fixedWidth, fixedHeight, QImage::Format_RGB888);
-    QImage flippedImage = image.mirrored(); // Flip the image vertically
-
-    // Save to file using Qt
-    QString qFilePath = QString::fromStdString(filePath);
-    if (!flippedImage.save(qFilePath)) {
+    if (!image.isNull() && !image.mirrored().save(QString::fromStdString(filePath))) {
         std::cerr << "Failed to save image to " << filePath << std::endl;
     }
-
-    // Clean up
-    glDeleteTextures(1, &texture);
-    glDeleteRenderbuffers(1, &rbo);
-    glDeleteFramebuffers(1, &fbo);
 }

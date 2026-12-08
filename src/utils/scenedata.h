@@ -40,6 +40,7 @@ struct SceneGlobalData {
     float kd; // Diffuse term
     float ks; // Specular term
     float kt; // Transparency; used for extra credit (refraction)
+    bool useHDRLighting;
 };
 
 // Struct which contains raw parsed data fro a single light

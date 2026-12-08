@@ -3,7 +3,9 @@
 
 #include <QHBoxLayout>
 #include <QVBoxLayout>
+#include <QDir>
 #include <QFileDialog>
+#include <QFormLayout>
 #include <QSettings>
 #include <QLabel>
 #include <QGroupBox>
@@ -19,6 +21,14 @@ void MainWindow::initialize() {
     hLayout->addLayout(vLayout);
     hLayout->addWidget(aspectRatioWidget, 1);
     this->setLayout(hLayout);
+
+    uploadFile = new QPushButton(tr("Load Scene"));
+    saveImage = new QPushButton(tr("Save Image"));
+    vLayout->addWidget(uploadFile);
+    vLayout->addWidget(saveImage);
+    connectUploadFile();
+    connectSaveImage();
+    addPostProcessingControls(vLayout);
 
     // // Create labels in sidebox
     // QFont font;
@@ -294,6 +304,49 @@ void MainWindow::initialize() {
     // onValChangeIterationBox(1);
 }
 
+void MainWindow::addPostProcessingControls(QVBoxLayout *layout) {
+    auto *group = new QGroupBox(tr("Post-processing"));
+    auto *form = new QFormLayout(group);
+    layout->addWidget(group);
+
+    auto addToggle = [this, form](const QString &label, bool &setting) {
+        auto *toggle = new QCheckBox(label);
+        toggle->setChecked(setting);
+        form->addRow(toggle);
+        connect(toggle, &QCheckBox::toggled, this, [this, &setting](bool checked) {
+            setting = checked;
+            realtime->settingsChanged();
+        });
+    };
+
+    auto addSlider = [this, form](const QString &label, int minimum, int maximum,
+                                  int value, int scale, auto &setting) {
+        auto *row = new QHBoxLayout;
+        auto *slider = new QSlider(Qt::Horizontal);
+        auto *valueLabel = new QLabel(QString::number(double(value) / scale));
+        slider->setRange(minimum, maximum);
+        slider->setValue(value);
+        row->addWidget(slider);
+        row->addWidget(valueLabel);
+        form->addRow(label, row);
+        connect(slider, &QSlider::valueChanged, this, [this, valueLabel, scale, &setting](int value) {
+            const double scaled = double(value) / scale;
+            setting = scaled;
+            valueLabel->setText(QString::number(scaled));
+            realtime->settingsChanged();
+        });
+    };
+
+    addToggle(tr("Bloom"), settings.bloomEnabled);
+    addSlider(tr("Threshold"), 0, 1000, qRound(settings.bloomThreshold * 100), 100, settings.bloomThreshold);
+    addSlider(tr("Intensity"), 0, 300, qRound(settings.bloomIntensity * 100), 100, settings.bloomIntensity);
+    addToggle(tr("Tone Mapping"), settings.toneMappingEnabled);
+    addSlider(tr("Exposure"), 1, 400, qRound(settings.exposure * 100), 100, settings.exposure);
+    addToggle(tr("ASCII"), settings.asciiEnabled);
+    addSlider(tr("Cell Size"), 4, 32, settings.asciiCellSize, 1, settings.asciiCellSize);
+    addToggle(tr("ASCII Color"), settings.asciiColor);
+}
+
 void MainWindow::finish() {
     realtime->finish();
     delete(realtime);
@@ -397,23 +450,9 @@ void MainWindow::connectExtraCredit() {
 // }
 
 void MainWindow::onUploadFile() {
-    // Get abs path of scene file
-    // QString configFilePath = QFileDialog::getOpenFileName(this, tr("Upload File"),
-    //                                                       QDir::currentPath()
-    //                                                           .append(QDir::separator())
-    //                                                           .append("scenefiles")
-    //                                                           .append(QDir::separator())
-    //                                                           .append("realtime")
-    //                                                           .append(QDir::separator())
-    //                                                           .append("required"), tr("Scene Files (*.json)"));
-
-    // just load the one scene
-    QString configFilePath = QString("scenefiles/gearup/lsystem_both.json");
-
-    if (configFilePath.isNull()) {
-        std::cout << "Failed to load null scenefile." << std::endl;
-        return;
-    }
+    const QString configFilePath = QFileDialog::getOpenFileName(
+        this, tr("Load Scene"), QStringLiteral("scenefiles"), tr("Scene Files (*.json)"));
+    if (configFilePath.isEmpty()) return;
 
     settings.sceneFilePath = configFilePath.toStdString();
 
@@ -429,16 +468,11 @@ void MainWindow::onSaveImage() {
     }
     std::string sceneName = settings.sceneFilePath.substr(0, settings.sceneFilePath.find_last_of("."));
     sceneName = sceneName.substr(sceneName.find_last_of("/")+1);
-    QString filePath = QFileDialog::getSaveFileName(this, tr("Save Image"),
-                                                    QDir::currentPath()
-                                                        .append(QDir::separator())
-                                                        .append("student_outputs")
-                                                        .append(QDir::separator())
-                                                        .append("realtime")
-                                                        .append(QDir::separator())
-                                                        .append("required")
-                                                        .append(QDir::separator())
-                                                        .append(sceneName), tr("Image Files (*.png)"));
+    const QString defaultPath = QDir(QStringLiteral("student_outputs")).filePath(
+        QString::fromStdString(sceneName) + QStringLiteral(".png"));
+    const QString filePath = QFileDialog::getSaveFileName(
+        this, tr("Save Image"), defaultPath, tr("Image Files (*.png)"));
+    if (filePath.isEmpty()) return;
     std::cout << "Saving image to: \"" << filePath.toStdString() << "\"." << std::endl;
     realtime->saveViewportImage(filePath.toStdString());
 }

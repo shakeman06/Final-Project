@@ -13,6 +13,7 @@ void ShaderSetter::setGlobals(GLuint shader, const SceneGlobalData &g) {
     glUniform1f(getLoc(shader, "k_a"), g.ka);
     glUniform1f(getLoc(shader, "k_d"), g.kd);
     glUniform1f(getLoc(shader, "k_s"), g.ks);
+    glUniform1i(getLoc(shader, "useHDRLighting"), g.useHDRLighting);
 }
 
 void ShaderSetter::setLights(GLuint shader, const std::vector<SceneLightData> &lights) {

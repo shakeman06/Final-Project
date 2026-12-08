@@ -4,7 +4,8 @@
     "ambientCoeff": 0.05,
     "diffuseCoeff": 0.9,
     "specularCoeff": 0.4,
-    "transparentCoeff": 1.0
+    "transparentCoeff": 1.0,
+    "useHDRLighting": true
   },
   "cameraData": {
     "position": [

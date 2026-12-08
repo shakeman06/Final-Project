@@ -1,16 +1,19 @@
 #include "postprocessing.h"
 #include "../shaderloader.h"
 
-void PostProcessing::initialize(int width, int height, GLuint defaultFBO)
+#include <stdexcept>
+#include <vector>
+
+void PostProcessing::initialize(int width, int height, GLuint defaultFBO, const ASCII &ascii)
 {
     m_fbo_width = width;
     m_fbo_height = height;
 
     m_passthrough_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/passthrough.frag");
 
-    m_ascii.initialize();
-
-    m_effects.push_back({"ASCII", m_ascii.getShader(), false});
+    m_effects[ToneMapping].shader = ShaderLoader::createShaderProgram(
+        ":/resources/shaders/texture.vert", ":/resources/shaders/tonemap.frag");
+    m_effects[Ascii].shader = ascii.getShader();
 
     std::vector<GLfloat> fullscreen_quad_data =
         { //     POSITIONS    //     UVs    //
@@ -68,8 +71,9 @@ void PostProcessing::makeFBOA(GLuint defaultFBO){
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_fbo_a_texture, 0);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, m_fbo_a_renderbuffer);
 
-    // Unbind the FBO
+    const bool complete = glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
     glBindFramebuffer(GL_FRAMEBUFFER, defaultFBO);
+    if (!complete) throw std::runtime_error("Scene framebuffer is incomplete");
 }
 
 void PostProcessing::makeFBOB(GLuint defaultFBO){
@@ -90,15 +94,19 @@ void PostProcessing::makeFBOB(GLuint defaultFBO){
 
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_fbo_b_texture, 0);
 
-    // Unbind the FBO
+    const bool complete = glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
     glBindFramebuffer(GL_FRAMEBUFFER, defaultFBO);
+    if (!complete) throw std::runtime_error("Post-processing framebuffer is incomplete");
 }
 
-void PostProcessing::paintTexture(GLuint texture, GLuint shader){
+void PostProcessing::paintTexture(GLuint texture, GLuint shader, const ASCII *ascii) {
     glUseProgram(shader);
 
-    GLint texLoc = glGetUniformLocation(shader, "myTexture");
-    glUniform1i(texLoc, 0);
+    const char *sampler = shader == m_passthrough_shader ? "tex" : "myTexture";
+    glUniform1i(glGetUniformLocation(shader, sampler), 0);
+    if (shader == m_effects[ToneMapping].shader) {
+        glUniform1f(glGetUniformLocation(shader, "exposure"), m_exposure);
+    }
 
     glBindVertexArray(m_fullscreen_vao);
 
@@ -106,15 +114,11 @@ void PostProcessing::paintTexture(GLuint texture, GLuint shader){
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture);
 
-    if(shader == m_ascii.getShader()) {
-        m_ascii.bind(m_fbo_width, m_fbo_height);
-    }
+    if (ascii) ascii->bind();
 
     glDrawArrays(GL_TRIANGLES, 0, 6);
 
-    if(shader == m_ascii.getShader()) {
-        m_ascii.unbind();
-    }
+    if (ascii) ascii->unbind();
 
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, 0);
@@ -123,24 +127,20 @@ void PostProcessing::paintTexture(GLuint texture, GLuint shader){
     glUseProgram(0);
 }
 
-GLuint PostProcessing::applyPingPong(GLuint texture){
-    bool writeToB = texture != m_fbo_b_texture;
+void PostProcessing::configure(bool toneMapping, float exposure, bool ascii) {
+    m_effects[ToneMapping].enabled = toneMapping;
+    m_effects[Ascii].enabled = ascii;
+    m_exposure = exposure;
+}
 
-    for (int i = 0; i < m_effects.size(); i++){
-        PostEffect effect = m_effects[i];
+GLuint PostProcessing::applyPingPong(GLuint texture, const ASCII &ascii) {
+    for (const PostEffect &effect : m_effects) {
         if (!effect.enabled) continue;
 
-        if(writeToB){
-            glBindFramebuffer(GL_FRAMEBUFFER, m_fbo_b);
-            paintTexture(texture, effect.shader);
-            texture = m_fbo_b_texture;
-        } else {
-            glBindFramebuffer(GL_FRAMEBUFFER, m_fbo_a);
-            paintTexture(texture, effect.shader);
-            texture = m_fbo_a_texture;
-        }
-
-        writeToB = !writeToB;
+        const bool writeToB = texture != m_fbo_b_texture;
+        glBindFramebuffer(GL_FRAMEBUFFER, writeToB ? m_fbo_b : m_fbo_a);
+        paintTexture(texture, effect.shader, effect.shader == ascii.getShader() ? &ascii : nullptr);
+        texture = writeToB ? m_fbo_b_texture : m_fbo_a_texture;
     }
 
     return texture;
@@ -167,14 +167,12 @@ void PostProcessing::resize(int width, int height, GLuint defaultFBO){
 }
 
 void PostProcessing::finish(){
-    m_ascii.finish();
-
+    glDeleteProgram(m_effects[ToneMapping].shader);
     glDeleteProgram(m_passthrough_shader);
     glDeleteVertexArrays(1, &m_fullscreen_vao);
     glDeleteBuffers(1, &m_fullscreen_vbo);
 
     deleteFBOs();
-    m_effects.clear();
 }
 
 GLuint PostProcessing::getFBO() const {
@@ -185,6 +183,6 @@ GLuint PostProcessing::getTexture() const {
     return m_fbo_a_texture;
 }
 
-GLuint PostProcessing::getPassthroughShader() const {
-    return m_passthrough_shader;
+void PostProcessing::present(GLuint texture) {
+    paintTexture(texture, m_passthrough_shader);
 }
