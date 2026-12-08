@@ -85,10 +85,26 @@ void MainWindow::initialize() {
         auto *control = new QSlider(Qt::Horizontal);
         control->setRange(min, max);
         control->setValue(qRound(double(setting) * scale));
+        auto *box = new QDoubleSpinBox();
+        box->setDecimals(scale == 1 ? 0 : 2);
+        box->setRange(double(min) / scale, double(max) / scale);
+        box->setSingleStep(scale == 1 ? 1.0 : 0.1);
+        box->setValue(double(setting));
+        auto *row = new QHBoxLayout();
+        row->addWidget(control);
+        row->addWidget(box);
         vLayout->addWidget(new QLabel(label));
-        vLayout->addWidget(control);
-        connect(control, &QSlider::valueChanged, this, [this, &setting, scale](int value) {
+        vLayout->addLayout(row);
+        connect(control, &QSlider::valueChanged, this, [this, &setting, scale, box](int value) {
             setting = float(value) / scale;
+            QSignalBlocker blocker(box);
+            box->setValue(double(value) / scale);
+            realtime->settingsChanged();
+        });
+        connect(box, &QDoubleSpinBox::valueChanged, this, [this, &setting, scale, control](double value) {
+            setting = static_cast<std::remove_reference_t<decltype(setting)>>(value);
+            QSignalBlocker blocker(control);
+            control->setValue(qRound(value * scale));
             realtime->settingsChanged();
         });
     };
