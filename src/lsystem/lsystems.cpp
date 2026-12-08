@@ -72,7 +72,37 @@ LSystemPreset LSystems::buildTree() {
                                                       {0.25f, 0.65f, 0.2f},
                                                       {0.2f, 0.3f, 0.2f}, 15.f);
     preset.hasLeaves = true;
-    preset.trunkRadius = 0.05f;
+    preset.trunkRadius = 0.04f;
+
+    std::string error;
+    if (!preset.isValid(error)) std::cerr << "Invalid L-system preset: " << error << std::endl;
+    return preset;
+}
+
+/**
+ * @brief LSystems::buildTree
+ * @return
+ */
+LSystemPreset LSystems::buildSporeTree() {
+    LSystemPreset preset;
+    preset.name = "Tree";
+
+    preset.initiator = LSystemPreset::toSymbols("FFX");
+    preset.rules["X"] = LSystemPreset::toSymbols("F[&X]/////[&X]///////[&X]");
+
+    preset.angleDegrees = 25.f;
+    preset.iterations = 6;
+    preset.angleJitter = 20.f;
+    preset.lengthJitter = .5f;
+
+    preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.08f, 0.03f},
+                                                        {0.45f, 0.28f, 0.12f},
+                                                        {0.1f, 0.1f, 0.1f}, 5.f);
+    preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
+                                                      {0.25f, 0.65f, 0.2f},
+                                                      {0.2f, 0.3f, 0.2f}, 15.f);
+    preset.hasLeaves = true;
+    preset.trunkRadius = 0.04f;
 
     std::string error;
     if (!preset.isValid(error)) std::cerr << "Invalid L-system preset: " << error << std::endl;

@@ -22,6 +22,7 @@ public:
 private:
     static LSystemPreset buildFanCoral();
     static LSystemPreset buildTree();
+    static LSystemPreset buildSporeTree();
 };
 
 #endif // LSYSTEMS_H

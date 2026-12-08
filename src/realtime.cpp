@@ -39,6 +39,7 @@ void Realtime::finish() {
     clearPlants();
 
     glDeleteProgram(m_shader);
+    m_post.finish();
 
     m_particles.finish();
     glDeleteProgram(m_particleShader);
@@ -49,6 +50,9 @@ void Realtime::finish() {
 void Realtime::initializeGL() {
     // set scenefile path
     settings.sceneFilePath = "scenefiles/gearup/lsystem_both.json";
+
+    int newW = int(size().width()  * m_devicePixelRatio);
+    int newH = int(size().height() * m_devicePixelRatio);
 
     m_devicePixelRatio = this->devicePixelRatio();
 
@@ -69,13 +73,14 @@ void Realtime::initializeGL() {
     // Tells OpenGL to only draw the front face
     glEnable(GL_CULL_FACE);
     // Tells OpenGL how big the screen is
-    glViewport(0, 0, size().width() * m_devicePixelRatio, size().height() * m_devicePixelRatio);
+    glViewport(0, 0, newW, newH);
 
     // Students: anything requiring OpenGL calls when the program starts should be done here
     m_meshes.initialize();
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
 
     m_shader = ShaderLoader::createShaderProgram(":/resources/shaders/default.vert", ":/resources/shaders/default.frag");
+    m_post.initialize(newW, newH, defaultFramebufferObject());
 
     m_particleShader = ShaderLoader::createShaderProgram(":/resources/shaders/particle.vert",
                                                          ":/resources/shaders/particle.frag");
@@ -85,7 +90,9 @@ void Realtime::initializeGL() {
 }
 
 void Realtime::paintGL() {
+    m_post.getFBO();
     // default shader first
+
     // clear the screen here
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     // Bind the shader
@@ -140,10 +147,14 @@ void Realtime::drawShapes(const std::vector<RenderShapeData> &shapes) {
 }
 
 void Realtime::resizeGL(int w, int h) {
+    int newW = int(size().width()  * m_devicePixelRatio);
+    int newH = int(size().height() * m_devicePixelRatio);
+
     // Tells OpenGL how big the screen is
-    glViewport(0, 0, size().width() * m_devicePixelRatio, size().height() * m_devicePixelRatio);
+    glViewport(0, 0, newW, newH);
     camera.setDimensions(w, h);
     camera.setProjectionMatrix();
+    m_post.resize(newW, newH, defaultFramebufferObject());
 
     // Students: anything requiring OpenGL calls when the program starts should be done here
 }

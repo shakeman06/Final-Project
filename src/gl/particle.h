@@ -9,7 +9,7 @@
 struct Particle {
     glm::vec2 position, velocity;
     glm::vec4 color;
-    float life;
+    float life = 3.0f;
 
     Particle()
         : position(0.0f), velocity(0.0f), color(1.0f), life(0.0f) { }
