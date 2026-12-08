@@ -24,7 +24,55 @@ void MainWindow::initialize() {
     vLayout->addWidget(uploadFile);
     connectUploadFile();
 
-    auto toggle = [this, vLayout](const QString &label, bool &setting) {
+    // Tessellation and camera controls (from Project 5)
+    p1Slider = new QSlider(Qt::Horizontal);
+    p1Slider->setRange(1, 25);
+    p1Box = new QSpinBox();
+    p1Box->setRange(1, 25);
+    p2Slider = new QSlider(Qt::Horizontal);
+    p2Slider->setRange(1, 25);
+    p2Box = new QSpinBox();
+    p2Box->setRange(1, 25);
+
+    nearSlider = new QSlider(Qt::Horizontal); // hundredths
+    nearSlider->setRange(1, 1000);
+    nearBox = new QDoubleSpinBox();
+    nearBox->setRange(0.01, 10.0);
+    nearBox->setSingleStep(0.1);
+    farSlider = new QSlider(Qt::Horizontal); // hundredths
+    farSlider->setRange(1000, 10000);
+    farBox = new QDoubleSpinBox();
+    farBox->setRange(10.0, 100.0);
+    farBox->setSingleStep(0.1);
+
+    // Initial values come from settings; set before connecting so nothing fires early
+    p1Slider->setValue(settings.shapeParameter1);
+    p1Box->setValue(settings.shapeParameter1);
+    p2Slider->setValue(settings.shapeParameter2);
+    p2Box->setValue(settings.shapeParameter2);
+    nearSlider->setValue(qRound(settings.nearPlane * 100.0));
+    nearBox->setValue(settings.nearPlane);
+    farSlider->setValue(qRound(settings.farPlane * 100.0));
+    farBox->setValue(settings.farPlane);
+
+    auto addRow = [vLayout](const QString &label, QWidget *slider, QWidget *box) {
+        auto *row = new QHBoxLayout();
+        row->addWidget(slider);
+        row->addWidget(box);
+        vLayout->addWidget(new QLabel(label));
+        vLayout->addLayout(row);
+    };
+    addRow(tr("Shape Parameter 1"), p1Slider, p1Box);
+    addRow(tr("Shape Parameter 2"), p2Slider, p2Box);
+    addRow(tr("Near Plane"), nearSlider, nearBox);
+    addRow(tr("Far Plane"), farSlider, farBox);
+
+    connectParam1();
+    connectParam2();
+    connectNear();
+    connectFar();
+
+    auto toggle =[this, vLayout](const QString &label, bool &setting) {
         auto *box = new QCheckBox(label);
         box->setChecked(setting);
         vLayout->addWidget(box);
@@ -506,14 +554,14 @@ void MainWindow::onValChangeFarSlider(int newValue) {
 }
 
 void MainWindow::onValChangeNearBox(double newValue) {
-    nearSlider->setValue(int(newValue*100.f));
+    nearSlider->setValue(qRound(newValue*100.0));
     //nearBox->setValue(newValue);
     settings.nearPlane = nearBox->value();
     realtime->settingsChanged();
 }
 
 void MainWindow::onValChangeFarBox(double newValue) {
-    farSlider->setValue(int(newValue*100.f));
+    farSlider->setValue(qRound(newValue*100.0));
     //farBox->setValue(newValue);
     settings.farPlane = farBox->value();
     realtime->settingsChanged();

@@ -59,7 +59,7 @@ void Realtime::initializeGL() {
     }
 
     // set scenefile path
-    settings.sceneFilePath = "scenefiles/gearup/lsystem_both.json";
+    settings.sceneFilePath = std::string(PROJECT_ROOT) + "/scenefiles/final/neon_reactor.json";
 
     m_devicePixelRatio = this->devicePixelRatio();
     int newW = int(size().width()  * m_devicePixelRatio);
@@ -257,6 +257,7 @@ void Realtime::buildPlants() {
 }
 
 void Realtime::settingsChanged() {
+    if (!isValid()) return; // called before initializeGL: GL objects don't exist yet
     camera.setProjectionMatrix();
 
     this->makeCurrent();

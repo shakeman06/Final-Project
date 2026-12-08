@@ -83,6 +83,9 @@ add_executable(${PROJECT_NAME}
 
 )
 
+# Lets the app find scenefiles/ no matter which directory it's launched from
+target_compile_definitions(${PROJECT_NAME} PRIVATE PROJECT_ROOT="${CMAKE_SOURCE_DIR}")
+
 # GLM: this creates its library and allows you to `#include "glm/..."`
 add_subdirectory(glm)
 
