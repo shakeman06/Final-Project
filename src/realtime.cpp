@@ -3,6 +3,7 @@
 #include <QCoreApplication>
 #include <QMouseEvent>
 #include <QKeyEvent>
+#include <QOpenGLContext>
 #include <iostream>
 #include "settings.h"
 #include "camera.h"
@@ -48,6 +49,15 @@ void Realtime::finish() {
 }
 
 void Realtime::initializeGL() {
+    auto *currentContext = QOpenGLContext::currentContext();
+    if (!currentContext || currentContext != context()) {
+        throw std::runtime_error("initializeGL requires the widget's current OpenGL context");
+    }
+    const auto format = currentContext->format();
+    if (format.profile() != QSurfaceFormat::CoreProfile || format.version() < std::pair{4, 1}) {
+        throw std::runtime_error("initializeGL requires an OpenGL 4.1 or newer core profile");
+    }
+
     // set scenefile path
     settings.sceneFilePath = "scenefiles/gearup/lsystem_both.json";
 
@@ -63,7 +73,8 @@ void Realtime::initializeGL() {
     glewExperimental = GL_TRUE;
     GLenum err = glewInit();
     if (err != GLEW_OK) {
-        std::cerr << "Error while initializing GL: " << glewGetErrorString(err) << std::endl;
+        throw std::runtime_error(std::string("GLEW initialization failed: ") +
+                                 reinterpret_cast<const char *>(glewGetErrorString(err)));
     }
     std::cout << "Initialized GL: Version " << glewGetString(GLEW_VERSION) << std::endl;
 
@@ -75,10 +86,10 @@ void Realtime::initializeGL() {
     glViewport(0, 0, newW, newH);
 
     // Students: anything requiring OpenGL calls when the program starts should be done here
+    m_shader = ShaderLoader::createShaderProgram(":/resources/shaders/default.vert", ":/resources/shaders/default.frag");
     m_meshes.initialize();
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
 
-    m_shader = ShaderLoader::createShaderProgram(":/resources/shaders/default.vert", ":/resources/shaders/default.frag");
     m_post.initialize(newW, newH, defaultFramebufferObject());
 
     m_particleShader = ShaderLoader::createShaderProgram(":/resources/shaders/particle.vert",

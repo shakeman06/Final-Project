@@ -3,6 +3,7 @@
 #include "GL/glew.h"
 #include <QFile>
 #include <iostream>
+#include <stdexcept>
 #include <QTextStream>
 class ShaderLoader{
 public:
@@ -12,19 +13,28 @@ public:
         GLuint fragmentShaderID = createShader(GL_FRAGMENT_SHADER, fragment_file_path);
         // Link the shader program.
         GLuint programID = glCreateProgram();
+        if (programID == 0) {
+            glDeleteShader(vertexShaderID);
+            glDeleteShader(fragmentShaderID);
+            throw std::runtime_error("glCreateProgram returned 0");
+        }
         glAttachShader(programID, vertexShaderID);
         glAttachShader(programID, fragmentShaderID);
         glLinkProgram(programID);
         // Print the info log if error
-        GLint status;
+        GLint status = GL_FALSE;
         glGetProgramiv(programID, GL_LINK_STATUS, &status);
         if (status == GL_FALSE) {
-            GLint length;
+            GLint length = 0;
             glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &length);
             std::string log(length, '\0');
-            glGetProgramInfoLog(programID, length, nullptr, &log[0]);
+            if (length > 0) glGetProgramInfoLog(programID, length, nullptr, log.data());
             glDeleteProgram(programID);
-            throw std::runtime_error(log);
+            glDeleteShader(vertexShaderID);
+            glDeleteShader(fragmentShaderID);
+            throw std::runtime_error(std::string("Failed to link ") + vertex_file_path + " with " +
+                                     fragment_file_path + ": " +
+                                     (log.empty() || log.front() == '\0' ? "OpenGL returned no linker log" : log.c_str()));
         }
         // Shaders no longer necessary, stored in program
         glDeleteShader(vertexShaderID);
@@ -34,6 +44,9 @@ public:
 private:
     static GLuint createShader(GLenum shaderType, const char *filepath){
         GLuint shaderID = glCreateShader(shaderType);
+        if (shaderID == 0) {
+            throw std::runtime_error(std::string("glCreateShader returned 0 for ") + filepath);
+        }
         // Read shader file.
         std::string code;
         QString filepathStr = QString(filepath);
@@ -49,15 +62,16 @@ private:
         glShaderSource(shaderID, 1, &codePtr, nullptr); // Assumes code is null terminated
         glCompileShader(shaderID);
         // Print info log if shader fails to compile.
-        GLint status;
+        GLint status = GL_FALSE;
         glGetShaderiv(shaderID, GL_COMPILE_STATUS, &status);
         if (status == GL_FALSE) {
-            GLint length;
+            GLint length = 0;
             glGetShaderiv(shaderID, GL_INFO_LOG_LENGTH, &length);
             std::string log(length, '\0');
-            glGetShaderInfoLog(shaderID, length, nullptr, &log[0]);
+            if (length > 0) glGetShaderInfoLog(shaderID, length, nullptr, log.data());
             glDeleteShader(shaderID);
-            throw std::runtime_error(log);
+            throw std::runtime_error(std::string("Failed to compile ") + filepath + ": " +
+                                     (log.empty() || log.front() == '\0' ? "OpenGL returned no compiler log" : log.c_str()));
         }
         return shaderID;
     }

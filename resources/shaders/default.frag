@@ -79,21 +79,17 @@ void main() {
         float lightLength = length(lightVec);
         vec3 L;
 
-        switch(light.type) {
-        case 0:
+        if (light.type == 0) {
             // point light
             L = normalize(lightVec);
             intensity = calcAttenuation(light, lightLength);
-            break;
-        case 1:
+        } else if (light.type == 1) {
             L = normalize(-light.dir);
-            break;
-        case 2:
+        } else if (light.type == 2) {
             // spot lgiht
             L = normalize(lightVec);
             intensity = calcAttenuation(light, lightLength) * spotFalloff(light, L);
-            break;
-        default:
+        } else {
             continue;
         }
 
