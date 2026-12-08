@@ -63,11 +63,12 @@ add_executable(${PROJECT_NAME}
     src/gl/particle.h
     src/gl/particle.cpp
 
-
-
-
-
-
+    src/instancing/instancing.cpp
+    src/instancing/instancing.h
+    src/postprocessing/postprocessing.cpp
+    src/postprocessing/postprocessing.h
+    src/postprocessing/ascii.cpp
+    src/postprocessing/ascii.h
 
     src/lsystem/lsystemgenerator.h src/lsystem/lsystemgenerator.cpp
     src/lsystem/turtle.h src/lsystem/turtle.cpp
@@ -111,6 +112,11 @@ qt6_add_resources(${PROJECT_NAME} "Resources"
         resources/shaders/default.vert
         resources/shaders/particle.frag
         resources/shaders/particle.vert
+        resources/shaders/phong_instanced.vert
+        resources/shaders/passthrough.frag
+        resources/shaders/texture.vert
+        resources/shaders/ascii.frag
+        resources/images/ascii_atlas.png
 )
 
 # GLEW: this provides support for Windows (including 64-bit)
