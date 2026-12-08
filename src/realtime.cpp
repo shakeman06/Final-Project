@@ -51,10 +51,9 @@ void Realtime::initializeGL() {
     // set scenefile path
     settings.sceneFilePath = "scenefiles/gearup/lsystem_both.json";
 
+    m_devicePixelRatio = devicePixelRatio();
     int newW = int(size().width()  * m_devicePixelRatio);
     int newH = int(size().height() * m_devicePixelRatio);
-
-    m_devicePixelRatio = this->devicePixelRatio();
 
     m_timer = startTimer(1000/60);
     m_elapsedTimer.start();

@@ -13,6 +13,7 @@
 #include <QTime>
 #include <QTimer>
 #include "camera.h"
+#include "postprocessing/postprocessing.h"
 #include "gl/shapemesh.h"
 #include "gl/particle.h"
 #include "lsystem/lsystemoperation.h"
@@ -61,6 +62,7 @@ private:
     GLuint m_particleShader = 0;
     ParticleGenerator m_particles;
 
+    PostProcessing m_post;
     Camera camera;
     RenderData renderData;
 

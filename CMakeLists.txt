@@ -69,6 +69,8 @@ add_executable(${PROJECT_NAME}
     src/postprocessing/postprocessing.h
     src/postprocessing/ascii.cpp
     src/postprocessing/ascii.h
+    src/postprocessing/bloom.cpp
+    src/postprocessing/bloom.h
 
     src/lsystem/lsystemgenerator.h src/lsystem/lsystemgenerator.cpp
     src/lsystem/turtle.h src/lsystem/turtle.cpp
@@ -116,6 +118,10 @@ qt6_add_resources(${PROJECT_NAME} "Resources"
         resources/shaders/passthrough.frag
         resources/shaders/texture.vert
         resources/shaders/ascii.frag
+        resources/shaders/brightpass.frag
+        resources/shaders/blur.frag
+        resources/shaders/bloomcombine.frag
+        resources/shaders/tonemap.frag
         resources/images/ascii_atlas.png
 )
 

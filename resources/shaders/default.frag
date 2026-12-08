@@ -38,9 +38,15 @@ struct Light {
 
 uniform Light lights[8];
 uniform int numLights;
+uniform bool useHDRLighting;
+
+const float PI = 3.14159265;
 
 // genertaed with Claude (start)
 float calcAttenuation(Light light, float d) {
+    if (useHDRLighting) {
+        return 1.0 / max(d * d, 0.0001);
+    }
     vec3 f = light.att;
     return min(1.0, 1.0 / (f.x + f.y * d + f.z * d * d));
 }
@@ -63,7 +69,7 @@ void main() {
     vec3 camNorm = normalize(camPos - worldPos);
 
     // add ambient component to output color
-    vec3 color = vec3(k_a*cAmbient);
+    vec3 color = k_a * cAmbient / (useHDRLighting ? PI : 1.0);
 
     // for each light
     for (int i = 0; i < numLights; i++) {
@@ -103,12 +109,17 @@ void main() {
         float reflIntensity = 0.0;
 
         // generated with Claude
-        if (specIntensity > 0.0 && NL > 0.0) {
+        if (specIntensity > 0.0 && NL > 0.0 && (!useHDRLighting || shininess > 0.0)) {
             reflIntensity = k_s * pow(specIntensity, shininess);
         }
         // generated with Claude
+        if (useHDRLighting) {
+            intensity *= 40.0;
+            diffIntensity /= PI;
+            reflIntensity *= (shininess + 2.0) / (2.0 * PI) * NL;
+        }
         color += intensity * light.color * (diffIntensity + reflIntensity * cSpecular);
     }
 
-    fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+    fragColor = vec4(useHDRLighting ? max(color, vec3(0.0)) : clamp(color, 0.0, 1.0), 1.0);
 }
