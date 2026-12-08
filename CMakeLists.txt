@@ -40,7 +40,6 @@ add_executable(${PROJECT_NAME}
     src/utils/scenedata.h
     src/utils/scenefilereader.h
     src/utils/sceneparser.h
-    src/utils/shaderloader.h
     src/utils/aspectratiowidget/aspectratiowidget.hpp
 
     src/camera.h
@@ -122,7 +121,6 @@ qt6_add_resources(${PROJECT_NAME} "Resources"
         resources/shaders/blur.frag
         resources/shaders/bloomcombine.frag
         resources/shaders/tonemap.frag
-        resources/shaders/invert.frag
         resources/images/ascii_atlas.png
 )
 

@@ -45,7 +45,6 @@ private:
     GLuint m_fbo_b_texture;
 
     GLuint m_passthrough_shader;
-    GLuint m_invert_shader;
     GLuint m_tonemap_shader;
     Bloom m_bloom;
 

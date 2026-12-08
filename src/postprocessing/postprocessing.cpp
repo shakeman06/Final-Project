@@ -8,13 +8,11 @@ void PostProcessing::initialize(int width, int height, GLuint defaultFBO)
     m_fbo_height = height;
 
     m_passthrough_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/passthrough.frag");
-    m_invert_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/invert.frag");
 
     m_ascii.initialize();
     m_bloom.initialize(width, height);
     m_tonemap_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/tonemap.frag");
 
-    m_effects.push_back({"Invert", m_invert_shader, false});
     m_effects.push_back({"Bloom", 0, false});
     m_effects.push_back({"Tone Mapping", m_tonemap_shader, false});
     m_effects.push_back({"ASCII", m_ascii.getShader(), false});
@@ -190,7 +188,6 @@ void PostProcessing::finish(){
     glDeleteProgram(m_tonemap_shader);
 
     glDeleteProgram(m_passthrough_shader);
-    glDeleteProgram(m_invert_shader);
     glDeleteVertexArrays(1, &m_fullscreen_vao);
     glDeleteBuffers(1, &m_fullscreen_vbo);
 

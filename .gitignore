@@ -178,5 +178,6 @@ Thumbs.db
 *.exe
 
 build
+.qtcreator/
 
 .idea
