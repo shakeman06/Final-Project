@@ -1,7 +1,7 @@
 #include "ascii.h"
 #include "../shaderloader.h"
+#include "../settings.h"
 
-#include <algorithm>
 #include <QImage>
 #include <QString>
 
@@ -13,6 +13,9 @@ void ASCII::initialize(){
 
     // Obtain image from filepath
     QImage atlas_image = QImage(atlas_filepath);
+
+    // Set cell size for upsampling
+    m_cellSize = 8.f;
 
     // Format image to fit OpenGL
     atlas_image = atlas_image.convertToFormat(QImage::Format_RGBA8888).mirrored();
@@ -35,32 +38,20 @@ void ASCII::initialize(){
     glUseProgram(0);
 }
 
-void ASCII::resize(int width, int height) {
-    m_width = width;
-    m_height = height;
-}
-
-void ASCII::setCellSize(int size) {
-    m_cellSize = std::clamp(size, 4, 32);
-}
-
-void ASCII::setColor(bool color) {
-    m_color = color;
-}
-
-void ASCII::bind() const {
+void ASCII::bind(int width, int height){
     GLint ssLoc = glGetUniformLocation(m_ascii_shader, "screenSize");
-    glUniform2f(ssLoc, m_width, m_height);
+    glUniform2f(ssLoc, width, height);
 
+    m_cellSize = settings.asciiCellSize;
     GLint csLoc = glGetUniformLocation(m_ascii_shader, "cellSize");
     glUniform2f(csLoc, m_cellSize, m_cellSize);
-    glUniform1i(glGetUniformLocation(m_ascii_shader, "useColor"), m_color);
+    glUniform1i(glGetUniformLocation(m_ascii_shader, "monochrome"), !settings.asciiColor);
 
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, m_ascii_atlas);
 }
 
-void ASCII::unbind() const {
+void ASCII::unbind(){
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, 0);
     glActiveTexture(GL_TEXTURE0);

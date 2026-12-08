@@ -9,7 +9,7 @@ struct Settings {
     int shapeParameter2 = 5;
 
     float nearPlane = 1;
-    float farPlane = 30;
+    float farPlane = 10;
 
     int density = 10;
     float life = 1.f;

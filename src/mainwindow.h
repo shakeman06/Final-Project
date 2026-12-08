@@ -6,8 +6,6 @@
 #include <QSpinBox>
 #include <QDoubleSpinBox>
 #include <QPushButton>
-
-class QVBoxLayout;
 #include "realtime.h"
 #include "utils/aspectratiowidget/aspectratiowidget.hpp"
 
@@ -20,7 +18,6 @@ public:
     void finish();
 
 private:
-    void addPostProcessingControls(QVBoxLayout *layout);
     void connectUIElements();
 
     void connectParam1();

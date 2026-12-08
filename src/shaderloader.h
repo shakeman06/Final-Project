@@ -24,8 +24,7 @@ public:
             std::string log(length, '\0');
             glGetProgramInfoLog(programID, length, nullptr, &log[0]);
             glDeleteProgram(programID);
-            throw std::runtime_error(std::string("Failed to link shader program: ") +
-                                     vertex_file_path + " + " + fragment_file_path + "\n" + log);
+            throw std::runtime_error(log);
         }
         // Shaders no longer necessary, stored in program
         glDeleteShader(vertexShaderID);
@@ -58,7 +57,7 @@ private:
             std::string log(length, '\0');
             glGetShaderInfoLog(shaderID, length, nullptr, &log[0]);
             glDeleteShader(shaderID);
-            throw std::runtime_error(std::string("Failed to compile shader: ") + filepath + "\n" + log);
+            throw std::runtime_error(log);
         }
         return shaderID;
     }

@@ -1,33 +1,35 @@
 #pragma once
 
 #include "GL/glew.h"
-#include <array>
+#include <vector>
+#include <string>
 #include "ascii.h"
+#include "bloom.h"
 
 struct PostEffect {
+    std::string name;
     GLuint shader;
-    bool enabled = false;
+    bool enabled = true;
 };
 
 class PostProcessing
 {
 public:
-    void initialize(int width, int height, GLuint defaultFBO, const ASCII &ascii);
+    void initialize(int width, int height, GLuint defaultFBO);
     void resize(int width, int height, GLuint defaultFBO);
     void finish();
 
-    void configure(bool toneMapping, float exposure, bool ascii);
-    GLuint applyPingPong(GLuint texture, const ASCII &ascii);
-    void present(GLuint texture);
+    GLuint applyPingPong(GLuint texture);
+    void paintTexture(GLuint texture, GLuint shader);
 
     GLuint getFBO() const;
     GLuint getTexture() const;
+    GLuint getPassthroughShader() const;
+
+    std::vector<PostEffect> m_effects;
+    ASCII m_ascii;
 
 private:
-    void paintTexture(GLuint texture, GLuint shader, const ASCII *ascii = nullptr);
-    enum Effect { ToneMapping, Ascii, EffectCount };
-    std::array<PostEffect, EffectCount> m_effects{};
-    float m_exposure = 0.5f;
     void makeFBOA(GLuint defaultFBO);
     void makeFBOB(GLuint defaultFBO);
     void deleteFBOs();
@@ -43,6 +45,9 @@ private:
     GLuint m_fbo_b_texture;
 
     GLuint m_passthrough_shader;
+    GLuint m_invert_shader;
+    GLuint m_tonemap_shader;
+    Bloom m_bloom;
 
     GLuint m_fullscreen_vbo;
     GLuint m_fullscreen_vao;
