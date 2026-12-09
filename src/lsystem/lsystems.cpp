@@ -109,9 +109,10 @@ LSystemPreset LSystems::buildSporeTree() {
                                                         {107, 97, 67},
                                                         {110, 79, 0}, 5.f);
 
-    preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
-                                                      {0.25f, 0.65f, 0.2f},
-                                                      {0.2f, 0.3f, 0.2f}, 15.f);
+    preset.leafMaterial = LSystemPreset::makeMaterial({23, 48, 59},
+                                                      {77, 161, 196},
+                                                      {135, 206, 235},
+                                                      15.f);
     preset.hasLeaves = true;
     preset.leavesSpore = true;
     preset.trunkRadius = 0.04f;
