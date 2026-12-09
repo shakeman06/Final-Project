@@ -13,9 +13,9 @@ void PostProcessing::initialize(int width, int height, GLuint defaultFBO)
     m_bloom.initialize(width, height);
     m_tonemap_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/tonemap.frag");
 
-    m_effects.push_back({"Bloom", 0, false});
-    m_effects.push_back({"Tone Mapping", m_tonemap_shader, false});
     m_effects.push_back({"ASCII", m_ascii.getShader(), false});
+    m_effects.push_back({"Tone Mapping", m_tonemap_shader, false});
+    m_effects.push_back({"Bloom", 0, false});
 
     std::vector<GLfloat> fullscreen_quad_data =
         { //     POSITIONS    //     UVs    //
