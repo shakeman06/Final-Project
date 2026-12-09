@@ -5,9 +5,9 @@
     "diffuseCoeff": 0.8,
     "specularCoeff": 0.4,
     "backgroundColor": [
-      0.0431,
-      0.1294,
-      0.2902
+      0,
+      0,
+      0
     ]
   },
   "cameraData": {
@@ -10126,6 +10126,12 @@
         0,
         5.0,
         0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        90
       ],
       "scale": [
         12.0,
