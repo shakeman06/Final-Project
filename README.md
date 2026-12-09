@@ -23,7 +23,6 @@
 
 | Setting | Range | What it does |
 |---|---|---|
-| Bloom | on or off | Adds a glow around bright areas. |
 | Bloom Threshold | 0 to 10 | How bright a pixel must be to glow (lower means more glow). |
 | Bloom Intensity | 0 to 3 | How strongly the glow is added back to the image. |
 | Tone Mapping | on or off | Compresses HDR brightness into the displayable range and applies gamma. |
@@ -33,9 +32,7 @@
 
 | Setting | Range | What it does |
 |---|---|---|
-| ASCII | on or off | Turns the text-character filter on. |
 | ASCII Cell Size | 4 to 32 | Pixels per character (smaller means more detail). |
-| ASCII Color | on or off | Tints each character with its cell color, or draws white only. |
 | ASCII Contrast | 0.2 to 1.5 | Brightness curve before picking a character (lower is brighter and denser). |
 | ASCII Max Glyph | 1 to 9 | Highest character in the 10 glyph set the filter may use (9 is the densest). |
 
