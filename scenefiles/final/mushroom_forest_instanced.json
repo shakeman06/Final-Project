@@ -10159,6 +10159,4206 @@
           ]
         }
       ]
+    },
+    {
+      "name": "fanCoral200",
+      "translate": [
+        -22.91,
+        -1.0,
+        -14.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        309.6
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral201",
+      "translate": [
+        -23.89,
+        -1.0,
+        -27.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        200.4
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral202",
+      "translate": [
+        16.61,
+        -1.0,
+        -12.25
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        276.5
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral203",
+      "translate": [
+        14.69,
+        -1.0,
+        -10.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        221.1
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral204",
+      "translate": [
+        -23.41,
+        -1.0,
+        0.39
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        293.3
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral205",
+      "translate": [
+        10.77,
+        -1.0,
+        -6.07
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        90.5
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral206",
+      "translate": [
+        28.3,
+        -1.0,
+        5.68
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        359.9
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral207",
+      "translate": [
+        0.56,
+        -1.0,
+        -34.41
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        200.7
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral208",
+      "translate": [
+        -12.62,
+        -1.0,
+        -16.5
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        253.4
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral209",
+      "translate": [
+        4.36,
+        -1.0,
+        -36.84
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        130.9
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral210",
+      "translate": [
+        -4.88,
+        -1.0,
+        -19.26
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        179.4
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral211",
+      "translate": [
+        -23.07,
+        -1.0,
+        -14.2
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        216.1
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral212",
+      "translate": [
+        -14.61,
+        -1.0,
+        -18.26
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        172.5
+      ],
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral213",
+      "translate": [
+        0.82,
+        -1.0,
+        -36.81
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        46.4
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral214",
+      "translate": [
+        -27.09,
+        -1.0,
+        -4.88
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        36.9
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral215",
+      "translate": [
+        7.03,
+        -1.0,
+        -15.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        82.4
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral216",
+      "translate": [
+        22.71,
+        -1.0,
+        -8.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        169.0
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral217",
+      "translate": [
+        25.3,
+        -1.0,
+        8.4
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        201.5
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral218",
+      "translate": [
+        9.85,
+        -1.0,
+        -23.54
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        180.7
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral219",
+      "translate": [
+        -4.23,
+        -1.0,
+        -24.16
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        11.9
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral220",
+      "translate": [
+        9.01,
+        -1.0,
+        -9.93
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        188.2
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral221",
+      "translate": [
+        -14.52,
+        -1.0,
+        -15.18
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        297.4
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral222",
+      "translate": [
+        18.07,
+        -1.0,
+        -11.78
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        299.3
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral223",
+      "translate": [
+        -11.16,
+        -1.0,
+        5.09
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        248.2
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral224",
+      "translate": [
+        16.71,
+        -1.0,
+        -13.79
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        347.5
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral225",
+      "translate": [
+        27.55,
+        -1.0,
+        1.59
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        23.1
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral226",
+      "translate": [
+        -14.15,
+        -1.0,
+        -14.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        269.1
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral227",
+      "translate": [
+        -5.53,
+        -1.0,
+        -16.88
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        0.1
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral228",
+      "translate": [
+        -25.06,
+        -1.0,
+        -0.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        223.6
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral229",
+      "translate": [
+        14.74,
+        -1.0,
+        6.95
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        228.7
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral230",
+      "translate": [
+        -20.79,
+        -1.0,
+        -23.27
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        277.0
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral231",
+      "translate": [
+        26.52,
+        -1.0,
+        -14.88
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        48.6
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral232",
+      "translate": [
+        -16.74,
+        -1.0,
+        -10.37
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        315.4
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral233",
+      "translate": [
+        0.03,
+        -1.0,
+        -34.03
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        336.6
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral234",
+      "translate": [
+        16.61,
+        -1.0,
+        5.01
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        148.3
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral235",
+      "translate": [
+        18.08,
+        -1.0,
+        -13.56
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        5.1
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral236",
+      "translate": [
+        -23.69,
+        -1.0,
+        3.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        124.9
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral237",
+      "translate": [
+        -8.97,
+        -1.0,
+        -1.83
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        183.7
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral238",
+      "translate": [
+        -10.5,
+        -1.0,
+        -23.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        43.7
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral239",
+      "translate": [
+        26.45,
+        -1.0,
+        -11.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        55.4
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral240",
+      "translate": [
+        0.92,
+        -1.0,
+        -17.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        215.4
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral241",
+      "translate": [
+        10.37,
+        -1.0,
+        -34.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        70.4
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral242",
+      "translate": [
+        24.83,
+        -1.0,
+        -35.87
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        302.0
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral243",
+      "translate": [
+        -18.78,
+        -1.0,
+        -4.59
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        46.5
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral244",
+      "translate": [
+        -20.46,
+        -1.0,
+        1.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        153.1
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral245",
+      "translate": [
+        -5.36,
+        -1.0,
+        -34.3
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        123.9
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral246",
+      "translate": [
+        -14.33,
+        -1.0,
+        -14.61
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        149.7
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral247",
+      "translate": [
+        -2.17,
+        -1.0,
+        -22.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        43.2
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral248",
+      "translate": [
+        17.4,
+        -1.0,
+        -0.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        305.2
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral249",
+      "translate": [
+        -16.24,
+        -1.0,
+        6.82
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        232.4
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral250",
+      "translate": [
+        20.54,
+        -1.0,
+        -6.49
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        126.7
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral251",
+      "translate": [
+        -20.67,
+        -1.0,
+        -11.59
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        193.8
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral252",
+      "translate": [
+        -23.47,
+        -1.0,
+        -4.35
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        204.5
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral253",
+      "translate": [
+        -17.24,
+        -1.0,
+        -24.15
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        200.1
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral254",
+      "translate": [
+        -23.96,
+        -1.0,
+        -25.61
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        61.7
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral255",
+      "translate": [
+        10.73,
+        -1.0,
+        -2.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        66.8
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral256",
+      "translate": [
+        7.49,
+        -1.0,
+        -14.19
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        301.5
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral257",
+      "translate": [
+        -12.68,
+        -1.0,
+        -23.21
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        22.6
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral258",
+      "translate": [
+        16.22,
+        -1.0,
+        -18.52
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        34.7
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral259",
+      "translate": [
+        -28.63,
+        -1.0,
+        -32.22
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        207.5
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral260",
+      "translate": [
+        25.7,
+        -1.0,
+        -21.54
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        218.6
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral261",
+      "translate": [
+        8.96,
+        -1.0,
+        -9.09
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        113.8
+      ],
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral262",
+      "translate": [
+        -17.17,
+        -1.0,
+        -16.25
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        316.2
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral263",
+      "translate": [
+        10.84,
+        -1.0,
+        2.48
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        332.5
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral264",
+      "translate": [
+        -6.85,
+        -1.0,
+        6.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        264.7
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral265",
+      "translate": [
+        -4.01,
+        -1.0,
+        -36.89
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        104.2
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral266",
+      "translate": [
+        27.02,
+        -1.0,
+        -0.41
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        276.4
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral267",
+      "translate": [
+        -11.03,
+        -1.0,
+        4.44
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        123.3
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral268",
+      "translate": [
+        -23.3,
+        -1.0,
+        -8.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        45.2
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral269",
+      "translate": [
+        -8.93,
+        -1.0,
+        -7.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        10.4
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral270",
+      "translate": [
+        4.4,
+        -1.0,
+        -21.27
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        86.2
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral271",
+      "translate": [
+        -4.95,
+        -1.0,
+        -27.68
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        195.5
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral272",
+      "translate": [
+        9.36,
+        -1.0,
+        5.93
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        142.9
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral273",
+      "translate": [
+        -14.83,
+        -1.0,
+        -31.06
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        99.7
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral274",
+      "translate": [
+        -1.51,
+        -1.0,
+        -25.6
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        339.9
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral275",
+      "translate": [
+        27.2,
+        -1.0,
+        -13.84
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        227.9
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral276",
+      "translate": [
+        14.89,
+        -1.0,
+        -23.08
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        4.1
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral277",
+      "translate": [
+        28.2,
+        -1.0,
+        -15.88
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        244.5
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral278",
+      "translate": [
+        21.3,
+        -1.0,
+        5.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        143.7
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral279",
+      "translate": [
+        28.08,
+        -1.0,
+        6.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        298.5
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral280",
+      "translate": [
+        -9.55,
+        -1.0,
+        -28.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        229.3
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral281",
+      "translate": [
+        2.65,
+        -1.0,
+        -15.72
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        209.0
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral282",
+      "translate": [
+        -18.82,
+        -1.0,
+        -8.48
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        321.8
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral283",
+      "translate": [
+        26.55,
+        -1.0,
+        0.25
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        252.8
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral284",
+      "translate": [
+        17.32,
+        -1.0,
+        -7.96
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        134.2
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral285",
+      "translate": [
+        13.49,
+        -1.0,
+        -31.52
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        359.6
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral286",
+      "translate": [
+        -28.91,
+        -1.0,
+        -27.8
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        209.7
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral287",
+      "translate": [
+        4.07,
+        -1.0,
+        6.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        346.7
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral288",
+      "translate": [
+        -20.6,
+        -1.0,
+        -14.09
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        263.7
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral289",
+      "translate": [
+        -10.15,
+        -1.0,
+        -25.71
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        213.4
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral290",
+      "translate": [
+        16.84,
+        -1.0,
+        -30.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        194.8
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral291",
+      "translate": [
+        -8.75,
+        -1.0,
+        7.72
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        268.9
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral292",
+      "translate": [
+        -29.44,
+        -1.0,
+        -9.52
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        152.2
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral293",
+      "translate": [
+        18.32,
+        -1.0,
+        4.4
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        358.9
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral294",
+      "translate": [
+        -19.83,
+        -1.0,
+        -13.74
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        194.1
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral295",
+      "translate": [
+        -20.25,
+        -1.0,
+        3.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        317.6
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond300",
+      "translate": [
+        8.28,
+        -1.0,
+        -37.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        132.5
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond301",
+      "translate": [
+        -17.14,
+        -1.0,
+        -30.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        45.5
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond302",
+      "translate": [
+        28.61,
+        -1.0,
+        -15.23
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        261.6
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond303",
+      "translate": [
+        -7.32,
+        -1.0,
+        -9.0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        125.2
+      ],
+      "scale": [
+        1.04,
+        1.04,
+        1.04
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond304",
+      "translate": [
+        24.12,
+        -1.0,
+        -32.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        298.3
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond305",
+      "translate": [
+        10.67,
+        -1.0,
+        -16.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        29.7
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond306",
+      "translate": [
+        16.35,
+        -1.0,
+        -33.87
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        112.3
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond307",
+      "translate": [
+        14.82,
+        -1.0,
+        -27.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        182.3
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond308",
+      "translate": [
+        -10.26,
+        -1.0,
+        4.63
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        308.6
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond309",
+      "translate": [
+        -6.02,
+        -1.0,
+        -29.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        79.3
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond310",
+      "translate": [
+        11.01,
+        -1.0,
+        -21.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        147.5
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond311",
+      "translate": [
+        17.79,
+        -1.0,
+        -20.06
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        267.5
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond312",
+      "translate": [
+        9.08,
+        -1.0,
+        -32.0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        300.8
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond313",
+      "translate": [
+        -10.96,
+        -1.0,
+        1.54
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        52.3
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond314",
+      "translate": [
+        7.3,
+        -1.0,
+        -26.99
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        202.1
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond315",
+      "translate": [
+        -22.67,
+        -1.0,
+        -24.21
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        144.4
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond316",
+      "translate": [
+        -28.71,
+        -1.0,
+        -4.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        121.3
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond317",
+      "translate": [
+        10.41,
+        -1.0,
+        5.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        305.0
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond318",
+      "translate": [
+        26.69,
+        -1.0,
+        -6.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        75.6
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond319",
+      "translate": [
+        -9.05,
+        -1.0,
+        -22.47
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        260.8
+      ],
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond320",
+      "translate": [
+        -29.37,
+        -1.0,
+        -11.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        120.2
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond321",
+      "translate": [
+        8.34,
+        -1.0,
+        -18.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        171.3
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond322",
+      "translate": [
+        22.91,
+        -1.0,
+        -22.08
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        79.2
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond323",
+      "translate": [
+        -22.81,
+        -1.0,
+        2.04
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        6.4
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond324",
+      "translate": [
+        -17.55,
+        -1.0,
+        -16.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        226.9
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond325",
+      "translate": [
+        -25.3,
+        -1.0,
+        -5.46
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        4.1
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond326",
+      "translate": [
+        -24.31,
+        -1.0,
+        -22.49
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        166.8
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond327",
+      "translate": [
+        6.06,
+        -1.0,
+        -29.97
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        204.3
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond328",
+      "translate": [
+        12.35,
+        -1.0,
+        -5.99
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        38.9
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond329",
+      "translate": [
+        -13.88,
+        -1.0,
+        -18.28
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        264.3
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond330",
+      "translate": [
+        28.82,
+        -1.0,
+        8.45
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        236.8
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond331",
+      "translate": [
+        -9.69,
+        -1.0,
+        -21.67
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        91.9
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond332",
+      "translate": [
+        22.55,
+        -1.0,
+        1.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        176.4
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond333",
+      "translate": [
+        -28.7,
+        -1.0,
+        0.02
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        271.8
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond334",
+      "translate": [
+        -18.18,
+        -1.0,
+        -25.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        144.0
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond335",
+      "translate": [
+        -17.01,
+        -1.0,
+        -35.45
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        23.2
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond336",
+      "translate": [
+        12.96,
+        -1.0,
+        -6.93
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        275.7
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond337",
+      "translate": [
+        -12.23,
+        -1.0,
+        -15.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        183.5
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond338",
+      "translate": [
+        1.09,
+        -1.0,
+        -22.72
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        122.3
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond339",
+      "translate": [
+        -19.22,
+        -1.0,
+        8.48
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        62.8
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond340",
+      "translate": [
+        -14.68,
+        -1.0,
+        6.53
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        187.4
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond341",
+      "translate": [
+        -7.22,
+        -1.0,
+        -33.0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        77.3
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond342",
+      "translate": [
+        -2.4,
+        -1.0,
+        -28.15
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        189.6
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond343",
+      "translate": [
+        -13.89,
+        -1.0,
+        3.07
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        201.2
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond344",
+      "translate": [
+        20.01,
+        -1.0,
+        -22.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        141.1
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond345",
+      "translate": [
+        6.61,
+        -1.0,
+        -12.66
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        198.5
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond346",
+      "translate": [
+        28.3,
+        -1.0,
+        -3.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        293.7
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond347",
+      "translate": [
+        9.09,
+        -1.0,
+        -35.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        12.4
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond348",
+      "translate": [
+        16.98,
+        -1.0,
+        6.23
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        96.3
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond349",
+      "translate": [
+        2.15,
+        -1.0,
+        -21.24
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        67.2
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond350",
+      "translate": [
+        -26.81,
+        -1.0,
+        -29.28
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        230.8
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond351",
+      "translate": [
+        -0.86,
+        -1.0,
+        -12.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        79.5
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond352",
+      "translate": [
+        -8.33,
+        -1.0,
+        -12.49
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        269.0
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond353",
+      "translate": [
+        -20.78,
+        -1.0,
+        -22.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        14.5
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond354",
+      "translate": [
+        -29.55,
+        -1.0,
+        -33.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        253.7
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond355",
+      "translate": [
+        18.4,
+        -1.0,
+        -25.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        59.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond356",
+      "translate": [
+        -18.62,
+        -1.0,
+        0.37
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        155.9
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond357",
+      "translate": [
+        19.57,
+        -1.0,
+        -29.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        348.5
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond358",
+      "translate": [
+        -17.34,
+        -1.0,
+        -30.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        151.9
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond359",
+      "translate": [
+        11.95,
+        -1.0,
+        7.52
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        158.6
+      ],
+      "scale": [
+        1.04,
+        1.04,
+        1.04
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond360",
+      "translate": [
+        26.4,
+        -1.0,
+        -9.49
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        322.9
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond361",
+      "translate": [
+        13.97,
+        -1.0,
+        -32.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        257.3
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond362",
+      "translate": [
+        7.02,
+        -1.0,
+        -30.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        230.8
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond363",
+      "translate": [
+        -18.74,
+        -1.0,
+        6.56
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        11.0
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond364",
+      "translate": [
+        27.77,
+        -1.0,
+        -7.53
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        284.2
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond365",
+      "translate": [
+        -12.92,
+        -1.0,
+        -20.83
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        187.6
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond366",
+      "translate": [
+        22.76,
+        -1.0,
+        1.5
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        49.7
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond367",
+      "translate": [
+        17.2,
+        -1.0,
+        -11.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        164.2
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond368",
+      "translate": [
+        6.21,
+        -1.0,
+        -10.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        241.2
+      ],
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond369",
+      "translate": [
+        -10.59,
+        -1.0,
+        -26.02
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        166.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond370",
+      "translate": [
+        -9.42,
+        -1.0,
+        0.82
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        190.9
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond371",
+      "translate": [
+        -24.15,
+        -1.0,
+        -25.02
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        212.5
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
     }
   ]
 }
