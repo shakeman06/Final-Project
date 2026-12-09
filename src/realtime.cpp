@@ -121,6 +121,9 @@ void Realtime::paintGL() {
                               camera.getProjectionMatrix(), glm::vec3(camera.getPosition()));
     ShaderSetter::setGlobals(m_shader, renderData.globalData);
     glUniform1i(glGetUniformLocation(m_shader, "useHDRLighting"), renderData.globalData.useHDRLighting);
+    glUniform1f(glGetUniformLocation(m_shader, "depthNear"), settings.depthNear);
+    glUniform1f(glGetUniformLocation(m_shader, "depthFar"), settings.depthFar);
+    glUniform1f(glGetUniformLocation(m_shader, "depthDim"), settings.depthDim);
     ShaderSetter::setLights(m_shader, renderData.lights);
 
     drawShapes(renderData.shapes);

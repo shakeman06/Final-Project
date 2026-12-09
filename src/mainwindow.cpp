@@ -2,6 +2,7 @@
 #include "settings.h"
 
 #include <QHBoxLayout>
+#include <QScrollArea>
 #include <QVBoxLayout>
 #include <QFileDialog>
 #include <QSettings>
@@ -16,10 +17,33 @@ void MainWindow::initialize() {
     QHBoxLayout *hLayout = new QHBoxLayout; // horizontal alignment
     QVBoxLayout *vLayout = new QVBoxLayout(); // vertical alignment
     vLayout->setAlignment(Qt::AlignTop);
-    hLayout->addLayout(vLayout);
+
+    // Scroll: claude generated start
+    auto *sidebar = new QWidget;
+    sidebar->setLayout(vLayout);
+    auto *scroll = new QScrollArea;
+    scroll->setWidget(sidebar);
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setFixedWidth(300);
+    hLayout->addWidget(scroll);
+    // claude generated end
+
     hLayout->addWidget(aspectRatioWidget, 1);
     this->setLayout(hLayout);
 
+    auto header = [vLayout](const QString &text) {
+        auto *label = new QLabel(text);
+        QFont font = label->font();
+        font.setBold(true);
+        font.setPointSize(font.pointSize() + 2);
+        label->setFont(font);
+        vLayout->addSpacing(10);
+        vLayout->addWidget(label);
+    };
+
+    header(tr("Scene"));
     uploadFile = new QPushButton(tr("Load Scene"));
     vLayout->addWidget(uploadFile);
     connectUploadFile();
@@ -64,6 +88,7 @@ void MainWindow::initialize() {
     };
     addRow(tr("Shape Parameter 1"), p1Slider, p1Box);
     addRow(tr("Shape Parameter 2"), p2Slider, p2Box);
+    header(tr("Camera"));
     addRow(tr("Near Plane"), nearSlider, nearBox);
     addRow(tr("Far Plane"), farSlider, farBox);
 
@@ -109,14 +134,24 @@ void MainWindow::initialize() {
         });
     };
 
+    header(tr("Depth Shading"));
+    slider(tr("Strength"), 0, 100, 100, settings.depthDim);
+    slider(tr("Start Distance"), 0, 2000, 100, settings.depthNear);
+    slider(tr("End Distance"), 0, 2000, 100, settings.depthFar);
+
+    header(tr("Post-processing"));
     toggle(tr("Bloom"), settings.bloomEnabled);
     slider(tr("Bloom Threshold"), 0, 1000, 100, settings.bloomThreshold);
     slider(tr("Bloom Intensity"), 0, 300, 100, settings.bloomIntensity);
     toggle(tr("Tone Mapping"), settings.toneMappingEnabled);
     slider(tr("Exposure"), 1, 400, 100, settings.exposure);
+
+    header(tr("ASCII"));
     toggle(tr("ASCII"), settings.asciiEnabled);
     slider(tr("ASCII Cell Size"), 4, 32, 1, settings.asciiCellSize);
     toggle(tr("ASCII Color"), settings.asciiColor);
+    slider(tr("ASCII Contrast"), 20, 150, 100, settings.asciiContrast);
+    slider(tr("ASCII Max Glyph"), 1, 9, 1, settings.asciiMaxGlyph);
 
     // // Create labels in sidebox
     // QFont font;
@@ -175,7 +210,7 @@ void MainWindow::initialize() {
     // // Create file uploader for scene file
     // uploadFile = new QPushButton();
     // uploadFile->setText(QStringLiteral("Upload Scene File"));
-    
+
     // saveImage = new QPushButton();
     // saveImage->setText(QStringLiteral("Save Image"));
 

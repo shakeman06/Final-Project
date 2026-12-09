@@ -46,6 +46,8 @@ void ASCII::bind(int width, int height){
     GLint csLoc = glGetUniformLocation(m_ascii_shader, "cellSize");
     glUniform2f(csLoc, m_cellSize, m_cellSize);
     glUniform1i(glGetUniformLocation(m_ascii_shader, "monochrome"), !settings.asciiColor);
+    glUniform1f(glGetUniformLocation(m_ascii_shader, "contrast"), settings.asciiContrast);
+    glUniform1i(glGetUniformLocation(m_ascii_shader, "maxGlyph"), settings.asciiMaxGlyph);
 
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, m_ascii_atlas);

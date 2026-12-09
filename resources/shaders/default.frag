@@ -25,6 +25,11 @@ uniform vec3 cDiffuse;
 uniform vec3 cSpecular;
 uniform float shininess;
 
+// DEPTH!
+uniform float depthNear;
+uniform float depthFar;
+uniform float depthDim;
+
 // light struct
 struct Light {
     int type;
@@ -116,6 +121,9 @@ void main() {
         }
         color += intensity * light.color * (diffIntensity + reflIntensity * cSpecular);
     }
+
+    float depthT = smoothstep(depthNear, max(depthFar, depthNear + 0.01), length(camPos - worldPos));
+    color *= mix(1.0, 1.0 - depthDim, depthT);
 
     fragColor = vec4(useHDRLighting ? max(color, vec3(0.0)) : clamp(color, 0.0, 1.0), 1.0);
 }
