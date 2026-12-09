@@ -6,7 +6,10 @@
 // The L-systems available to the scene. Code picks one of these for each object.
 enum class LSystemType {
     FanCoral,
-    Tree
+    Tree,
+    TreeSpore,
+    Bush,
+    Frond
 };
 
 /**
@@ -23,6 +26,9 @@ private:
     static LSystemPreset buildFanCoral();
     static LSystemPreset buildTree();
     static LSystemPreset buildSporeTree();
+    static LSystemPreset buildBush();
+    static LSystemPreset buildFrond();
+
 };
 
 #endif // LSYSTEMS_H

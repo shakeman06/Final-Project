@@ -1,0 +1,62 @@
+{
+  "name": "root",
+  "globalData": {
+    "ambientCoeff": 0.5,
+    "diffuseCoeff": 0.5,
+    "specularCoeff": 0.5,
+    "transparentCoeff": 0
+  },
+  "cameraData": {
+    "position": [0, 0.5, 7],
+    "up": [0, 1, 0],
+    "focus": [0, 0.3, 0],
+    "heightAngle": 40
+  },
+  "groups": [
+    {
+      "lights": [
+        { "type": "directional", "color": [1, 1, 1], "direction": [-1, -2, -1] }
+      ]
+    },
+    {
+      "name": "fanCoral",
+      "translate": [-2.5, -1, 0],
+      "scale": [2.5, 2.5, 2.5],
+      "primitives": [
+        { "type": "lsystem", "lsystem": "fanCoral", "diffuse": [1, 1, 1] }
+      ]
+    },
+    {
+      "name": "treeSpore",
+      "translate": [0, -1, 0],
+      "scale": [2.5, 2.5, 2.5],
+      "primitives": [
+        { "type": "lsystem", "lsystem": "treeSpore", "diffuse": [1, 1, 1], "emitter": true }
+      ]
+    },
+    {
+      "name": "bush",
+      "translate": [2.5, -1, 0],
+      "scale": [1.25, 1.25, 1.25],
+      "primitives": [
+        { "type": "lsystem", "lsystem": "bush", "diffuse": [1, 1, 1] }
+      ]
+    },
+    {
+      "name": "tree",
+      "translate": [5, -1, 0],
+      "scale": [2.5, 2.5, 2.5],
+      "primitives": [
+        { "type": "lsystem", "lsystem": "tree", "diffuse": [1, 1, 1], "emitter": true }
+      ]
+    },
+    {
+      "name": "frond",
+      "translate": [7.5, -1, 0],
+      "scale": [1.25, 1.25, 1.25],
+      "primitives": [
+        { "type": "lsystem", "lsystem": "frond", "diffuse": [1, 1, 1] }
+      ]
+    }
+  ]
+}

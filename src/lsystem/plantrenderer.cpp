@@ -15,26 +15,31 @@ void PlantRenderer::initialize() {
 }
 
 /**
- * @brief bake trees and generate shapes to build as mesh
+ * @brief bake one tree into a mesh, drawn once for every placement
  * @param shapes
- * @param objCtm
+ * @param placements
  */
-void PlantRenderer::bake(const std::vector<RenderShapeData> &shapes, const glm::mat4 &objCtm) {
+void PlantRenderer::bake(const std::vector<RenderShapeData> &shapes, const std::vector<glm::mat4> &placements) {
     Cylinder cylinder;
     cylinder.updateParams(BRANCH_PARAM1, BRANCH_PARAM2);
     Sphere sphere;
     sphere.updateParams(LEAF_PARAM1, LEAF_PARAM2);
 
-    // vertex lists
+    // vertex lists, baked in plant space (placement happens per instance)
+    const glm::mat4 identity(1.f);
     std::vector<float> branchData = bakeShapes(shapes, PrimitiveType::PRIMITIVE_CYLINDER,
-                                               cylinder.generateShape(), objCtm);
+                                               cylinder.generateShape(), identity);
     std::vector<float> leafData = bakeShapes(shapes, PrimitiveType::PRIMITIVE_SPHERE,
-                                             sphere.generateShape(), objCtm);
+                                             sphere.generateShape(), identity);
 
     m_hasBranches = !branchData.empty();
     m_hasLeaves = !leafData.empty();
     m_branches.upload(branchData);
     m_leaves.upload(leafData);
+
+    // attach placements to each mesh
+    m_branchInstances.initializeInstances(m_branches.vao(), placements);
+    m_leafInstances.initializeInstances(m_leaves.vao(), placements);
 
     // apply materials based on branch or leaf
     for (const RenderShapeData &shape : shapes) {
@@ -56,17 +61,19 @@ void PlantRenderer::paint(GLuint shader) const {
 
     if (m_hasBranches) {
         ShaderSetter::setObject(shader, identity, m_branchMaterial);
-        m_branches.paint();
+        m_branchInstances.paintInstances(m_branches.vao(), m_branches.vertexCount());
     }
     if (m_hasLeaves) {
         ShaderSetter::setObject(shader, identity, m_leafMaterial);
-        m_leaves.paint();
+        m_leafInstances.paintInstances(m_leaves.vao(), m_leaves.vertexCount());
     }
 }
 
 void PlantRenderer::finish() {
     m_branches.finish();
     m_leaves.finish();
+    m_branchInstances.finish();
+    m_leafInstances.finish();
 }
 
 /**

@@ -20,7 +20,7 @@ void Instancing::initializeInstances(GLuint vao, const std::vector<glm::mat4>& m
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Instancing::paintInstances(GLuint vao, int vertexCount){
+void Instancing::paintInstances(GLuint vao, int vertexCount) const {
     glBindVertexArray(vao);
     glDrawArraysInstanced(
         GL_TRIANGLES, 0, vertexCount, m_instance_matrices.size()

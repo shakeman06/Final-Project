@@ -61,12 +61,14 @@ private:
     Shapemesh m_meshes;
     GLuint m_particleShader = 0;
     ParticleGenerator m_particles;
+    std::vector<ParticleEmitter> m_emitters;
 
     PostProcessing m_post;
     Camera camera;
     RenderData renderData;
 
     GLuint m_shader;
+    GLuint m_instancedShader = 0;   // same lighting as m_shader, but takes a matrix per instance
 
     // lsystems
     std::vector<PlantRenderer> m_plants;

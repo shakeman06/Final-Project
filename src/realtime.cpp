@@ -5,6 +5,7 @@
 #include <QKeyEvent>
 #include <QOpenGLContext>
 #include <iostream>
+#include <map>
 #include "settings.h"
 #include "camera.h"
 #include "shaderloader.h"
@@ -40,6 +41,7 @@ void Realtime::finish() {
     clearPlants();
 
     glDeleteProgram(m_shader);
+    glDeleteProgram(m_instancedShader);
     m_post.finish();
 
     m_particles.finish();
@@ -59,7 +61,7 @@ void Realtime::initializeGL() {
     }
 
     // set scenefile path
-    settings.sceneFilePath = std::string(PROJECT_ROOT) + "/scenefiles/final/neon_reactor.json";
+    settings.sceneFilePath = std::string(PROJECT_ROOT) + "/scenefiles/final/lsystem_all.json";
 
     m_devicePixelRatio = this->devicePixelRatio();
     int newW = int(size().width()  * m_devicePixelRatio);
@@ -87,6 +89,7 @@ void Realtime::initializeGL() {
 
     // Students: anything requiring OpenGL calls when the program starts should be done here
     m_shader = ShaderLoader::createShaderProgram(":/resources/shaders/default.vert", ":/resources/shaders/default.frag");
+    m_instancedShader = ShaderLoader::createShaderProgram(":/resources/shaders/phong_instanced.vert", ":/resources/shaders/default.frag");
     m_meshes.initialize();
     m_meshes.updateParams(settings.shapeParameter1, settings.shapeParameter2);
 
@@ -121,8 +124,16 @@ void Realtime::paintGL() {
 
     drawShapes(renderData.shapes);
 
+    // plants are instanced, so use the instanced shader
+    glUseProgram(m_instancedShader);
+    ShaderSetter::setCamera(m_instancedShader, camera.getViewMatrix(),
+                            camera.getProjectionMatrix(), glm::vec3(camera.getPosition()));
+    ShaderSetter::setGlobals(m_instancedShader, renderData.globalData);
+    glUniform1i(glGetUniformLocation(m_instancedShader, "useHDRLighting"), renderData.globalData.useHDRLighting);
+    ShaderSetter::setLights(m_instancedShader, renderData.lights);
+
     for (const PlantRenderer &plant : m_plants) {
-        plant.paint(m_shader);
+        plant.paint(m_instancedShader);
     }
 
     // particle shader
@@ -192,6 +203,7 @@ void Realtime::resizeGL(int w, int h) {
 }
 
 void Realtime::sceneChanged() {
+    m_emitters.clear();
     // generated with Claude (start)
     if (!SceneParser::parse(settings.sceneFilePath, renderData)) {
         std::cerr << "Failed to load scene: " << settings.sceneFilePath << std::endl;
@@ -200,15 +212,13 @@ void Realtime::sceneChanged() {
     // generated with Claude (end)
 
     // particle emitters: every primitive marked "emitter": true
-    std::vector<ParticleEmitter> emitters;
     for (const RenderShapeData &s : renderData.shapes) {
+        if (s.primitive.type == PrimitiveType::PRIMITIVE_LSYSTEM) continue; // generated with Claude
         if (!s.primitive.isEmitter) continue;
-        emitters.push_back({ s.primitive.type,
+        m_emitters.push_back({ s.primitive.type,
                             s.ctm,
                             glm::inverse(glm::transpose(glm::mat3(s.ctm))) });
     }
-    m_particles.setEmitters(emitters);
-    std::cout << "particle emitters: " << emitters.size() << std::endl;   // temporary check
 
     makeCurrent();
     clearPlants();
@@ -226,8 +236,11 @@ void Realtime::sceneChanged() {
 void Realtime::buildPlants() {
     clearPlants();
     m_lastIterations = settings.iterations;
+    // reset emitters to just scene emitters
+    std::vector<ParticleEmitter> plantEmitters = m_emitters;
 
-    // check for l systems
+    // check for l systems, collecting where each type is placed in the scene
+    std::map<LSystemType, std::vector<glm::mat4>> placements;
     for (const RenderShapeData &s : renderData.shapes) {
         if (s.primitive.type == PrimitiveType::PRIMITIVE_LSYSTEM) {
 
@@ -239,21 +252,44 @@ void Realtime::buildPlants() {
                 continue;
             }
 
-            // generate tree
-            LSystemStateManager state;
-            state.setPreset(LSystems::get(type));
-
-            int clampIterations = std::clamp(settings.iterations, 1, 8);
-            state.setIterations(clampIterations);
-            state.setPlacement(glm::vec3(0.f), 1.f);
-            state.update();
-
-            // bake tree using ctm
-            m_plants.emplace_back();
-            m_plants.back().initialize();
-            m_plants.back().bake(state.getShapes(), s.ctm);
+            placements[type].push_back(s.ctm);
         }
     }
+
+    // generate each type once, drawn at every placement
+    for (const auto &[type, ctms] : placements) {
+
+        // generate tree
+        LSystemStateManager state;
+        const LSystemPreset &preset = LSystems::get(type);
+        state.setPreset(preset);
+
+        int clampIterations = std::clamp(settings.iterations, 1, 8);
+        state.setIterations(clampIterations);
+        state.setPlacement(glm::vec3(0.f), 1.f);
+        state.update();
+
+        // if any leaf emitters, add to list for every placement
+        if (preset.leavesSpore) {
+            for (const glm::mat4 &placement : ctms) {
+                for (const RenderShapeData &leaf : state.getShapes()) {
+                    if (leaf.primitive.type != PrimitiveType::PRIMITIVE_SPHERE) continue;
+                    glm::mat4 ctm = placement * leaf.ctm;
+                    plantEmitters.push_back({ PrimitiveType::PRIMITIVE_SPHERE, ctm,
+                                          glm::inverse(glm::transpose(glm::mat3(ctm))) });
+                }
+            }
+        }
+
+        // bake tree once, instanced at each ctm
+        m_plants.emplace_back();
+        m_plants.back().initialize();
+        m_plants.back().bake(state.getShapes(), ctms);
+    }
+    // set emitters combining scene and plant emitters
+    m_particles.setEmitters(plantEmitters);
+    std::cout << "particle emitters: " << m_emitters.size() << std::endl;   // temporary check
+
 }
 
 void Realtime::settingsChanged() {

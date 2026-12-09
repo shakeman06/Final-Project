@@ -7,7 +7,7 @@
 #include "utils/scenedata.h"
 
 struct Particle {
-    glm::vec2 position, velocity;
+    glm::vec3 position, velocity;
     glm::vec4 color;
     float life = 3.0f;
 
