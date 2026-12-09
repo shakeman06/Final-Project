@@ -21,7 +21,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/model.obj",
+          "meshFile": "final/meshes/mushroom1.obj",
           "ambient": [0.5, 0.25, 0.08],
           "diffuse": [0.95, 0.5, 0.15],
           "specular": [0.12, 0.1, 0.08],

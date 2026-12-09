@@ -9,6 +9,7 @@
 #include <map>
 #include <string>
 #include "gl/meshrenderer.h"
+#include "utils/meshloader.h"
 
 #include <unordered_map>
 #include <QElapsedTimer>
@@ -63,7 +64,7 @@ private:
 
     // mesh list/map
     Shapemesh m_meshes;
-    std::map<std::string, MeshRenderer> m_objMeshes;
+    std::map<std::string, std::vector<std::pair<MeshRenderer, MeshPart>>> m_objMeshes;
     GLuint m_particleShader = 0;
     ParticleGenerator m_particles;
     std::vector<ParticleEmitter> m_emitters;

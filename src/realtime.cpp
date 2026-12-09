@@ -41,7 +41,7 @@ void Realtime::finish() {
     m_meshes.finish();
     clearPlants();
 
-    for (auto &kv : m_objMeshes) kv.second.finish();
+    for (auto &kv : m_objMeshes) for (auto &pr : kv.second) pr.first.finish();
     m_objMeshes.clear();
 
     glDeleteProgram(m_shader);
@@ -121,7 +121,7 @@ void Realtime::paintGL() {
 
     // set in shadersetter
     ShaderSetter::setCamera(m_shader, camera.getViewMatrix(),
-                              camera.getProjectionMatrix(), glm::vec3(camera.getPosition()));
+                            camera.getProjectionMatrix(), glm::vec3(camera.getPosition()));
     ShaderSetter::setGlobals(m_shader, renderData.globalData);
     glUniform1i(glGetUniformLocation(m_shader, "useHDRLighting"), renderData.globalData.useHDRLighting);
     glUniform1f(glGetUniformLocation(m_shader, "depthNear"), settings.depthNear);
@@ -191,12 +191,26 @@ void Realtime::drawShapes(const std::vector<RenderShapeData> &shapes) {
             const std::string &file = obj.primitive.meshfile;
             auto it = m_objMeshes.find(file);
             if (it == m_objMeshes.end()) {
-                it = m_objMeshes.emplace(file, MeshRenderer()).first;
-                it->second.initialize();
-                it->second.upload(loadMesh(file));
+                it = m_objMeshes.emplace(file, std::vector<std::pair<MeshRenderer, MeshPart>>()).first;
+                for (MeshPart &mp : loadMeshParts(file)) {
+                    MeshRenderer r;
+                    r.initialize();
+                    r.upload(mp.data);
+                    mp.data.clear();
+                    it->second.emplace_back(r, std::move(mp));
+                }
             }
-            ShaderSetter::setObject(m_shader, obj.ctm, obj.primitive.material);
-            it->second.paint();
+            // one draw per material; scene file material is the fallback
+            for (auto &[r, mp] : it->second) {
+                SceneMaterial mat = obj.primitive.material;
+                if (mp.hasMat) {
+                    mat.cAmbient = mat.cDiffuse = glm::vec4(mp.kd, 1.f);
+                    mat.cSpecular = glm::vec4(mp.ks, 1.f);
+                    mat.shininess = mp.ns;
+                }
+                ShaderSetter::setObject(m_shader, obj.ctm, mat);
+                r.paint();
+            }
             continue;
         }
 
@@ -237,13 +251,13 @@ void Realtime::sceneChanged() {
         if (s.primitive.type == PrimitiveType::PRIMITIVE_LSYSTEM) continue; // generated with Claude
         if (!s.primitive.isEmitter) continue;
         m_emitters.push_back({ s.primitive.type,
-                            s.ctm,
-                            glm::inverse(glm::transpose(glm::mat3(s.ctm))) });
+                              s.ctm,
+                              glm::inverse(glm::transpose(glm::mat3(s.ctm))) });
     }
 
     makeCurrent();
     clearPlants();
-    for (auto &kv : m_objMeshes) kv.second.finish();
+    for (auto &kv : m_objMeshes) for (auto &pr : kv.second) pr.first.finish();
     m_objMeshes.clear();
     buildPlants();
 
@@ -299,7 +313,7 @@ void Realtime::buildPlants() {
                     if (leaf.primitive.type != PrimitiveType::PRIMITIVE_SPHERE) continue;
                     glm::mat4 ctm = placement * leaf.ctm;
                     plantEmitters.push_back({ PrimitiveType::PRIMITIVE_SPHERE, ctm,
-                                          glm::inverse(glm::transpose(glm::mat3(ctm))) });
+                                             glm::inverse(glm::transpose(glm::mat3(ctm))) });
                 }
             }
         }

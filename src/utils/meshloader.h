@@ -2,6 +2,15 @@
 
 #include <vector>
 #include <string>
+#include <glm/glm.hpp>
 
-// Loads OBJ
-std::vector<float> loadMesh(const std::string &path);
+// One piece of an OBJ that shares a material
+struct MeshPart {
+    std::vector<float> data;
+    bool hasMat = false;
+    glm::vec3 kd{0.f}, ks{0.f};
+    float ns = 10.f;
+};
+
+// Loads OBJ, split by material
+std::vector<MeshPart> loadMeshParts(const std::string &path);
