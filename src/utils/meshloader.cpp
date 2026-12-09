@@ -77,7 +77,7 @@ std::vector<MeshPart> loadMeshParts(const std::string &path) {
     }
     std::vector<MeshPart> parts;
     for (auto &[id, p] : byMat) {
-        if (byMat.size() > 1 && id >= 0 && id < (int)mats.size()) {   // single-material meshes keep the scene file color
+        if (id >= 0 && id < (int)mats.size()) {   // use the .mtl colors
             p.hasMat = true;
             p.kd = glm::vec3(mats[id].diffuse[0], mats[id].diffuse[1], mats[id].diffuse[2]);
             p.ks = glm::vec3(mats[id].specular[0], mats[id].specular[1], mats[id].specular[2]);
