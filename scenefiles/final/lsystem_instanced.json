@@ -1,0 +1,168 @@
+{
+  "name": "lsystem_instanced",
+  "globalData": { "ambientCoeff": 0.4, "diffuseCoeff": 0.8, "specularCoeff": 0.4 },
+  "cameraData": {
+    "position": [0.0, 3.0, 14.0],
+    "up": [0.0, 1.0, 0.0],
+    "focus": [0.0, 0.5, 0.0],
+    "heightAngle": 40.0
+  },
+  "groups": [
+    {
+      "lights": [
+        { "type": "directional", "color": [1.0, 1.0, 1.0], "direction": [-1.0, -1.0, -1.0] },
+        { "type": "point", "color": [0.6, 0.6, 0.6], "attenuationCoeff": [1.0, 0.1, 0.0] }
+      ],
+      "translate": [0.0, 3.0, 3.0]
+    },
+    {
+      "name": "ground",
+      "translate": [0.0, -1.05, 0.0],
+      "scale": [16.0, 0.1, 16.0],
+      "primitives": [
+        { "type": "cube", "ambient": [0.1, 0.12, 0.15], "diffuse": [0.25, 0.35, 0.45],
+          "specular": [0.1, 0.1, 0.1], "shininess": 5.0 }
+      ]
+    },
+    {
+      "name": "treeSpore1",
+      "translate": [-2.29, -1.0, -4.54],
+      "rotate": [0.0, 1.0, 0.0, 25.8],
+      "scale": [2.45, 2.45, 2.45],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore2",
+      "translate": [0.47, -1.0, -1.75],
+      "rotate": [0.0, 1.0, 0.0, 182.8],
+      "scale": [1.86, 1.86, 1.86],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore3",
+      "translate": [-6.01, -1.0, -0.86],
+      "rotate": [0.0, 1.0, 0.0, 32.7],
+      "scale": [1.87, 1.87, 1.87],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore4",
+      "translate": [-0.98, -1.0, 4.25],
+      "rotate": [0.0, 1.0, 0.0, 80.2],
+      "scale": [1.92, 1.92, 1.92],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore5",
+      "translate": [1.66, -1.0, 5.82],
+      "rotate": [0.0, 1.0, 0.0, 142.7],
+      "scale": [2.38, 2.38, 2.38],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore6",
+      "translate": [6.19, -1.0, -5.89],
+      "rotate": [0.0, 1.0, 0.0, 104.3],
+      "scale": [2.66, 2.66, 2.66],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore7",
+      "translate": [-4.62, -1.0, -4.97],
+      "rotate": [0.0, 1.0, 0.0, 293.9],
+      "scale": [2.11, 2.11, 2.11],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore8",
+      "translate": [-4.15, -1.0, 1.06],
+      "rotate": [0.0, 1.0, 0.0, 134.1],
+      "scale": [2.44, 2.44, 2.44],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore9",
+      "translate": [0.62, -1.0, -5.68],
+      "rotate": [0.0, 1.0, 0.0, 73.9],
+      "scale": [1.86, 1.86, 1.86],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "treeSpore10",
+      "translate": [2.35, -1.0, -0.94],
+      "rotate": [0.0, 1.0, 0.0, 210.8],
+      "scale": [2.11, 2.11, 2.11],
+      "primitives": [ { "type": "lsystem", "lsystem": "treeSpore" } ]
+    },
+    {
+      "name": "frond1",
+      "translate": [-0.61, -1.0, -2.6],
+      "rotate": [0.0, 1.0, 0.0, 251.5],
+      "scale": [2.59, 2.59, 2.59],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond2",
+      "translate": [-3.33, -1.0, 0.97],
+      "rotate": [0.0, 1.0, 0.0, 315.1],
+      "scale": [2.33, 2.33, 2.33],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond3",
+      "translate": [2.98, -1.0, -2.76],
+      "rotate": [0.0, 1.0, 0.0, 42.4],
+      "scale": [2.78, 2.78, 2.78],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond4",
+      "translate": [-1.06, -1.0, 3.34],
+      "rotate": [0.0, 1.0, 0.0, 175.9],
+      "scale": [1.95, 1.95, 1.95],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond5",
+      "translate": [-5.99, -1.0, 2.19],
+      "rotate": [0.0, 1.0, 0.0, 206.3],
+      "scale": [2.56, 2.56, 2.56],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond6",
+      "translate": [4.88, -1.0, -2.42],
+      "rotate": [0.0, 1.0, 0.0, 213.7],
+      "scale": [2.5, 2.5, 2.5],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond7",
+      "translate": [1.04, -1.0, -0.57],
+      "rotate": [0.0, 1.0, 0.0, 339.8],
+      "scale": [2.64, 2.64, 2.64],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond8",
+      "translate": [-0.34, -1.0, 2.13],
+      "rotate": [0.0, 1.0, 0.0, 252.7],
+      "scale": [1.86, 1.86, 1.86],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond9",
+      "translate": [1.91, -1.0, 6.41],
+      "rotate": [0.0, 1.0, 0.0, 102.6],
+      "scale": [2.62, 2.62, 2.62],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    },
+    {
+      "name": "frond10",
+      "translate": [-1.48, -1.0, 2.19],
+      "rotate": [0.0, 1.0, 0.0, 166.2],
+      "scale": [1.82, 1.82, 1.82],
+      "primitives": [ { "type": "lsystem", "lsystem": "frond" } ]
+    }
+  ]
+}

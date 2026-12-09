@@ -2,6 +2,7 @@
 #define PLANTRENDERER_H
 
 #include "gl/meshrenderer.h"
+#include "instancing/instancing.h"
 #include "utils/sceneparser.h"
 #include <GL/glew.h>
 #include <glm/glm.hpp>
@@ -15,7 +16,7 @@ public:
     void initialize();
     void paint(GLuint shader) const;
     void finish();
-    void bake(const std::vector<RenderShapeData> &shapes, const glm::mat4 &objCtm);
+    void bake(const std::vector<RenderShapeData> &shapes, const std::vector<glm::mat4> &placements);
 
 private:
     static std::vector<float> bakeShapes(const std::vector<RenderShapeData> &shapes, PrimitiveType type,
@@ -23,6 +24,10 @@ private:
 
     MeshRenderer m_branches;
     MeshRenderer m_leaves;
+
+    // one matrix per copy of this plant in the scene
+    Instancing m_branchInstances;
+    Instancing m_leafInstances;
 
     SceneMaterial m_branchMaterial{};
     SceneMaterial m_leafMaterial{};

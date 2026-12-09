@@ -39,6 +39,7 @@ struct LSystemPreset {
     SceneMaterial branchMaterial{};
     SceneMaterial leafMaterial{};
     bool hasLeaves = false;
+    bool leavesSpore = false;
     float trunkRadius = 0.015f;
     float branchShrink = 0.8f;
     float leafSize = 0.04f;

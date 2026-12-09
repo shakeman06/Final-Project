@@ -11,13 +11,22 @@ const LSystemPreset &LSystems::get(LSystemType type) {
     // built once, on first use
     static const LSystemPreset fanCoral = buildFanCoral();
     static const LSystemPreset tree = buildTree();
+    static const LSystemPreset treeSpore = buildSporeTree();
+    static const LSystemPreset bush = buildBush();
+    static const LSystemPreset frond = buildFrond();
 
     switch (type) {
-    case LSystemType::FanCoral:
-        return fanCoral;
-    case LSystemType::Tree:
-        return tree;
-    }
+        case LSystemType::FanCoral:
+            return fanCoral;
+        case LSystemType::Tree:
+            return tree;
+        case LSystemType::TreeSpore:
+            return treeSpore;
+        case LSystemType::Bush:
+            return bush;
+        case LSystemType::Frond:
+            return frond;
+        }
     return tree;
 }
 
@@ -80,12 +89,12 @@ LSystemPreset LSystems::buildTree() {
 }
 
 /**
- * @brief LSystems::buildTree
+ * @brief same as tree but with emitter tips
  * @return
  */
 LSystemPreset LSystems::buildSporeTree() {
     LSystemPreset preset;
-    preset.name = "Tree";
+    preset.name = "SporeTree";
 
     preset.initiator = LSystemPreset::toSymbols("FFX");
     preset.rules["X"] = LSystemPreset::toSymbols("F[&X]/////[&X]///////[&X]");
@@ -102,7 +111,70 @@ LSystemPreset LSystems::buildSporeTree() {
                                                       {0.25f, 0.65f, 0.2f},
                                                       {0.2f, 0.3f, 0.2f}, 15.f);
     preset.hasLeaves = true;
+    preset.leavesSpore = true;
     preset.trunkRadius = 0.04f;
+
+    std::string error;
+    if (!preset.isValid(error)) std::cerr << "Invalid L-system preset: " << error << std::endl;
+    return preset;
+}
+
+/**
+ * @brief LSystems::buildTree
+ * @return
+ */
+LSystemPreset LSystems::buildBush() {
+    LSystemPreset preset;
+    preset.name = "Bush";
+
+    preset.initiator = LSystemPreset::toSymbols("FX");
+    preset.rules["F"] = LSystemPreset::toSymbols("F/F-[-F+F]+[\+F-F]");
+    preset.rules["X"] = LSystemPreset::toSymbols("+F[/+F]+[-F]");
+
+    preset.angleDegrees = 25.f;
+    preset.iterations = 4;
+    preset.angleJitter = 10.f;
+    preset.lengthJitter = 1.f;
+
+    preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.6f, 0.1f},
+                                                        {0.45f, 0.6f, 0.12f},
+                                                        {0.1f, 0.1f, 0.1f}, 5.f);
+    preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
+                                                      {0.25f, 0.65f, 0.2f},
+                                                      {0.2f, 0.3f, 0.2f}, 15.f);
+    preset.hasLeaves = false;
+    preset.trunkRadius = 0.01f;
+
+    std::string error;
+    if (!preset.isValid(error)) std::cerr << "Invalid L-system preset: " << error << std::endl;
+    return preset;
+}
+
+/**
+ * @brief LSystems::buildTree
+ * @return
+ */
+LSystemPreset LSystems::buildFrond() {
+    LSystemPreset preset;
+    preset.name = "Frond";
+
+    preset.initiator = LSystemPreset::toSymbols("X");
+    preset.rules["X"] = LSystemPreset::toSymbols("F-[[X]+X]/+F[+FX]/-X");
+    preset.rules["F"] = LSystemPreset::toSymbols("FF");
+
+    preset.angleDegrees = 25.f;
+    preset.iterations = 6;
+    preset.angleJitter = 5.f;
+    preset.lengthJitter = .2f;
+
+    preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.6f, 0.1f},
+                                                        {0.45f, 0.6f, 0.12f},
+                                                        {0.1f, 0.1f, 0.1f}, 5.f);
+    preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
+                                                      {0.25f, 0.65f, 0.2f},
+                                                      {0.2f, 0.3f, 0.2f}, 15.f);
+    preset.hasLeaves = false;
+    preset.trunkRadius = 0.01f;
 
     std::string error;
     if (!preset.isValid(error)) std::cerr << "Invalid L-system preset: " << error << std::endl;
@@ -112,10 +184,24 @@ LSystemPreset LSystems::buildSporeTree() {
 // generated with Claude (start)
 bool LSystems::fromName(const std::string &name, LSystemType &out) {
     if (name == "fanCoral"){
-        out = LSystemType::FanCoral; return true;
+        out = LSystemType::FanCoral;
+        return true;
     }
     if (name == "tree") {
-        out = LSystemType::Tree;     return true;
+        out = LSystemType::Tree;
+        return true;
+    }
+    if (name == "treeSpore") {
+        out = LSystemType::TreeSpore;
+        return true;
+    }
+    if (name == "bush") {
+        out = LSystemType::Bush;
+        return true;
+    }
+    if (name == "frond") {
+        out = LSystemType::Frond;
+        return true;
     }
     return false;
 }

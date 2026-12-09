@@ -12,6 +12,10 @@ public:
     void paint() const;
     void finish();
 
+    // needed to attach instance data to this mesh
+    GLuint vao() const { return m_vao; }
+    GLsizei vertexCount() const { return m_vertexCount; }
+
 private:
     GLuint m_vao = 0;
     GLuint m_vbo = 0;

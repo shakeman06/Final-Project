@@ -47,6 +47,7 @@ std::vector<RenderShapeData> LSystemMesher::buildShapes(const std::vector<Segmen
         if (preset.hasLeaves && s.isTip) {
             shapes.push_back(makeShape(PrimitiveType::PRIMITIVE_SPHERE, preset.leafMaterial,
                                        leafMatrix(end, preset.leafSize * targetHeight)));
+
         }
     }
 

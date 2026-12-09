@@ -6,6 +6,7 @@
 #include "utils/scenedata.h"
 #include <glm/glm.hpp>
 #include <vector>
+#include "gl/particle.h"
 
 class LSystemMesher {
 public:
