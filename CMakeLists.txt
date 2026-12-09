@@ -32,6 +32,7 @@ add_executable(${PROJECT_NAME}
     src/settings.cpp
     src/utils/scenefilereader.cpp
     src/utils/sceneparser.cpp
+    src/utils/meshloader.cpp
 
     src/mainwindow.h
     src/realtime.h
@@ -40,6 +41,7 @@ add_executable(${PROJECT_NAME}
     src/utils/scenedata.h
     src/utils/scenefilereader.h
     src/utils/sceneparser.h
+    src/utils/meshloader.h
     src/utils/aspectratiowidget/aspectratiowidget.hpp
 
     src/camera.h

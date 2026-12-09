@@ -6,6 +6,9 @@
 #endif
 #include <GL/glew.h>
 #include <glm/glm.hpp>
+#include <map>
+#include <string>
+#include "gl/meshrenderer.h"
 
 #include <unordered_map>
 #include <QElapsedTimer>
@@ -19,6 +22,7 @@
 #include "lsystem/lsystemoperation.h"
 #include "lsystem/lsystems.h"
 #include "lsystem/plantrenderer.h"
+
 
 class Realtime : public QOpenGLWidget
 {
@@ -59,6 +63,7 @@ private:
 
     // mesh list/map
     Shapemesh m_meshes;
+    std::map<std::string, MeshRenderer> m_objMeshes;
     GLuint m_particleShader = 0;
     ParticleGenerator m_particles;
 

@@ -11,6 +11,7 @@
 #include "gl/shadersetter.h"
 #include "gl/particle.h"
 #include "lsystem/lsystemoperation.h"
+#include "utils/meshloader.h"
 
 // ================== Rendering the Scene!
 
@@ -38,6 +39,9 @@ void Realtime::finish() {
     // Students: anything requiring OpenGL calls when the program exits should be done here
     m_meshes.finish();
     clearPlants();
+
+    for (auto &kv : m_objMeshes) kv.second.finish();
+    m_objMeshes.clear();
 
     glDeleteProgram(m_shader);
     m_post.finish();
@@ -168,7 +172,21 @@ void Realtime::drawShapes(const std::vector<RenderShapeData> &shapes) {
     for (const RenderShapeData &obj : shapes) {
         // genertaed with Claude (start)
         PrimitiveType type = obj.primitive.type;
-        if (!m_meshes.has(type)) continue;   // skip .obj meshes, etc.
+
+        if (type == PrimitiveType::PRIMITIVE_MESH) {
+            const std::string &file = obj.primitive.meshfile;
+            auto it = m_objMeshes.find(file);
+            if (it == m_objMeshes.end()) {
+                it = m_objMeshes.emplace(file, MeshRenderer()).first;
+                it->second.initialize();
+                it->second.upload(loadMesh(file));
+            }
+            ShaderSetter::setObject(m_shader, obj.ctm, obj.primitive.material);
+            it->second.paint();
+            continue;
+        }
+
+        if (!m_meshes.has(type)) continue;
         // genertaed with Claude (end)
 
         ShaderSetter::setObject(m_shader, obj.ctm, obj.primitive.material);
@@ -212,6 +230,8 @@ void Realtime::sceneChanged() {
 
     makeCurrent();
     clearPlants();
+    for (auto &kv : m_objMeshes) kv.second.finish();
+    m_objMeshes.clear();
     buildPlants();
 
     // set camera
