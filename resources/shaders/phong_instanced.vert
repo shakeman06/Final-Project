@@ -14,9 +14,9 @@ void main() {
     vec4 world4 = instanceMatrix * vec4(position3d, 1.0);
     worldPos = vec3(world4);
 
-    // Each instance has its own matrix, so the normal matrix has to be computed here
-    mat3 normalMatrix = transpose(inverse(mat3(instanceMatrix)));
-    worldNormal = normalize(normalMatrix * normal3d);
+    // Instances only use rotation, translation and uniform scale, so the matrix itself rotates
+    // normals correctly once normalized (no per-vertex inverse needed)
+    worldNormal = normalize(mat3(instanceMatrix) * normal3d);
 
     gl_Position = projMatrix * viewMatrix * world4;
 }

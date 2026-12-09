@@ -47,9 +47,9 @@ LSystemPreset LSystems::buildFanCoral() {
     preset.lengthJitter = .2f;
 
     // coral orange, no leaves, thin branches
-    preset.branchMaterial = LSystemPreset::makeMaterial({0.25f, 0.08f, 0.05f},
-                                                        {0.9f, 0.38f, 0.22f},
-                                                        {0.3f, 0.3f, 0.3f}, 20.f);
+    preset.branchMaterial = LSystemPreset::makeMaterial({242, 162, 115},
+                                                        {230, 52, 82},
+                                                        {255, 85, 85}, 20.f);
     preset.hasLeaves = false;
     preset.trunkRadius = 0.02f;
 
@@ -74,9 +74,10 @@ LSystemPreset LSystems::buildTree() {
     preset.angleJitter = 20.f;
     preset.lengthJitter = .5f;
 
-    preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.08f, 0.03f},
-                                                        {0.45f, 0.28f, 0.12f},
-                                                        {0.1f, 0.1f, 0.1f}, 5.f);
+    preset.branchMaterial = LSystemPreset::makeMaterial({125, 77, 7},
+                                                        {107, 97, 67},
+                                                        {110, 79, 0}, 5.f);
+
     preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
                                                       {0.25f, 0.65f, 0.2f},
                                                       {0.2f, 0.3f, 0.2f}, 15.f);
@@ -104,9 +105,10 @@ LSystemPreset LSystems::buildSporeTree() {
     preset.angleJitter = 20.f;
     preset.lengthJitter = .5f;
 
-    preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.08f, 0.03f},
-                                                        {0.45f, 0.28f, 0.12f},
-                                                        {0.1f, 0.1f, 0.1f}, 5.f);
+    preset.branchMaterial = LSystemPreset::makeMaterial({125, 77, 7},
+                                                        {107, 97, 67},
+                                                        {110, 79, 0}, 5.f);
+
     preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
                                                       {0.25f, 0.65f, 0.2f},
                                                       {0.2f, 0.3f, 0.2f}, 15.f);
@@ -133,15 +135,14 @@ LSystemPreset LSystems::buildBush() {
 
     preset.angleDegrees = 25.f;
     preset.iterations = 4;
+    preset.maxIterations = 4;
     preset.angleJitter = 10.f;
     preset.lengthJitter = 1.f;
 
-    preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.6f, 0.1f},
-                                                        {0.45f, 0.6f, 0.12f},
-                                                        {0.1f, 0.1f, 0.1f}, 5.f);
-    preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
-                                                      {0.25f, 0.65f, 0.2f},
-                                                      {0.2f, 0.3f, 0.2f}, 15.f);
+    preset.branchMaterial = LSystemPreset::makeMaterial({121, 191, 65},
+                                                        {56, 150, 37},
+                                                        {121, 191, 65}, 5.f);
+
     preset.hasLeaves = false;
     preset.trunkRadius = 0.01f;
 
@@ -164,15 +165,14 @@ LSystemPreset LSystems::buildFrond() {
 
     preset.angleDegrees = 25.f;
     preset.iterations = 6;
+    preset.maxIterations = 4;
     preset.angleJitter = 5.f;
     preset.lengthJitter = .2f;
 
-    preset.branchMaterial = LSystemPreset::makeMaterial({0.15f, 0.6f, 0.1f},
-                                                        {0.45f, 0.6f, 0.12f},
-                                                        {0.1f, 0.1f, 0.1f}, 5.f);
-    preset.leafMaterial = LSystemPreset::makeMaterial({0.05f, 0.15f, 0.05f},
-                                                      {0.25f, 0.65f, 0.2f},
-                                                      {0.2f, 0.3f, 0.2f}, 15.f);
+    preset.branchMaterial = LSystemPreset::makeMaterial({107, 153, 44},
+                                                        {107, 153, 44},
+                                                        {65, 173, 10}, 5.f);
+
     preset.hasLeaves = false;
     preset.trunkRadius = 0.01f;
 

@@ -3,7 +3,12 @@
   "globalData": {
     "ambientCoeff": 0.4,
     "diffuseCoeff": 0.8,
-    "specularCoeff": 0.4
+    "specularCoeff": 0.4,
+    "backgroundColor": [
+      0.0431,
+      0.1294,
+      0.2902
+    ]
   },
   "cameraData": {
     "position": [
@@ -25,13 +30,18 @@
   },
   "groups": [
     {
+      "translate": [
+        0,
+        7,
+        8
+      ],
       "lights": [
         {
           "type": "directional",
           "color": [
-            0.9,
-            0.9,
-            0.95
+            0.18,
+            0.17,
+            0.145
           ],
           "direction": [
             -0.5,
@@ -52,33 +62,138 @@
             0
           ]
         }
-      ],
-      "translate": [
-        0,
-        7,
-        8
       ]
     },
     {
+      "translate": [
+        -9,
+        5,
+        -4
+      ],
       "lights": [
         {
           "type": "point",
           "color": [
             0.25,
             0.55,
-            0.65
+            1.0
           ],
           "attenuationCoeff": [
             1,
-            0.05,
-            0.01
+            0.08,
+            0.014
           ]
         }
-      ],
+      ]
+    },
+    {
       "translate": [
-        -9,
-        5,
-        -4
+        -14,
+        2.0,
+        -14
+      ],
+      "lights": [
+        {
+          "type": "point",
+          "color": [
+            1.0,
+            0.35,
+            0.75
+          ],
+          "attenuationCoeff": [
+            1,
+            0.08,
+            0.014
+          ]
+        }
+      ]
+    },
+    {
+      "translate": [
+        12,
+        2.5,
+        -18
+      ],
+      "lights": [
+        {
+          "type": "point",
+          "color": [
+            1.0,
+            0.35,
+            0.75
+          ],
+          "attenuationCoeff": [
+            1,
+            0.08,
+            0.014
+          ]
+        }
+      ]
+    },
+    {
+      "translate": [
+        -3,
+        1.5,
+        -8
+      ],
+      "lights": [
+        {
+          "type": "point",
+          "color": [
+            0.25,
+            0.55,
+            1.0
+          ],
+          "attenuationCoeff": [
+            1,
+            0.08,
+            0.014
+          ]
+        }
+      ]
+    },
+    {
+      "translate": [
+        15,
+        2.0,
+        2
+      ],
+      "lights": [
+        {
+          "type": "point",
+          "color": [
+            0.25,
+            0.55,
+            1.0
+          ],
+          "attenuationCoeff": [
+            1,
+            0.08,
+            0.014
+          ]
+        }
+      ]
+    },
+    {
+      "translate": [
+        -17,
+        2.5,
+        3
+      ],
+      "lights": [
+        {
+          "type": "point",
+          "color": [
+            1.0,
+            0.35,
+            0.75
+          ],
+          "attenuationCoeff": [
+            1,
+            0.08,
+            0.014
+          ]
+        }
       ]
     },
     {
@@ -136,7 +251,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_001.obj",
+          "meshFile": "final/meshes/mushroom_001.obj",
           "ambient": [
             0.275,
             0.19,
@@ -178,7 +293,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_002.obj",
+          "meshFile": "final/meshes/mushroom_002.obj",
           "ambient": [
             0.2,
             0.125,
@@ -220,7 +335,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_003.obj",
+          "meshFile": "final/meshes/mushroom_003.obj",
           "ambient": [
             0.223,
             0.112,
@@ -262,7 +377,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_004.obj",
+          "meshFile": "final/meshes/mushroom_004.obj",
           "ambient": [
             0.223,
             0.112,
@@ -304,7 +419,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_005.obj",
+          "meshFile": "final/meshes/mushroom_005.obj",
           "ambient": [
             0.223,
             0.112,
@@ -328,9 +443,9 @@
     {
       "name": "mushroom 6 Mushroom_006",
       "translate": [
-        3.21,
+        4.08,
         1.783,
-        -4.24
+        -5.39
       ],
       "rotate": [
         0,
@@ -346,7 +461,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_006.obj",
+          "meshFile": "final/meshes/mushroom_006.obj",
           "ambient": [
             0.411,
             0.028,
@@ -370,9 +485,9 @@
     {
       "name": "mushroom 7 Mushroom_007",
       "translate": [
-        -4.94,
+        -6.42,
         1.728,
-        -1.49
+        -1.94
       ],
       "rotate": [
         0,
@@ -388,7 +503,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_007.obj",
+          "meshFile": "final/meshes/mushroom_007.obj",
           "ambient": [
             0.411,
             0.028,
@@ -430,7 +545,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_008.obj",
+          "meshFile": "final/meshes/mushroom_008.obj",
           "ambient": [
             0.42,
             0.405,
@@ -472,7 +587,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_009.obj",
+          "meshFile": "final/meshes/mushroom_009.obj",
           "ambient": [
             0.16,
             0.135,
@@ -514,7 +629,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_001.obj",
+          "meshFile": "final/meshes/mushroom_001.obj",
           "ambient": [
             0.275,
             0.19,
@@ -556,7 +671,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_002.obj",
+          "meshFile": "final/meshes/mushroom_002.obj",
           "ambient": [
             0.2,
             0.125,
@@ -598,7 +713,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_003.obj",
+          "meshFile": "final/meshes/mushroom_003.obj",
           "ambient": [
             0.223,
             0.112,
@@ -640,7 +755,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_004.obj",
+          "meshFile": "final/meshes/mushroom_004.obj",
           "ambient": [
             0.223,
             0.112,
@@ -682,7 +797,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_005.obj",
+          "meshFile": "final/meshes/mushroom_005.obj",
           "ambient": [
             0.223,
             0.112,
@@ -706,9 +821,9 @@
     {
       "name": "mushroom 15 Mushroom_006",
       "translate": [
-        1.64,
+        3.14,
         1.238,
-        2.81
+        5.37
       ],
       "rotate": [
         0,
@@ -724,7 +839,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_006.obj",
+          "meshFile": "final/meshes/mushroom_006.obj",
           "ambient": [
             0.411,
             0.028,
@@ -766,7 +881,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_007.obj",
+          "meshFile": "final/meshes/mushroom_007.obj",
           "ambient": [
             0.411,
             0.028,
@@ -808,7 +923,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_008.obj",
+          "meshFile": "final/meshes/mushroom_008.obj",
           "ambient": [
             0.42,
             0.405,
@@ -850,7 +965,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_009.obj",
+          "meshFile": "final/meshes/mushroom_009.obj",
           "ambient": [
             0.16,
             0.135,
@@ -892,7 +1007,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_001.obj",
+          "meshFile": "final/meshes/mushroom_001.obj",
           "ambient": [
             0.275,
             0.19,
@@ -934,7 +1049,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_002.obj",
+          "meshFile": "final/meshes/mushroom_002.obj",
           "ambient": [
             0.2,
             0.125,
@@ -958,9 +1073,9 @@
     {
       "name": "mushroom 21 Mushroom_003",
       "translate": [
-        -2.82,
+        -5.59,
         2.253,
-        2.32
+        4.6
       ],
       "rotate": [
         0,
@@ -976,7 +1091,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_003.obj",
+          "meshFile": "final/meshes/mushroom_003.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1018,7 +1133,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_004.obj",
+          "meshFile": "final/meshes/mushroom_004.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1042,9 +1157,9 @@
     {
       "name": "mushroom 23 Mushroom_005",
       "translate": [
-        1.8,
+        7.42,
         2.557,
-        0.32
+        1.32
       ],
       "rotate": [
         0,
@@ -1060,7 +1175,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_005.obj",
+          "meshFile": "final/meshes/mushroom_005.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1102,7 +1217,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_006.obj",
+          "meshFile": "final/meshes/mushroom_006.obj",
           "ambient": [
             0.411,
             0.028,
@@ -1144,7 +1259,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_007.obj",
+          "meshFile": "final/meshes/mushroom_007.obj",
           "ambient": [
             0.411,
             0.028,
@@ -1186,7 +1301,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_008.obj",
+          "meshFile": "final/meshes/mushroom_008.obj",
           "ambient": [
             0.42,
             0.405,
@@ -1228,7 +1343,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_009.obj",
+          "meshFile": "final/meshes/mushroom_009.obj",
           "ambient": [
             0.16,
             0.135,
@@ -1270,7 +1385,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_001.obj",
+          "meshFile": "final/meshes/mushroom_001.obj",
           "ambient": [
             0.275,
             0.19,
@@ -1312,7 +1427,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_002.obj",
+          "meshFile": "final/meshes/mushroom_002.obj",
           "ambient": [
             0.2,
             0.125,
@@ -1354,7 +1469,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_003.obj",
+          "meshFile": "final/meshes/mushroom_003.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1396,7 +1511,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_004.obj",
+          "meshFile": "final/meshes/mushroom_004.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1438,7 +1553,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_005.obj",
+          "meshFile": "final/meshes/mushroom_005.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1480,7 +1595,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_006.obj",
+          "meshFile": "final/meshes/mushroom_006.obj",
           "ambient": [
             0.411,
             0.028,
@@ -1522,7 +1637,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_007.obj",
+          "meshFile": "final/meshes/mushroom_007.obj",
           "ambient": [
             0.411,
             0.028,
@@ -1564,7 +1679,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_008.obj",
+          "meshFile": "final/meshes/mushroom_008.obj",
           "ambient": [
             0.42,
             0.405,
@@ -1606,7 +1721,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_009.obj",
+          "meshFile": "final/meshes/mushroom_009.obj",
           "ambient": [
             0.16,
             0.135,
@@ -1648,7 +1763,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_001.obj",
+          "meshFile": "final/meshes/mushroom_001.obj",
           "ambient": [
             0.275,
             0.19,
@@ -1690,7 +1805,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_002.obj",
+          "meshFile": "final/meshes/mushroom_002.obj",
           "ambient": [
             0.2,
             0.125,
@@ -1732,7 +1847,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_003.obj",
+          "meshFile": "final/meshes/mushroom_003.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1774,7 +1889,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_004.obj",
+          "meshFile": "final/meshes/mushroom_004.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1816,7 +1931,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_005.obj",
+          "meshFile": "final/meshes/mushroom_005.obj",
           "ambient": [
             0.223,
             0.112,
@@ -1858,7 +1973,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_006.obj",
+          "meshFile": "final/meshes/mushroom_006.obj",
           "ambient": [
             0.411,
             0.028,
@@ -1900,7 +2015,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_007.obj",
+          "meshFile": "final/meshes/mushroom_007.obj",
           "ambient": [
             0.411,
             0.028,
@@ -1942,7 +2057,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_008.obj",
+          "meshFile": "final/meshes/mushroom_008.obj",
           "ambient": [
             0.42,
             0.405,
@@ -1984,7 +2099,7 @@
       "primitives": [
         {
           "type": "mesh",
-          "meshFile": "final/meshes/Mushroom_009.obj",
+          "meshFile": "final/meshes/mushroom_009.obj",
           "ambient": [
             0.16,
             0.135,
@@ -2208,9 +2323,9 @@
     {
       "name": "bush9",
       "translate": [
-        2.88,
+        3.42,
         -1.0,
-        2.33
+        2.77
       ],
       "rotate": [
         0,
@@ -2508,9 +2623,9 @@
     {
       "name": "bush21",
       "translate": [
-        2.47,
+        2.83,
         -1.0,
-        -2.98
+        -3.41
       ],
       "rotate": [
         0,
@@ -2558,9 +2673,9 @@
     {
       "name": "bush23",
       "translate": [
-        -1.43,
+        -2.79,
         -1.0,
-        1.71
+        3.34
       ],
       "rotate": [
         0,
@@ -2583,9 +2698,9 @@
     {
       "name": "bush24",
       "translate": [
-        -3.85,
+        -3.86,
         -1.0,
-        -2.01
+        -2.02
       ],
       "rotate": [
         0,
@@ -3033,9 +3148,9 @@
     {
       "name": "frond42",
       "translate": [
-        0.18,
+        0.54,
         -1.0,
-        1.49
+        4.45
       ],
       "rotate": [
         0,
@@ -3158,9 +3273,9 @@
     {
       "name": "fanCoral47",
       "translate": [
-        3.49,
+        4.39,
         -1.0,
-        1.04
+        1.31
       ],
       "rotate": [
         0,
@@ -3702,6 +3817,6346 @@
         {
           "type": "lsystem",
           "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree69",
+      "translate": [
+        7.86,
+        -1.0,
+        8.15
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        289.8
+      ],
+      "scale": [
+        1.41,
+        1.41,
+        1.41
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral70",
+      "translate": [
+        1.62,
+        -1.0,
+        8.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        269.6
+      ],
+      "scale": [
+        1.21,
+        1.21,
+        1.21
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree71",
+      "translate": [
+        19.92,
+        -1.0,
+        -11.25
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        69.6
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond72",
+      "translate": [
+        18.21,
+        -1.0,
+        7.39
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        77.7
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral73",
+      "translate": [
+        16.84,
+        -1.0,
+        -9.05
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        123.4
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush74",
+      "translate": [
+        18.96,
+        -1.0,
+        -20.95
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        202.3
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral75",
+      "translate": [
+        9.17,
+        -1.0,
+        -23.37
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        135.8
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore76",
+      "translate": [
+        -15.04,
+        -1.0,
+        4.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        73.3
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "tree77",
+      "translate": [
+        15.27,
+        -1.0,
+        -7.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        279.7
+      ],
+      "scale": [
+        1.35,
+        1.35,
+        1.35
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral78",
+      "translate": [
+        20.27,
+        -1.0,
+        -2.89
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        15.4
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore79",
+      "translate": [
+        17.44,
+        -1.0,
+        -2.22
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        61.1
+      ],
+      "scale": [
+        1.41,
+        1.41,
+        1.41
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "frond80",
+      "translate": [
+        -20.2,
+        -1.0,
+        -3.64
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        50.1
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore81",
+      "translate": [
+        20.22,
+        -1.0,
+        8.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        46.5
+      ],
+      "scale": [
+        1.37,
+        1.37,
+        1.37
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "frond82",
+      "translate": [
+        -19.34,
+        -1.0,
+        -10.66
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        260.7
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree83",
+      "translate": [
+        -7.76,
+        -1.0,
+        -1.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        160.4
+      ],
+      "scale": [
+        1.39,
+        1.39,
+        1.39
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore84",
+      "translate": [
+        19.64,
+        -1.0,
+        -6.07
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        224.3
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "frond85",
+      "translate": [
+        4.55,
+        -1.0,
+        6.36
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        353.3
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral86",
+      "translate": [
+        14.29,
+        -1.0,
+        -10.78
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        137.7
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree87",
+      "translate": [
+        19.94,
+        -1.0,
+        0.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        255.2
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral88",
+      "translate": [
+        4.3,
+        -1.0,
+        -21.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        211.7
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree89",
+      "translate": [
+        19.44,
+        -1.0,
+        -22.78
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        284.5
+      ],
+      "scale": [
+        1.26,
+        1.26,
+        1.26
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree90",
+      "translate": [
+        7.02,
+        -1.0,
+        -19.85
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        331.5
+      ],
+      "scale": [
+        1.29,
+        1.29,
+        1.29
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral91",
+      "translate": [
+        -17.67,
+        -1.0,
+        -20.86
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        286.3
+      ],
+      "scale": [
+        1.22,
+        1.22,
+        1.22
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral92",
+      "translate": [
+        19.2,
+        -1.0,
+        -2.96
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        184.2
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore93",
+      "translate": [
+        3.06,
+        -1.0,
+        8.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        232.8
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral94",
+      "translate": [
+        9.73,
+        -1.0,
+        -21.2
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        295.3
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore95",
+      "translate": [
+        -15.0,
+        -1.0,
+        -18.96
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        210.0
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral96",
+      "translate": [
+        -9.82,
+        -1.0,
+        -4.0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        296.3
+      ],
+      "scale": [
+        1.22,
+        1.22,
+        1.22
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore97",
+      "translate": [
+        18.98,
+        -1.0,
+        6.24
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        45.9
+      ],
+      "scale": [
+        1.37,
+        1.37,
+        1.37
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral98",
+      "translate": [
+        0.03,
+        -1.0,
+        8.47
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        276.6
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree99",
+      "translate": [
+        16.18,
+        -1.0,
+        -8.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        57.4
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral100",
+      "translate": [
+        -17.12,
+        -1.0,
+        -9.59
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        172.8
+      ],
+      "scale": [
+        1.04,
+        1.04,
+        1.04
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore101",
+      "translate": [
+        8.11,
+        -1.0,
+        -20.06
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        263.8
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral102",
+      "translate": [
+        -20.54,
+        -1.0,
+        -12.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        108.1
+      ],
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral103",
+      "translate": [
+        20.37,
+        -1.0,
+        -9.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        319.0
+      ],
+      "scale": [
+        0.83,
+        0.83,
+        0.83
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral104",
+      "translate": [
+        17.93,
+        -1.0,
+        8.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        247.4
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush105",
+      "translate": [
+        20.29,
+        -1.0,
+        -18.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        262.9
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree106",
+      "translate": [
+        14.7,
+        -1.0,
+        -21.83
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        135.1
+      ],
+      "scale": [
+        1.38,
+        1.38,
+        1.38
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore107",
+      "translate": [
+        12.25,
+        -1.0,
+        -19.71
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        22.2
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral108",
+      "translate": [
+        -16.13,
+        -1.0,
+        -9.36
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        311.7
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush109",
+      "translate": [
+        5.9,
+        -1.0,
+        -22.08
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        171.9
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree110",
+      "translate": [
+        16.19,
+        -1.0,
+        -2.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        69.0
+      ],
+      "scale": [
+        1.37,
+        1.37,
+        1.37
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree111",
+      "translate": [
+        15.88,
+        -1.0,
+        -4.76
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        39.4
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral112",
+      "translate": [
+        -20.93,
+        -1.0,
+        -10.29
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        346.5
+      ],
+      "scale": [
+        1.23,
+        1.23,
+        1.23
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral113",
+      "translate": [
+        17.3,
+        -1.0,
+        -22.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        194.5
+      ],
+      "scale": [
+        1.17,
+        1.17,
+        1.17
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush114",
+      "translate": [
+        -19.91,
+        -1.0,
+        -10.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        117.4
+      ],
+      "scale": [
+        0.71,
+        0.71,
+        0.71
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral115",
+      "translate": [
+        5.4,
+        -1.0,
+        -20.9
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        311.7
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore116",
+      "translate": [
+        11.43,
+        -1.0,
+        -19.18
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        33.8
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "frond117",
+      "translate": [
+        14.78,
+        -1.0,
+        -6.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        178.8
+      ],
+      "scale": [
+        0.79,
+        0.79,
+        0.79
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree118",
+      "translate": [
+        -20.71,
+        -1.0,
+        -7.07
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        225.0
+      ],
+      "scale": [
+        1.26,
+        1.26,
+        1.26
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree119",
+      "translate": [
+        -16.37,
+        -1.0,
+        -20.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        204.3
+      ],
+      "scale": [
+        1.43,
+        1.43,
+        1.43
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond120",
+      "translate": [
+        11.77,
+        -1.0,
+        -18.41
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        324.7
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond121",
+      "translate": [
+        19.2,
+        -1.0,
+        8.11
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        57.0
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore122",
+      "translate": [
+        -19.97,
+        -1.0,
+        -17.27
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        193.1
+      ],
+      "scale": [
+        1.37,
+        1.37,
+        1.37
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "frond123",
+      "translate": [
+        -1.7,
+        -1.0,
+        6.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        209.2
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore124",
+      "translate": [
+        9.21,
+        -1.0,
+        -17.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        289.2
+      ],
+      "scale": [
+        1.28,
+        1.28,
+        1.28
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "bush125",
+      "translate": [
+        13.2,
+        -1.0,
+        -8.87
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        195.1
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree126",
+      "translate": [
+        -2.52,
+        -1.0,
+        -3.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        342.0
+      ],
+      "scale": [
+        1.04,
+        1.04,
+        1.04
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral127",
+      "translate": [
+        14.95,
+        -1.0,
+        7.74
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        245.0
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral128",
+      "translate": [
+        15.69,
+        -1.0,
+        -22.97
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        204.3
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush129",
+      "translate": [
+        16.08,
+        -1.0,
+        -3.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        72.2
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral130",
+      "translate": [
+        18.56,
+        -1.0,
+        -18.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        110.3
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree131",
+      "translate": [
+        4.32,
+        -1.0,
+        -17.67
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        221.8
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond132",
+      "translate": [
+        -3.87,
+        -1.0,
+        8.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        64.5
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond133",
+      "translate": [
+        5.14,
+        -1.0,
+        -22.82
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        155.8
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree134",
+      "translate": [
+        17.15,
+        -1.0,
+        -5.0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        291.9
+      ],
+      "scale": [
+        1.51,
+        1.51,
+        1.51
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond135",
+      "translate": [
+        18.91,
+        -1.0,
+        8.84
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        270.0
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral136",
+      "translate": [
+        -20.09,
+        -1.0,
+        -2.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        212.8
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral137",
+      "translate": [
+        -5.83,
+        -1.0,
+        7.94
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        28.8
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond138",
+      "translate": [
+        0.54,
+        -1.0,
+        6.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        259.2
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral139",
+      "translate": [
+        3.29,
+        -1.0,
+        -17.12
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        222.3
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral140",
+      "translate": [
+        20.91,
+        -1.0,
+        -12.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        284.3
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral141",
+      "translate": [
+        -18.75,
+        -1.0,
+        -21.9
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        129.3
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore142",
+      "translate": [
+        -18.45,
+        -1.0,
+        -23.06
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        161.3
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "bush143",
+      "translate": [
+        19.86,
+        -1.0,
+        -1.44
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        297.2
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree144",
+      "translate": [
+        16.81,
+        -1.0,
+        -21.19
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        337.7
+      ],
+      "scale": [
+        1.43,
+        1.43,
+        1.43
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore145",
+      "translate": [
+        -17.3,
+        -1.0,
+        -22.99
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        106.9
+      ],
+      "scale": [
+        1.32,
+        1.32,
+        1.32
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "bush146",
+      "translate": [
+        -20.24,
+        -1.0,
+        -8.42
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        103.1
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush147",
+      "translate": [
+        -18.71,
+        -1.0,
+        6.76
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        349.8
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore148",
+      "translate": [
+        -11.34,
+        -1.0,
+        8.47
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        277.3
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral149",
+      "translate": [
+        -15.53,
+        -1.0,
+        -21.1
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        108.6
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral150",
+      "translate": [
+        -18.86,
+        -1.0,
+        -7.12
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        83.5
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush151",
+      "translate": [
+        -20.2,
+        -1.0,
+        6.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        294.5
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree152",
+      "translate": [
+        -0.85,
+        -1.0,
+        -4.63
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        98.2
+      ],
+      "scale": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral153",
+      "translate": [
+        18.68,
+        -1.0,
+        -4.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        198.3
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral154",
+      "translate": [
+        10.59,
+        -1.0,
+        -17.68
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        281.9
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush155",
+      "translate": [
+        20.61,
+        -1.0,
+        3.96
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        325.2
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral156",
+      "translate": [
+        13.2,
+        -1.0,
+        -20.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        100.8
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral157",
+      "translate": [
+        6.39,
+        -1.0,
+        -1.22
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        18.1
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral158",
+      "translate": [
+        14.63,
+        -1.0,
+        8.55
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        207.2
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond159",
+      "translate": [
+        -8.93,
+        -1.0,
+        -9.34
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        242.8
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree160",
+      "translate": [
+        -20.14,
+        -1.0,
+        -15.61
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        290.9
+      ],
+      "scale": [
+        1.49,
+        1.49,
+        1.49
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond161",
+      "translate": [
+        5.09,
+        -1.0,
+        1.0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        115.0
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush162",
+      "translate": [
+        8.64,
+        -1.0,
+        -18.17
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        139.4
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond163",
+      "translate": [
+        5.2,
+        -1.0,
+        -8.03
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        165.0
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree164",
+      "translate": [
+        -2.46,
+        -1.0,
+        6.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        178.5
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral165",
+      "translate": [
+        -16.16,
+        -1.0,
+        -23.36
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        142.2
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral166",
+      "translate": [
+        19.87,
+        -1.0,
+        -13.1
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        94.4
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond167",
+      "translate": [
+        14.55,
+        -1.0,
+        -19.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        106.7
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "treeSpore168",
+      "translate": [
+        -13.48,
+        -1.0,
+        -19.72
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        251.6
+      ],
+      "scale": [
+        1.28,
+        1.28,
+        1.28
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "treeSpore"
+        }
+      ]
+    },
+    {
+      "name": "bush169",
+      "translate": [
+        -19.38,
+        -1.0,
+        -3.8
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        282.1
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral170",
+      "translate": [
+        25.32,
+        -1.0,
+        4.59
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        110.8
+      ],
+      "scale": [
+        0.83,
+        0.83,
+        0.83
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral171",
+      "translate": [
+        21.24,
+        -1.0,
+        -9.24
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        298.6
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush172",
+      "translate": [
+        11.49,
+        -1.0,
+        -26.76
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        180.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush173",
+      "translate": [
+        -16.02,
+        -1.0,
+        -29.42
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        170.7
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond174",
+      "translate": [
+        -0.29,
+        -1.0,
+        6.18
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        297.4
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond175",
+      "translate": [
+        19.55,
+        -1.0,
+        -4.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        254.9
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral176",
+      "translate": [
+        15.59,
+        -1.0,
+        -28.81
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        289.1
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree177",
+      "translate": [
+        -8.0,
+        -1.0,
+        -29.9
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        312.3
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral178",
+      "translate": [
+        22.37,
+        -1.0,
+        -13.85
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        53.5
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree179",
+      "translate": [
+        1.85,
+        -1.0,
+        -36.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        296.5
+      ],
+      "scale": [
+        1.33,
+        1.33,
+        1.33
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral180",
+      "translate": [
+        -28.57,
+        -1.0,
+        -1.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        261.7
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond181",
+      "translate": [
+        13.25,
+        -1.0,
+        -29.09
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        65.0
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush182",
+      "translate": [
+        21.2,
+        -1.0,
+        -17.37
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        256.9
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral183",
+      "translate": [
+        -6.68,
+        -1.0,
+        -34.86
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        300.7
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush184",
+      "translate": [
+        -7.67,
+        -1.0,
+        -0.64
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        30.6
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree185",
+      "translate": [
+        -19.62,
+        -1.0,
+        -30.52
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        32.2
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond186",
+      "translate": [
+        28.42,
+        -1.0,
+        3.28
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        249.1
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral187",
+      "translate": [
+        24.86,
+        -1.0,
+        7.3
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        99.2
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral188",
+      "translate": [
+        -19.91,
+        -1.0,
+        4.28
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        170.1
+      ],
+      "scale": [
+        1.17,
+        1.17,
+        1.17
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond189",
+      "translate": [
+        23.19,
+        -1.0,
+        -15.26
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        90.9
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral190",
+      "translate": [
+        1.94,
+        -1.0,
+        -25.2
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        249.1
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree191",
+      "translate": [
+        -13.12,
+        -1.0,
+        -26.21
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        307.2
+      ],
+      "scale": [
+        1.46,
+        1.46,
+        1.46
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush192",
+      "translate": [
+        -24.45,
+        -1.0,
+        1.74
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        358.2
+      ],
+      "scale": [
+        0.73,
+        0.73,
+        0.73
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree193",
+      "translate": [
+        15.17,
+        -1.0,
+        -37.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        233.3
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond194",
+      "translate": [
+        25.74,
+        -1.0,
+        -18.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        339.9
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral195",
+      "translate": [
+        9.3,
+        -1.0,
+        -36.22
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        73.0
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral196",
+      "translate": [
+        -4.74,
+        -1.0,
+        -33.86
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        203.9
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral197",
+      "translate": [
+        28.9,
+        -1.0,
+        -3.76
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        228.3
+      ],
+      "scale": [
+        1.21,
+        1.21,
+        1.21
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush198",
+      "translate": [
+        -25.06,
+        -1.0,
+        3.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        322.6
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond199",
+      "translate": [
+        27.51,
+        -1.0,
+        7.68
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        277.1
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral200",
+      "translate": [
+        26.84,
+        -1.0,
+        -11.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        162.8
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond201",
+      "translate": [
+        -13.77,
+        -1.0,
+        -36.4
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        222.6
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral202",
+      "translate": [
+        -24.82,
+        -1.0,
+        5.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        325.2
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond203",
+      "translate": [
+        27.33,
+        -1.0,
+        5.21
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        323.5
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond204",
+      "translate": [
+        -12.65,
+        -1.0,
+        -29.35
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        354.6
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral205",
+      "translate": [
+        -24.7,
+        -1.0,
+        -13.39
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        57.7
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond206",
+      "translate": [
+        -25.09,
+        -1.0,
+        -0.3
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        96.7
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond207",
+      "translate": [
+        -19.53,
+        -1.0,
+        8.28
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        53.3
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree208",
+      "translate": [
+        -29.56,
+        -1.0,
+        -14.78
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        29.5
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree209",
+      "translate": [
+        25.99,
+        -1.0,
+        -1.26
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        233.2
+      ],
+      "scale": [
+        1.28,
+        1.28,
+        1.28
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond210",
+      "translate": [
+        29.19,
+        -1.0,
+        -20.86
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        341.8
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree211",
+      "translate": [
+        14.82,
+        -1.0,
+        -29.24
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        164.7
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush212",
+      "translate": [
+        -14.89,
+        -1.0,
+        -27.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        30.2
+      ],
+      "scale": [
+        0.83,
+        0.83,
+        0.83
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush213",
+      "translate": [
+        -21.11,
+        -1.0,
+        -33.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        160.9
+      ],
+      "scale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree214",
+      "translate": [
+        26.77,
+        -1.0,
+        0.39
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        331.4
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral215",
+      "translate": [
+        -9.22,
+        -1.0,
+        -32.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        104.3
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond216",
+      "translate": [
+        -15.61,
+        -1.0,
+        -22.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        338.6
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral217",
+      "translate": [
+        23.98,
+        -1.0,
+        -13.22
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        269.6
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral218",
+      "translate": [
+        -16.24,
+        -1.0,
+        -33.35
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        154.4
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree219",
+      "translate": [
+        -22.17,
+        -1.0,
+        6.76
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        6.4
+      ],
+      "scale": [
+        1.21,
+        1.21,
+        1.21
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree220",
+      "translate": [
+        20.2,
+        -1.0,
+        7.3
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        143.5
+      ],
+      "scale": [
+        1.23,
+        1.23,
+        1.23
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree221",
+      "translate": [
+        23.55,
+        -1.0,
+        -24.36
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        142.8
+      ],
+      "scale": [
+        1.36,
+        1.36,
+        1.36
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral222",
+      "translate": [
+        20.21,
+        -1.0,
+        -23.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        322.8
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral223",
+      "translate": [
+        -27.96,
+        -1.0,
+        -22.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        300.8
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush224",
+      "translate": [
+        -26.57,
+        -1.0,
+        -15.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        194.7
+      ],
+      "scale": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral225",
+      "translate": [
+        15.62,
+        -1.0,
+        -33.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        53.3
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond226",
+      "translate": [
+        -28.1,
+        -1.0,
+        -20.9
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        166.5
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral227",
+      "translate": [
+        -16.36,
+        -1.0,
+        -34.71
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        205.6
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree228",
+      "translate": [
+        -2.49,
+        -1.0,
+        -37.71
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        256.2
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral229",
+      "translate": [
+        2.06,
+        -1.0,
+        -33.08
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        225.5
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush230",
+      "translate": [
+        11.09,
+        -1.0,
+        -29.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        256.4
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush231",
+      "translate": [
+        29.14,
+        -1.0,
+        -2.03
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        56.7
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree232",
+      "translate": [
+        -28.07,
+        -1.0,
+        -37.21
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        144.7
+      ],
+      "scale": [
+        1.39,
+        1.39,
+        1.39
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral233",
+      "translate": [
+        -14.42,
+        -1.0,
+        2.87
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        126.0
+      ],
+      "scale": [
+        0.83,
+        0.83,
+        0.83
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond234",
+      "translate": [
+        -3.27,
+        -1.0,
+        -26.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        160.2
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral235",
+      "translate": [
+        -27.77,
+        -1.0,
+        -15.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        214.6
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral236",
+      "translate": [
+        24.97,
+        -1.0,
+        -5.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        95.2
+      ],
+      "scale": [
+        1.23,
+        1.23,
+        1.23
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree237",
+      "translate": [
+        25.56,
+        -1.0,
+        -2.36
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        66.8
+      ],
+      "scale": [
+        1.39,
+        1.39,
+        1.39
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree238",
+      "translate": [
+        8.64,
+        -1.0,
+        6.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        181.8
+      ],
+      "scale": [
+        1.23,
+        1.23,
+        1.23
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush239",
+      "translate": [
+        -25.92,
+        -1.0,
+        -34.97
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        96.7
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree240",
+      "translate": [
+        8.57,
+        -1.0,
+        -24.52
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        187.9
+      ],
+      "scale": [
+        1.34,
+        1.34,
+        1.34
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral241",
+      "translate": [
+        -28.12,
+        -1.0,
+        -8.54
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        270.8
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral242",
+      "translate": [
+        18.35,
+        -1.0,
+        -23.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        279.1
+      ],
+      "scale": [
+        1.22,
+        1.22,
+        1.22
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond243",
+      "translate": [
+        27.09,
+        -1.0,
+        -18.52
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        39.3
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree244",
+      "translate": [
+        21.34,
+        -1.0,
+        1.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        220.4
+      ],
+      "scale": [
+        1.26,
+        1.26,
+        1.26
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush245",
+      "translate": [
+        -29.42,
+        -1.0,
+        -10.45
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        4.8
+      ],
+      "scale": [
+        0.73,
+        0.73,
+        0.73
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral246",
+      "translate": [
+        29.37,
+        -1.0,
+        -25.86
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        248.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond247",
+      "translate": [
+        23.14,
+        -1.0,
+        -3.94
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        120.6
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush248",
+      "translate": [
+        10.25,
+        -1.0,
+        -26.71
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        290.9
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond249",
+      "translate": [
+        22.64,
+        -1.0,
+        1.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        286.8
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond250",
+      "translate": [
+        19.34,
+        -1.0,
+        -27.89
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        355.1
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral251",
+      "translate": [
+        19.3,
+        -1.0,
+        -24.88
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        332.9
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond252",
+      "translate": [
+        -5.08,
+        -1.0,
+        -37.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        201.8
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush253",
+      "translate": [
+        8.65,
+        -1.0,
+        -34.9
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        47.5
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush254",
+      "translate": [
+        -1.57,
+        -1.0,
+        -32.94
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        207.9
+      ],
+      "scale": [
+        0.66,
+        0.66,
+        0.66
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush255",
+      "translate": [
+        -13.17,
+        -1.0,
+        -31.3
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        88.4
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree256",
+      "translate": [
+        -21.33,
+        -1.0,
+        -30.85
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        37.9
+      ],
+      "scale": [
+        1.46,
+        1.46,
+        1.46
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush257",
+      "translate": [
+        5.17,
+        -1.0,
+        -26.2
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        143.5
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond258",
+      "translate": [
+        19.95,
+        -1.0,
+        -7.09
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        346.5
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree259",
+      "translate": [
+        -29.98,
+        -1.0,
+        -34.23
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        13.9
+      ],
+      "scale": [
+        1.39,
+        1.39,
+        1.39
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree260",
+      "translate": [
+        5.07,
+        -1.0,
+        -27.47
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        99.4
+      ],
+      "scale": [
+        1.46,
+        1.46,
+        1.46
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral261",
+      "translate": [
+        -20.77,
+        -1.0,
+        -0.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        62.8
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral262",
+      "translate": [
+        18.71,
+        -1.0,
+        -31.78
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        262.0
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond263",
+      "translate": [
+        -24.4,
+        -1.0,
+        -2.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        341.9
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush264",
+      "translate": [
+        -15.68,
+        -1.0,
+        -30.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        239.1
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree265",
+      "translate": [
+        -22.39,
+        -1.0,
+        -36.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        194.7
+      ],
+      "scale": [
+        1.49,
+        1.49,
+        1.49
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush266",
+      "translate": [
+        22.09,
+        -1.0,
+        -24.2
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        8.2
+      ],
+      "scale": [
+        0.73,
+        0.73,
+        0.73
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral267",
+      "translate": [
+        -5.39,
+        -1.0,
+        -24.61
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        346.8
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond268",
+      "translate": [
+        -17.91,
+        -1.0,
+        -28.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        140.7
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree269",
+      "translate": [
+        -19.38,
+        -1.0,
+        5.8
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        63.0
+      ],
+      "scale": [
+        1.32,
+        1.32,
+        1.32
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush270",
+      "translate": [
+        21.55,
+        -1.0,
+        -32.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        136.3
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral271",
+      "translate": [
+        -3.92,
+        -1.0,
+        -2.05
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        289.0
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree272",
+      "translate": [
+        -28.21,
+        -1.0,
+        -24.39
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        332.3
+      ],
+      "scale": [
+        1.39,
+        1.39,
+        1.39
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "bush273",
+      "translate": [
+        15.78,
+        -1.0,
+        -29.82
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        56.1
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral274",
+      "translate": [
+        6.59,
+        -1.0,
+        -32.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        314.9
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral275",
+      "translate": [
+        20.18,
+        -1.0,
+        -14.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        216.1
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush276",
+      "translate": [
+        28.67,
+        -1.0,
+        -13.8
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        165.1
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral277",
+      "translate": [
+        -25.41,
+        -1.0,
+        -17.4
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        79.0
+      ],
+      "scale": [
+        1.17,
+        1.17,
+        1.17
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush278",
+      "translate": [
+        19.34,
+        -1.0,
+        -17.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        74.7
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond279",
+      "translate": [
+        24.07,
+        -1.0,
+        -10.48
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        336.7
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush280",
+      "translate": [
+        21.39,
+        -1.0,
+        -10.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        120.3
+      ],
+      "scale": [
+        0.73,
+        0.73,
+        0.73
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush281",
+      "translate": [
+        17.16,
+        -1.0,
+        6.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        118.1
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush282",
+      "translate": [
+        26.61,
+        -1.0,
+        -28.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        135.3
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral283",
+      "translate": [
+        3.85,
+        -1.0,
+        -25.29
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        139.5
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree284",
+      "translate": [
+        26.35,
+        -1.0,
+        -34.96
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        315.4
+      ],
+      "scale": [
+        1.37,
+        1.37,
+        1.37
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral285",
+      "translate": [
+        2.72,
+        -1.0,
+        -27.25
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        291.2
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush286",
+      "translate": [
+        11.13,
+        -1.0,
+        -18.45
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        73.9
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        0.64
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree287",
+      "translate": [
+        -9.62,
+        -1.0,
+        -23.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        167.8
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree288",
+      "translate": [
+        16.74,
+        -1.0,
+        -24.16
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        249.3
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree289",
+      "translate": [
+        -26.57,
+        -1.0,
+        -2.92
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        170.9
+      ],
+      "scale": [
+        1.42,
+        1.42,
+        1.42
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond290",
+      "translate": [
+        15.04,
+        -1.0,
+        -20.8
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        29.2
+      ],
+      "scale": [
+        1.04,
+        1.04,
+        1.04
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush291",
+      "translate": [
+        -7.18,
+        -1.0,
+        -28.42
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        247.6
+      ],
+      "scale": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond292",
+      "translate": [
+        -3.38,
+        -1.0,
+        -32.56
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        201.4
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral293",
+      "translate": [
+        -27.37,
+        -1.0,
+        -33.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        140.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond294",
+      "translate": [
+        2.03,
+        -1.0,
+        -29.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        15.0
+      ],
+      "scale": [
+        0.73,
+        0.73,
+        0.73
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral295",
+      "translate": [
+        3.49,
+        -1.0,
+        7.1
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        345.6
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush296",
+      "translate": [
+        -20.18,
+        -1.0,
+        -27.21
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        220.4
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond297",
+      "translate": [
+        2.4,
+        -1.0,
+        6.75
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        263.3
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree298",
+      "translate": [
+        15.91,
+        -1.0,
+        -26.41
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        15.2
+      ],
+      "scale": [
+        1.48,
+        1.48,
+        1.48
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral299",
+      "translate": [
+        -24.84,
+        -1.0,
+        -10.77
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        190.0
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush300",
+      "translate": [
+        18.55,
+        -1.0,
+        -5.12
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        79.5
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush301",
+      "translate": [
+        -16.38,
+        -1.0,
+        -27.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        222.0
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush302",
+      "translate": [
+        -20.26,
+        -1.0,
+        -29.68
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        335.9
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond303",
+      "translate": [
+        -0.67,
+        -1.0,
+        -27.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        226.8
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree304",
+      "translate": [
+        24.7,
+        -1.0,
+        -1.53
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        328.7
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral305",
+      "translate": [
+        -24.5,
+        -1.0,
+        -9.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        98.3
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond306",
+      "translate": [
+        -23.54,
+        -1.0,
+        8.23
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        13.1
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond307",
+      "translate": [
+        29.25,
+        -1.0,
+        -6.74
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        76.0
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral308",
+      "translate": [
+        20.92,
+        -1.0,
+        -3.9
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        8.7
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "bush309",
+      "translate": [
+        -6.43,
+        -1.0,
+        -23.97
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        139.7
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond310",
+      "translate": [
+        28.73,
+        -1.0,
+        1.63
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        231.6
+      ],
+      "scale": [
+        0.79,
+        0.79,
+        0.79
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "bush311",
+      "translate": [
+        -1.34,
+        -1.0,
+        -30.96
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        90.8
+      ],
+      "scale": [
+        0.79,
+        0.79,
+        0.79
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "tree312",
+      "translate": [
+        16.54,
+        -1.0,
+        -33.07
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        64.3
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "frond313",
+      "translate": [
+        18.73,
+        -1.0,
+        -34.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        271.4
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "tree314",
+      "translate": [
+        29.27,
+        -1.0,
+        8.76
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        95.2
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral315",
+      "translate": [
+        19.39,
+        -1.0,
+        -7.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        191.5
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral316",
+      "translate": [
+        -26.64,
+        -1.0,
+        -27.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        274.8
+      ],
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "frond317",
+      "translate": [
+        26.79,
+        -1.0,
+        -17.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        227.5
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond318",
+      "translate": [
+        16.73,
+        -1.0,
+        -10.05
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        53.9
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral319",
+      "translate": [
+        -23.08,
+        -1.0,
+        -30.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        126.1
+      ],
+      "scale": [
+        0.83,
+        0.83,
+        0.83
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral320",
+      "translate": [
+        6.42,
+        -1.0,
+        -27.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        73.9
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "enoki palace",
+      "translate": [
+        0,
+        5.0,
+        0
+      ],
+      "scale": [
+        12.0,
+        12.0,
+        12.0
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/enoki_palace.obj",
+          "ambient": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "diffuse": [
+            1,
+            1,
+            1
+          ],
+          "specular": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "shininess": 10,
+          "emissive": [
+            0.7,
+            0.7,
+            0.7
+          ]
         }
       ]
     }

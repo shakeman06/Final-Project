@@ -36,6 +36,7 @@ struct LSystemPreset {
     float lengthJitter = 0.f;
 
     int iterations = 4;
+    int maxIterations = 8;   // most iterations this preset can be pushed to by the slider
     SceneMaterial branchMaterial{};
     SceneMaterial leafMaterial{};
     bool hasLeaves = false;

@@ -4,8 +4,10 @@
 #include <QMouseEvent>
 #include <QKeyEvent>
 #include <QOpenGLContext>
+#include <algorithm>
 #include <iostream>
 #include <map>
+#include <random>
 #include "settings.h"
 #include "camera.h"
 #include "shaderloader.h"
@@ -13,6 +15,30 @@
 #include "gl/particle.h"
 #include "lsystem/lsystemoperation.h"
 #include "utils/meshloader.h"
+
+// height of an l system at scale 1 (was 1.0, now 50% bigger)
+static const float PLANT_HEIGHT = 1.5f;
+
+// each instance is scaled by a random amount within +/- this fraction
+static const float SIZE_VARIATION = 0.2f;
+
+/**
+ * @brief scale one instance by a random amount, keeping the pivot point where it was
+ * @param ctm placement of the instance
+ * @param rng seeded, so the same scene always gets the same sizes
+ * @param pivot local point that stays fixed (the base, so plants and mushrooms stay on the floor)
+ */
+static glm::mat4 varySize(const glm::mat4 &ctm, std::mt19937 &rng, glm::vec3 pivot) {
+    std::uniform_real_distribution<float> dist(1.f - SIZE_VARIATION, 1.f + SIZE_VARIATION);
+    float k = dist(rng);
+
+    glm::mat4 out = ctm;
+    out[0] *= k;
+    out[1] *= k;
+    out[2] *= k;
+    out[3] += (1.f - k) * (ctm * glm::vec4(pivot, 0.f));
+    return out;
+}
 
 // ================== Rendering the Scene!
 
@@ -114,7 +140,9 @@ void Realtime::paintGL() {
     glViewport(0, 0, int(width() * m_devicePixelRatio), int(height() * m_devicePixelRatio));
     // default shader first
 
-    // clear the screen here
+    // clear the screen here, using the scene's background color
+    const glm::vec3 &bg = renderData.globalData.backgroundColor;
+    glClearColor(bg.r, bg.g, bg.b, 1.f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     // Bind the shader
     glUseProgram(m_shader);
@@ -246,13 +274,24 @@ void Realtime::sceneChanged() {
     // meshes: one instanced draw per material, at every placement of the file
     std::map<std::string, std::vector<glm::mat4>> meshPlacements;
     std::map<std::string, SceneMaterial> meshMaterial;
+    std::mt19937 meshRng(11);
     for (const RenderShapeData &s : renderData.shapes) {
         if (s.primitive.type != PrimitiveType::PRIMITIVE_MESH) continue;
         meshPlacements[s.primitive.meshfile].push_back(s.ctm);
         meshMaterial.emplace(s.primitive.meshfile, s.primitive.material);
     }
-    for (const auto &[file, ctms] : meshPlacements) {
-        for (MeshPart &mp : loadMeshParts(file)) {
+    for (const auto &[file, placed] : meshPlacements) {
+        std::vector<MeshPart> parts = loadMeshParts(file);
+
+        // meshes are centered, so vary size around their lowest point to keep them on the floor
+        float minY = 0.f;
+        for (const MeshPart &mp : parts) {
+            for (std::size_t i = 1; i < mp.data.size(); i += 6) minY = std::min(minY, mp.data[i]);
+        }
+        std::vector<glm::mat4> ctms;
+        for (const glm::mat4 &ctm : placed) ctms.push_back(varySize(ctm, meshRng, glm::vec3(0.f, minY, 0.f)));
+
+        for (MeshPart &mp : parts) {
             ObjInstance o;
             o.mesh.initialize();
             o.mesh.upload(mp.data);
@@ -286,6 +325,7 @@ void Realtime::buildPlants() {
 
     // check for l systems, collecting where each type is placed in the scene
     std::map<LSystemType, std::vector<glm::mat4>> placements;
+    std::mt19937 plantRng(7);
     for (const RenderShapeData &s : renderData.shapes) {
         if (s.primitive.type == PrimitiveType::PRIMITIVE_LSYSTEM) {
 
@@ -297,7 +337,7 @@ void Realtime::buildPlants() {
                 continue;
             }
 
-            placements[type].push_back(s.ctm);
+            placements[type].push_back(varySize(s.ctm, plantRng, glm::vec3(0.f)));
         }
     }
 
@@ -309,9 +349,9 @@ void Realtime::buildPlants() {
         const LSystemPreset &preset = LSystems::get(type);
         state.setPreset(preset);
 
-        int clampIterations = std::clamp(settings.iterations, 1, 8);
+        int clampIterations = std::clamp(settings.iterations, 1, preset.maxIterations);
         state.setIterations(clampIterations);
-        state.setPlacement(glm::vec3(0.f), 1.f);
+        state.setPlacement(glm::vec3(0.f), PLANT_HEIGHT);
         state.update();
 
         // if any leaf emitters, add to list for every placement

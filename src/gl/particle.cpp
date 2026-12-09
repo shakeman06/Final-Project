@@ -133,7 +133,8 @@ void ParticleGenerator::respawnParticle(Particle &p, float life) {
     float rColor = randRange(0.5f, 1.0f);
 
     p.position = worldPoint + worldNormal * 0.02f;     // just outside the surface
-    p.color = glm::vec4(rColor, rColor, rColor, 1.0f);
+    p.color = glm::vec4(0.94f, 0.88f, 0.19f, 1.0f) * (0.6f + 0.4f * rColor);  // dandelion yellow
+    p.color.a = 1.0f;
     p.life = life * randRange(0.7f, 1.0f);
 
     // generated with Claude (start)

@@ -23,6 +23,7 @@ uniform vec3 camPos;
 uniform vec3 cAmbient;
 uniform vec3 cDiffuse;
 uniform vec3 cSpecular;
+uniform vec3 cEmissive;   // glow, added after lighting so it can go above 1 for bloom
 uniform float shininess;
 
 // DEPTH!
@@ -125,5 +126,6 @@ void main() {
     float depthT = smoothstep(depthNear, max(depthFar, depthNear + 0.01), length(camPos - worldPos));
     color *= mix(1.0, 1.0 - depthDim, depthT);
 
-    fragColor = vec4(useHDRLighting ? max(color, vec3(0.0)) : clamp(color, 0.0, 1.0), 1.0);
+    vec3 lit = useHDRLighting ? max(color, vec3(0.0)) : clamp(color, 0.0, 1.0);
+    fragColor = vec4(lit + cEmissive, 1.0);
 }

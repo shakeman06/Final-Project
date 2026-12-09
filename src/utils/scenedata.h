@@ -41,6 +41,7 @@ struct SceneGlobalData {
     float ks; // Specular term
     float kt; // Transparency; used for extra credit (refraction)
     bool useHDRLighting;
+    glm::vec3 backgroundColor = glm::vec3(0.f); // optional, 0-1 rgb
 };
 
 // Struct which contains raw parsed data fro a single light
@@ -121,7 +122,7 @@ struct SceneMaterial {
     SceneFileMap textureMap; // Used for texture mapping
     float blend;             // Used for texture mapping
 
-    SceneColor cEmissive; // Not used
+    SceneColor cEmissive; // Glow added after lighting; values above 1 feed bloom
     SceneFileMap bumpMap; // Not used
 
     void clear()

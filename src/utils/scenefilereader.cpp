@@ -149,7 +149,7 @@ bool ScenefileReader::readJSON() {
  */
 bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
     QStringList requiredFields = {"ambientCoeff", "diffuseCoeff", "specularCoeff"};
-    QStringList optionalFields = {"transparentCoeff", "useHDRLighting"};
+    QStringList optionalFields = {"transparentCoeff", "useHDRLighting", "backgroundColor"};
     QStringList allFields = requiredFields + optionalFields;
     for (auto field : globalData.keys()) {
         if (!allFields.contains(field)) {
@@ -202,6 +202,17 @@ bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
         return false;
     }
     m_globalData.useHDRLighting = hdrLighting.toBool();
+
+    m_globalData.backgroundColor = glm::vec3(0.f);
+    if (globalData.contains("backgroundColor")) {
+        const QJsonValue background = globalData["backgroundColor"];
+        if (!background.isArray() || background.toArray().size() != 3) {
+            std::cout << "globalData backgroundColor must be an array of 3 floating-point values" << std::endl;
+            return false;
+        }
+        QJsonArray rgb = background.toArray();
+        m_globalData.backgroundColor = glm::vec3(rgb[0].toDouble(), rgb[1].toDouble(), rgb[2].toDouble());
+    }
 
     return true;
 }
@@ -816,7 +827,7 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
     QStringList optionalFields = {
         "meshFile", "ambient", "diffuse", "specular", "reflective", "transparent", "shininess", "ior",
         "blend", "textureFile", "textureU", "textureV", "bumpMapFile", "bumpMapU", "bumpMapV", "lsystem",
-        "emitter"};
+        "emitter", "emissive"};
 
     QStringList allFields = requiredFields + optionalFields;
     for (auto field : prim.keys()) {
@@ -893,6 +904,23 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
         }
         primitive->isEmitter = prim["emitter"].toBool();
         std::cout << "parsed emitter: " << primitive->isEmitter << std::endl;   // temporary
+    }
+
+    if (prim.contains("emissive")) {
+        if (!prim["emissive"].isArray() || prim["emissive"].toArray().size() != 3) {
+            std::cout << "primitive emissive must be an array of size 3" << std::endl;
+            return false;
+        }
+        QJsonArray emissiveArray = prim["emissive"].toArray();
+
+        for (int i = 0; i < 3; i++) {
+            if (!emissiveArray[i].isDouble()) {
+                std::cout << "primitive emissive must contain floating-point values" << std::endl;
+                return false;
+            }
+
+            mat.cEmissive[i] = emissiveArray[i].toDouble();
+        }
     }
 
     if (prim.contains("ambient")) {

@@ -16,9 +16,9 @@ std::vector<std::string> LSystemPreset::toSymbols(const std::string &text) {
 SceneMaterial LSystemPreset::makeMaterial(glm::vec3 ambient, glm::vec3 diffuse, glm::vec3 specular,
                                           float shininess) {
     SceneMaterial material{};
-    material.cAmbient  = glm::vec4(ambient, 1.f);
-    material.cDiffuse  = glm::vec4(diffuse, 1.f);
-    material.cSpecular = glm::vec4(specular, 1.f);
+    material.cAmbient  = glm::vec4(ambient / 255.f, 1.f);
+    material.cDiffuse  = glm::vec4(diffuse / 255.f, 1.f);
+    material.cSpecular = glm::vec4(specular / 255.f, 1.f);
     material.shininess = shininess;
     return material;
 }

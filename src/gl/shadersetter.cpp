@@ -45,6 +45,7 @@ void ShaderSetter::setObject(GLuint shader, const glm::mat4 &model, const SceneM
     setVec3(shader, "cAmbient",  glm::vec3(mat.cAmbient));
     setVec3(shader, "cDiffuse",  glm::vec3(mat.cDiffuse));
     setVec3(shader, "cSpecular", glm::vec3(mat.cSpecular));
+    setVec3(shader, "cEmissive", glm::vec3(mat.cEmissive));
     glUniform1f(getLoc(shader, "shininess"), mat.shininess);
 }
 
