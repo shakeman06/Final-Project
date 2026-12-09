@@ -41,8 +41,8 @@ void Realtime::finish() {
     m_meshes.finish();
     clearPlants();
 
-    for (auto &kv : m_objMeshes) for (auto &pr : kv.second) pr.first.finish();
-    m_objMeshes.clear();
+    for (auto &o : m_objInstances) { o.mesh.finish(); o.inst.finish(); }
+    m_objInstances.clear();
 
     glDeleteProgram(m_shader);
     glDeleteProgram(m_instancedShader);
@@ -138,9 +138,16 @@ void Realtime::paintGL() {
     ShaderSetter::setGlobals(m_instancedShader, renderData.globalData);
     glUniform1i(glGetUniformLocation(m_instancedShader, "useHDRLighting"), renderData.globalData.useHDRLighting);
     ShaderSetter::setLights(m_instancedShader, renderData.lights);
+    glUniform1f(glGetUniformLocation(m_instancedShader, "depthNear"), settings.depthNear);
+    glUniform1f(glGetUniformLocation(m_instancedShader, "depthFar"), settings.depthFar);
+    glUniform1f(glGetUniformLocation(m_instancedShader, "depthDim"), settings.depthDim);
 
     for (const PlantRenderer &plant : m_plants) {
         plant.paint(m_instancedShader);
+    }
+    for (const ObjInstance &o : m_objInstances) {
+        ShaderSetter::setObject(m_instancedShader, glm::mat4(1.f), o.mat);
+        o.inst.paintInstances(o.mesh.vao(), o.mesh.vertexCount());
     }
 
     // particle shader
@@ -187,32 +194,7 @@ void Realtime::drawShapes(const std::vector<RenderShapeData> &shapes) {
         // genertaed with Claude (start)
         PrimitiveType type = obj.primitive.type;
 
-        if (type == PrimitiveType::PRIMITIVE_MESH) {
-            const std::string &file = obj.primitive.meshfile;
-            auto it = m_objMeshes.find(file);
-            if (it == m_objMeshes.end()) {
-                it = m_objMeshes.emplace(file, std::vector<std::pair<MeshRenderer, MeshPart>>()).first;
-                for (MeshPart &mp : loadMeshParts(file)) {
-                    MeshRenderer r;
-                    r.initialize();
-                    r.upload(mp.data);
-                    mp.data.clear();
-                    it->second.emplace_back(r, std::move(mp));
-                }
-            }
-            // one draw per material; scene file material is the fallback
-            for (auto &[r, mp] : it->second) {
-                SceneMaterial mat = obj.primitive.material;
-                if (mp.hasMat) {
-                    mat.cAmbient = mat.cDiffuse = glm::vec4(mp.kd, 1.f);
-                    mat.cSpecular = glm::vec4(mp.ks, 1.f);
-                    mat.shininess = mp.ns;
-                }
-                ShaderSetter::setObject(m_shader, obj.ctm, mat);
-                r.paint();
-            }
-            continue;
-        }
+        if (type == PrimitiveType::PRIMITIVE_MESH) continue;   // drawn instanced in paintGL
 
         if (!m_meshes.has(type)) continue;
         // genertaed with Claude (end)
@@ -257,8 +239,34 @@ void Realtime::sceneChanged() {
 
     makeCurrent();
     clearPlants();
-    for (auto &kv : m_objMeshes) for (auto &pr : kv.second) pr.first.finish();
-    m_objMeshes.clear();
+    for (auto &o : m_objInstances) { o.mesh.finish(); o.inst.finish(); }
+    m_objInstances.clear();
+
+    // generated with Claude (start)
+    // meshes: one instanced draw per material, at every placement of the file
+    std::map<std::string, std::vector<glm::mat4>> meshPlacements;
+    std::map<std::string, SceneMaterial> meshMaterial;
+    for (const RenderShapeData &s : renderData.shapes) {
+        if (s.primitive.type != PrimitiveType::PRIMITIVE_MESH) continue;
+        meshPlacements[s.primitive.meshfile].push_back(s.ctm);
+        meshMaterial.emplace(s.primitive.meshfile, s.primitive.material);
+    }
+    for (const auto &[file, ctms] : meshPlacements) {
+        for (MeshPart &mp : loadMeshParts(file)) {
+            ObjInstance o;
+            o.mesh.initialize();
+            o.mesh.upload(mp.data);
+            o.inst.initializeInstances(o.mesh.vao(), ctms);
+            o.mat = meshMaterial.at(file);
+            if (mp.hasMat) {
+                o.mat.cAmbient = o.mat.cDiffuse = glm::vec4(mp.kd, 1.f);
+                o.mat.cSpecular = glm::vec4(mp.ks, 1.f);
+                o.mat.shininess = mp.ns;
+            }
+            m_objInstances.push_back(o);
+        }
+    }
+    // generated with Claude (end)
     buildPlants();
 
     // set camera

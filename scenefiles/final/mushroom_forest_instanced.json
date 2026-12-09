@@ -1,0 +1,3709 @@
+{
+  "name": "mushroom_forest_instanced",
+  "globalData": {
+    "ambientCoeff": 0.4,
+    "diffuseCoeff": 0.8,
+    "specularCoeff": 0.4
+  },
+  "cameraData": {
+    "position": [
+      0,
+      2.5,
+      16
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "focus": [
+      0,
+      3.5,
+      0
+    ],
+    "heightAngle": 62
+  },
+  "groups": [
+    {
+      "lights": [
+        {
+          "type": "directional",
+          "color": [
+            0.9,
+            0.9,
+            0.95
+          ],
+          "direction": [
+            -0.5,
+            -1,
+            -0.7
+          ]
+        },
+        {
+          "type": "point",
+          "color": [
+            0.7,
+            0.6,
+            0.5
+          ],
+          "attenuationCoeff": [
+            1,
+            0.05,
+            0
+          ]
+        }
+      ],
+      "translate": [
+        0,
+        7,
+        8
+      ]
+    },
+    {
+      "lights": [
+        {
+          "type": "point",
+          "color": [
+            0.25,
+            0.55,
+            0.65
+          ],
+          "attenuationCoeff": [
+            1,
+            0.05,
+            0.01
+          ]
+        }
+      ],
+      "translate": [
+        -9,
+        5,
+        -4
+      ]
+    },
+    {
+      "name": "ground",
+      "translate": [
+        0,
+        -1.05,
+        0
+      ],
+      "scale": [
+        90,
+        0.1,
+        90
+      ],
+      "primitives": [
+        {
+          "type": "cube",
+          "ambient": [
+            0.07,
+            0.09,
+            0.05
+          ],
+          "diffuse": [
+            0.16,
+            0.2,
+            0.11
+          ],
+          "specular": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "shininess": 5
+        }
+      ]
+    },
+    {
+      "name": "mushroom 1 Mushroom_001",
+      "translate": [
+        16.15,
+        2.425,
+        2.1
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        30.1
+      ],
+      "scale": [
+        6.85,
+        6.85,
+        6.85
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_001.obj",
+          "ambient": [
+            0.275,
+            0.19,
+            0.11
+          ],
+          "diffuse": [
+            0.55,
+            0.38,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 2 Mushroom_002",
+      "translate": [
+        -2.75,
+        1.118,
+        -7.69
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        46.9
+      ],
+      "scale": [
+        7.18,
+        7.18,
+        7.18
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_002.obj",
+          "ambient": [
+            0.2,
+            0.125,
+            0.06
+          ],
+          "diffuse": [
+            0.4,
+            0.25,
+            0.12
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 3 Mushroom_003",
+      "translate": [
+        -2.0,
+        2.192,
+        -16.03
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        163.8
+      ],
+      "scale": [
+        6.38,
+        6.38,
+        6.38
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_003.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 4 Mushroom_004",
+      "translate": [
+        -14.91,
+        2.025,
+        -2.83
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        151.6
+      ],
+      "scale": [
+        6.05,
+        6.05,
+        6.05
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_004.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 5 Mushroom_005",
+      "translate": [
+        8.43,
+        2.513,
+        -12.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        20.7
+      ],
+      "scale": [
+        7.03,
+        7.03,
+        7.03
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_005.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 6 Mushroom_006",
+      "translate": [
+        3.21,
+        1.783,
+        -4.24
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        223.6
+      ],
+      "scale": [
+        5.57,
+        5.57,
+        5.57
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_006.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 7 Mushroom_007",
+      "translate": [
+        -4.94,
+        1.728,
+        -1.49
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        132.7
+      ],
+      "scale": [
+        5.46,
+        5.46,
+        5.46
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_007.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 8 Mushroom_008",
+      "translate": [
+        5.78,
+        3.072,
+        -13.51
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        30.9
+      ],
+      "scale": [
+        8.14,
+        8.14,
+        8.14
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_008.obj",
+          "ambient": [
+            0.42,
+            0.405,
+            0.37
+          ],
+          "diffuse": [
+            0.84,
+            0.81,
+            0.74
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 9 Mushroom_009",
+      "translate": [
+        7.84,
+        2.474,
+        -6.05
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        161.1
+      ],
+      "scale": [
+        6.95,
+        6.95,
+        6.95
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_009.obj",
+          "ambient": [
+            0.16,
+            0.135,
+            0.11
+          ],
+          "diffuse": [
+            0.32,
+            0.27,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 10 Mushroom_001",
+      "translate": [
+        -11.45,
+        2.142,
+        -17.18
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        116.4
+      ],
+      "scale": [
+        6.28,
+        6.28,
+        6.28
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_001.obj",
+          "ambient": [
+            0.275,
+            0.19,
+            0.11
+          ],
+          "diffuse": [
+            0.55,
+            0.38,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 11 Mushroom_002",
+      "translate": [
+        -16.6,
+        0.827,
+        -14.56
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        206.2
+      ],
+      "scale": [
+        6.2,
+        6.2,
+        6.2
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_002.obj",
+          "ambient": [
+            0.2,
+            0.125,
+            0.06
+          ],
+          "diffuse": [
+            0.4,
+            0.25,
+            0.12
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 12 Mushroom_003",
+      "translate": [
+        -6.09,
+        2.821,
+        -12.02
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        103.9
+      ],
+      "scale": [
+        7.64,
+        7.64,
+        7.64
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_003.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 13 Mushroom_004",
+      "translate": [
+        9.99,
+        2.305,
+        -7.18
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        93.0
+      ],
+      "scale": [
+        6.61,
+        6.61,
+        6.61
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_004.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 14 Mushroom_005",
+      "translate": [
+        10.22,
+        2.107,
+        -2.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        298.3
+      ],
+      "scale": [
+        6.21,
+        6.21,
+        6.21
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_005.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 15 Mushroom_006",
+      "translate": [
+        1.64,
+        1.238,
+        2.81
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        213.4
+      ],
+      "scale": [
+        4.48,
+        4.48,
+        4.48
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_006.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 16 Mushroom_007",
+      "translate": [
+        -11.98,
+        1.709,
+        4.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        20.1
+      ],
+      "scale": [
+        5.42,
+        5.42,
+        5.42
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_007.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 17 Mushroom_008",
+      "translate": [
+        -17.16,
+        2.916,
+        -0.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        247.4
+      ],
+      "scale": [
+        7.83,
+        7.83,
+        7.83
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_008.obj",
+          "ambient": [
+            0.42,
+            0.405,
+            0.37
+          ],
+          "diffuse": [
+            0.84,
+            0.81,
+            0.74
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 18 Mushroom_009",
+      "translate": [
+        10.98,
+        2.974,
+        3.62
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        193.9
+      ],
+      "scale": [
+        7.95,
+        7.95,
+        7.95
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_009.obj",
+          "ambient": [
+            0.16,
+            0.135,
+            0.11
+          ],
+          "diffuse": [
+            0.32,
+            0.27,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 19 Mushroom_001",
+      "translate": [
+        16.22,
+        2.434,
+        -16.17
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        37.3
+      ],
+      "scale": [
+        6.87,
+        6.87,
+        6.87
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_001.obj",
+          "ambient": [
+            0.275,
+            0.19,
+            0.11
+          ],
+          "diffuse": [
+            0.55,
+            0.38,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 20 Mushroom_002",
+      "translate": [
+        -11.89,
+        1.081,
+        -7.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        292.6
+      ],
+      "scale": [
+        7.06,
+        7.06,
+        7.06
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_002.obj",
+          "ambient": [
+            0.2,
+            0.125,
+            0.06
+          ],
+          "diffuse": [
+            0.4,
+            0.25,
+            0.12
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 21 Mushroom_003",
+      "translate": [
+        -2.82,
+        2.253,
+        2.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        160.1
+      ],
+      "scale": [
+        6.51,
+        6.51,
+        6.51
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_003.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 22 Mushroom_004",
+      "translate": [
+        11.87,
+        2.693,
+        -4.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        85.8
+      ],
+      "scale": [
+        7.39,
+        7.39,
+        7.39
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_004.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 23 Mushroom_005",
+      "translate": [
+        1.8,
+        2.557,
+        0.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        39.0
+      ],
+      "scale": [
+        7.11,
+        7.11,
+        7.11
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_005.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 24 Mushroom_006",
+      "translate": [
+        2.23,
+        1.079,
+        -7.37
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        84.6
+      ],
+      "scale": [
+        4.16,
+        4.16,
+        4.16
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_006.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 25 Mushroom_007",
+      "translate": [
+        6.52,
+        1.153,
+        -17.32
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        161.8
+      ],
+      "scale": [
+        4.31,
+        4.31,
+        4.31
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_007.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 26 Mushroom_008",
+      "translate": [
+        0.94,
+        3.056,
+        -13.96
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        323.6
+      ],
+      "scale": [
+        8.11,
+        8.11,
+        8.11
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_008.obj",
+          "ambient": [
+            0.42,
+            0.405,
+            0.37
+          ],
+          "diffuse": [
+            0.84,
+            0.81,
+            0.74
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 27 Mushroom_009",
+      "translate": [
+        13.56,
+        2.086,
+        1.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        179.2
+      ],
+      "scale": [
+        6.17,
+        6.17,
+        6.17
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_009.obj",
+          "ambient": [
+            0.16,
+            0.135,
+            0.11
+          ],
+          "diffuse": [
+            0.32,
+            0.27,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 28 Mushroom_001",
+      "translate": [
+        16.55,
+        1.802,
+        -12.79
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        139.5
+      ],
+      "scale": [
+        5.6,
+        5.6,
+        5.6
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_001.obj",
+          "ambient": [
+            0.275,
+            0.19,
+            0.11
+          ],
+          "diffuse": [
+            0.55,
+            0.38,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 29 Mushroom_002",
+      "translate": [
+        0.09,
+        1.272,
+        -19.02
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        166.6
+      ],
+      "scale": [
+        7.7,
+        7.7,
+        7.7
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_002.obj",
+          "ambient": [
+            0.2,
+            0.125,
+            0.06
+          ],
+          "diffuse": [
+            0.4,
+            0.25,
+            0.12
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 30 Mushroom_003",
+      "translate": [
+        2.38,
+        2.121,
+        -10.06
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        309.0
+      ],
+      "scale": [
+        6.24,
+        6.24,
+        6.24
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_003.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 31 Mushroom_004",
+      "translate": [
+        12.63,
+        2.259,
+        -15.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        353.7
+      ],
+      "scale": [
+        6.52,
+        6.52,
+        6.52
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_004.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 32 Mushroom_005",
+      "translate": [
+        -4.96,
+        2.276,
+        -18.04
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        301.5
+      ],
+      "scale": [
+        6.55,
+        6.55,
+        6.55
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_005.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 33 Mushroom_006",
+      "translate": [
+        -7.45,
+        1.679,
+        -19.89
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        329.5
+      ],
+      "scale": [
+        5.36,
+        5.36,
+        5.36
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_006.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 34 Mushroom_007",
+      "translate": [
+        -11.43,
+        1.684,
+        -21.48
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        220.0
+      ],
+      "scale": [
+        5.37,
+        5.37,
+        5.37
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_007.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 35 Mushroom_008",
+      "translate": [
+        8.35,
+        2.639,
+        -9.34
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        255.3
+      ],
+      "scale": [
+        7.28,
+        7.28,
+        7.28
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_008.obj",
+          "ambient": [
+            0.42,
+            0.405,
+            0.37
+          ],
+          "diffuse": [
+            0.84,
+            0.81,
+            0.74
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 36 Mushroom_009",
+      "translate": [
+        9.75,
+        2.57,
+        0.18
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        217.0
+      ],
+      "scale": [
+        7.14,
+        7.14,
+        7.14
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_009.obj",
+          "ambient": [
+            0.16,
+            0.135,
+            0.11
+          ],
+          "diffuse": [
+            0.32,
+            0.27,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 37 Mushroom_001",
+      "translate": [
+        -6.6,
+        1.927,
+        -5.27
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        192.0
+      ],
+      "scale": [
+        5.85,
+        5.85,
+        5.85
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_001.obj",
+          "ambient": [
+            0.275,
+            0.19,
+            0.11
+          ],
+          "diffuse": [
+            0.55,
+            0.38,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 38 Mushroom_002",
+      "translate": [
+        -13.35,
+        1.348,
+        -11.74
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        278.6
+      ],
+      "scale": [
+        7.96,
+        7.96,
+        7.96
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_002.obj",
+          "ambient": [
+            0.2,
+            0.125,
+            0.06
+          ],
+          "diffuse": [
+            0.4,
+            0.25,
+            0.12
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 39 Mushroom_003",
+      "translate": [
+        -3.35,
+        2.211,
+        -20.42
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        113.6
+      ],
+      "scale": [
+        6.42,
+        6.42,
+        6.42
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_003.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 40 Mushroom_004",
+      "translate": [
+        -9.15,
+        2.414,
+        -13.49
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        241.5
+      ],
+      "scale": [
+        6.83,
+        6.83,
+        6.83
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_004.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 41 Mushroom_005",
+      "translate": [
+        -11.77,
+        2.445,
+        0.19
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        207.2
+      ],
+      "scale": [
+        6.89,
+        6.89,
+        6.89
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_005.obj",
+          "ambient": [
+            0.223,
+            0.112,
+            0.073
+          ],
+          "diffuse": [
+            0.446,
+            0.224,
+            0.146
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 42 Mushroom_006",
+      "translate": [
+        12.25,
+        1.063,
+        -11.43
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        137.7
+      ],
+      "scale": [
+        4.13,
+        4.13,
+        4.13
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_006.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 43 Mushroom_007",
+      "translate": [
+        -15.71,
+        1.452,
+        -6.12
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        185.2
+      ],
+      "scale": [
+        4.9,
+        4.9,
+        4.9
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_007.obj",
+          "ambient": [
+            0.411,
+            0.028,
+            0.007
+          ],
+          "diffuse": [
+            0.823,
+            0.056,
+            0.015
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 44 Mushroom_008",
+      "translate": [
+        -7.37,
+        3.291,
+        4.0
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        8.0
+      ],
+      "scale": [
+        8.58,
+        8.58,
+        8.58
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_008.obj",
+          "ambient": [
+            0.42,
+            0.405,
+            0.37
+          ],
+          "diffuse": [
+            0.84,
+            0.81,
+            0.74
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom 45 Mushroom_009",
+      "translate": [
+        6.81,
+        2.153,
+        3.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        240.1
+      ],
+      "scale": [
+        6.31,
+        6.31,
+        6.31
+      ],
+      "primitives": [
+        {
+          "type": "mesh",
+          "meshFile": "final/meshes/Mushroom_009.obj",
+          "ambient": [
+            0.16,
+            0.135,
+            0.11
+          ],
+          "diffuse": [
+            0.32,
+            0.27,
+            0.22
+          ],
+          "specular": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "shininess": 8,
+          "emitter": true
+        }
+      ]
+    },
+    {
+      "name": "bush1",
+      "translate": [
+        -15.5,
+        -1.0,
+        6.39
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        39.9
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush2",
+      "translate": [
+        13.09,
+        -1.0,
+        -21.38
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        286.3
+      ],
+      "scale": [
+        0.63,
+        0.63,
+        0.63
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush3",
+      "translate": [
+        8.8,
+        -1.0,
+        7.59
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        184.2
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush4",
+      "translate": [
+        -9.12,
+        -1.0,
+        -5.1
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        232.8
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush5",
+      "translate": [
+        15.02,
+        -1.0,
+        -17.48
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        263.4
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush6",
+      "translate": [
+        -17.17,
+        -1.0,
+        3.07
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        78.2
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush7",
+      "translate": [
+        -17.55,
+        -1.0,
+        -2.13
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        351.3
+      ],
+      "scale": [
+        0.66,
+        0.66,
+        0.66
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush8",
+      "translate": [
+        -20.0,
+        -1.0,
+        2.71
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        204.9
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush9",
+      "translate": [
+        2.88,
+        -1.0,
+        2.33
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        50.2
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush10",
+      "translate": [
+        0.5,
+        -1.0,
+        5.83
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        307.2
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush11",
+      "translate": [
+        -16.73,
+        -1.0,
+        -13.24
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        220.3
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush12",
+      "translate": [
+        13.29,
+        -1.0,
+        -17.14
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        286.4
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush13",
+      "translate": [
+        -14.28,
+        -1.0,
+        -19.39
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        351.2
+      ],
+      "scale": [
+        0.83,
+        0.83,
+        0.83
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush14",
+      "translate": [
+        4.55,
+        -1.0,
+        -9.88
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        291.4
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush15",
+      "translate": [
+        0.89,
+        -1.0,
+        -6.29
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        335.6
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush16",
+      "translate": [
+        4.01,
+        -1.0,
+        3.16
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        342.7
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush17",
+      "translate": [
+        16.61,
+        -1.0,
+        -19.79
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        128.8
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush18",
+      "translate": [
+        10.73,
+        -1.0,
+        -20.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        133.1
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush19",
+      "translate": [
+        15.41,
+        -1.0,
+        -8.84
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        198.1
+      ],
+      "scale": [
+        0.66,
+        0.66,
+        0.66
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush20",
+      "translate": [
+        -10.11,
+        -1.0,
+        -22.73
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        356.7
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush21",
+      "translate": [
+        2.47,
+        -1.0,
+        -2.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        160.8
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush22",
+      "translate": [
+        -17.87,
+        -1.0,
+        6.61
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        265.8
+      ],
+      "scale": [
+        0.71,
+        0.71,
+        0.71
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush23",
+      "translate": [
+        -1.43,
+        -1.0,
+        1.71
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        33.3
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "bush24",
+      "translate": [
+        -3.85,
+        -1.0,
+        -2.01
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        263.8
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "bush"
+        }
+      ]
+    },
+    {
+      "name": "frond25",
+      "translate": [
+        -13.03,
+        -1.0,
+        5.04
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        8.5
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond26",
+      "translate": [
+        5.05,
+        -1.0,
+        7.8
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        228.1
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond27",
+      "translate": [
+        17.0,
+        -1.0,
+        -19.25
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        190.7
+      ],
+      "scale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond28",
+      "translate": [
+        0.91,
+        -1.0,
+        7.44
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        223.7
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond29",
+      "translate": [
+        4.85,
+        -1.0,
+        7.2
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        266.2
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond30",
+      "translate": [
+        4.01,
+        -1.0,
+        -10.72
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        55.3
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond31",
+      "translate": [
+        -19.56,
+        -1.0,
+        -12.91
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        29.2
+      ],
+      "scale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond32",
+      "translate": [
+        -0.58,
+        -1.0,
+        -12.42
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        281.0
+      ],
+      "scale": [
+        1.07,
+        1.07,
+        1.07
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond33",
+      "translate": [
+        19.4,
+        -1.0,
+        -9.98
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        88.5
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond34",
+      "translate": [
+        -16.25,
+        -1.0,
+        -3.31
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        92.2
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond35",
+      "translate": [
+        17.07,
+        -1.0,
+        8.11
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        353.3
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond36",
+      "translate": [
+        19.33,
+        -1.0,
+        -19.11
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        268.5
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond37",
+      "translate": [
+        3.52,
+        -1.0,
+        4.05
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        135.1
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond38",
+      "translate": [
+        -7.41,
+        -1.0,
+        2.12
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        22.2
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond39",
+      "translate": [
+        -15.38,
+        -1.0,
+        -20.17
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        311.7
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond40",
+      "translate": [
+        -5.79,
+        -1.0,
+        -20.66
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        119.8
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond41",
+      "translate": [
+        10.49,
+        -1.0,
+        5.74
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        101.6
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond42",
+      "translate": [
+        0.18,
+        -1.0,
+        1.49
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        262.9
+      ],
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond43",
+      "translate": [
+        13.72,
+        -1.0,
+        3.21
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        230.6
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "frond44",
+      "translate": [
+        -18.25,
+        -1.0,
+        -8.24
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        328.9
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "frond"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral45",
+      "translate": [
+        13.93,
+        -1.0,
+        -9.5
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        318.8
+      ],
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral46",
+      "translate": [
+        15.12,
+        -1.0,
+        -4.97
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        356.4
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral47",
+      "translate": [
+        3.49,
+        -1.0,
+        1.04
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        92.1
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral48",
+      "translate": [
+        -11.78,
+        -1.0,
+        -11.23
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        146.4
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral49",
+      "translate": [
+        18.5,
+        -1.0,
+        4.57
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        299.4
+      ],
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral50",
+      "translate": [
+        -8.24,
+        -1.0,
+        -17.36
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        63.6
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral51",
+      "translate": [
+        -12.3,
+        -1.0,
+        6.09
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        194.5
+      ],
+      "scale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral52",
+      "translate": [
+        -5.14,
+        -1.0,
+        0.34
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        148.1
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral53",
+      "translate": [
+        -6.96,
+        -1.0,
+        -8.02
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        28.8
+      ],
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral54",
+      "translate": [
+        14.64,
+        -1.0,
+        -15.09
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        47.9
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral55",
+      "translate": [
+        -16.25,
+        -1.0,
+        -17.61
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        89.2
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "fanCoral56",
+      "translate": [
+        -14.42,
+        -1.0,
+        -21.15
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        190.2
+      ],
+      "scale": [
+        1.23,
+        1.23,
+        1.23
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "fanCoral"
+        }
+      ]
+    },
+    {
+      "name": "tree57",
+      "translate": [
+        -0.14,
+        -1.0,
+        -7.23
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        16.5
+      ],
+      "scale": [
+        1.49,
+        1.49,
+        1.49
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree58",
+      "translate": [
+        -18.19,
+        -1.0,
+        -2.02
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        182.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree59",
+      "translate": [
+        5.0,
+        -1.0,
+        4.03
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        144.7
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree60",
+      "translate": [
+        10.16,
+        -1.0,
+        7.58
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        239.8
+      ],
+      "scale": [
+        1.33,
+        1.33,
+        1.33
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree61",
+      "translate": [
+        13.41,
+        -1.0,
+        3.84
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        175.4
+      ],
+      "scale": [
+        1.49,
+        1.49,
+        1.49
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree62",
+      "translate": [
+        -16.49,
+        -1.0,
+        2.22
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        252.3
+      ],
+      "scale": [
+        1.51,
+        1.51,
+        1.51
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree63",
+      "translate": [
+        -7.41,
+        -1.0,
+        8.17
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        112.5
+      ],
+      "scale": [
+        1.37,
+        1.37,
+        1.37
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree64",
+      "translate": [
+        11.44,
+        -1.0,
+        -16.6
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        325.9
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree65",
+      "translate": [
+        -17.79,
+        -1.0,
+        4.7
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        205.9
+      ],
+      "scale": [
+        1.24,
+        1.24,
+        1.24
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree66",
+      "translate": [
+        7.64,
+        -1.0,
+        5.79
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        33.5
+      ],
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree67",
+      "translate": [
+        0.49,
+        -1.0,
+        -16.6
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        39.7
+      ],
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    },
+    {
+      "name": "tree68",
+      "translate": [
+        -16.4,
+        -1.0,
+        -5.27
+      ],
+      "rotate": [
+        0,
+        1,
+        0,
+        96.0
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ],
+      "primitives": [
+        {
+          "type": "lsystem",
+          "lsystem": "tree"
+        }
+      ]
+    }
+  ]
+}
