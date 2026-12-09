@@ -57,8 +57,8 @@ void ParticleGenerator::update(float dt, int newParticles, float life) {
         p.life -= dt; // reduce life
         if (p.life > 0.0f)
         {	// particle is alive, thus update
-            p.position -= p.velocity * dt;
-            p.color.a -= dt * 2.5f;
+            p.position += p.velocity * dt;
+            p.color.a -= dt * 2.5f / 3.f;
         }
     }
 }
@@ -66,7 +66,7 @@ void ParticleGenerator::update(float dt, int newParticles, float life) {
 void ParticleGenerator::paint(GLuint shader) const {
     glUseProgram(shader);
 
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);   // normal alpha blend so the color does not add onto what is behind
     GLint offsetLoc = glGetUniformLocation(shader, "offset");
     GLint colorLoc  = glGetUniformLocation(shader, "color");
     glUniform1f(glGetUniformLocation(shader, "size"), 0.08f);
@@ -130,12 +130,10 @@ void ParticleGenerator::respawnParticle(Particle &p, float life) {
     glm::vec3 worldNormal = glm::normalize(e.normalMatrix * localNormal);
     // generated with Claude (end)
 
-    float rColor = randRange(0.5f, 1.0f);
-
     p.position = worldPoint + worldNormal * 0.02f;     // just outside the surface
-    p.color = glm::vec4(0.94f, 0.88f, 0.19f, 1.0f) * (0.6f + 0.4f * rColor);  // dandelion yellow
+    p.color = glm::vec4(0.94f, 0.88f, 0.19f, 1.0f);   // dandelion yellow (same for every particle)
     p.color.a = 1.0f;
-    p.life = life * randRange(0.7f, 1.0f);
+    p.life = 3.f * life * randRange(0.7f, 1.0f);   // 3x longer
 
     // generated with Claude (start)
     p.velocity = worldNormal * randRange(0.2f, 0.5f)   // push away from the surface

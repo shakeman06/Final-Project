@@ -193,7 +193,7 @@ void Realtime::paintGL() {
     // blending shaders
     // generated with Claude (start)
     glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);   // normal alpha blend so the color does not add onto what is behind
     glDepthMask(GL_FALSE);
     // generated with Claude (end)
 

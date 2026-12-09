@@ -13,7 +13,7 @@ out vec4 particleColor;
 
 void main()
 {
-    float scale = 0.08f;
+    float scale = 0.2f;
     particleColor = color;
 
     // generated with Claude (start)
