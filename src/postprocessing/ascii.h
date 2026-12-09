@@ -14,6 +14,7 @@ public:
 
 private:
     GLuint m_ascii_atlas;
+    GLuint m_edge_atlas;
     GLuint m_ascii_shader;
     float m_cellSize;
 };

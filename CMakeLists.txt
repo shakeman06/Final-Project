@@ -78,9 +78,6 @@ add_executable(${PROJECT_NAME}
     src/lsystem/lsystempreset.h src/lsystem/lsystempreset.cpp
     src/lsystem/lsystems.h src/lsystem/lsystems.cpp
     src/lsystem/plantrenderer.h src/lsystem/plantrenderer.cpp
-
-
-
 )
 
 # Lets the app find scenefiles/ no matter which directory it's launched from
@@ -90,11 +87,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE PROJECT_ROOT="${CMAKE_SOURCE_
 add_subdirectory(glm)
 
 # GLEW: this creates its library and allows you to `#include "GL/glew.h"`
-add_library(StaticGLEW STATIC glew/src/glew.c
-
-
-
-)
+add_library(StaticGLEW STATIC glew/src/glew.c)
 include_directories(${PROJECT_NAME} PRIVATE glew/include)
 
 # Specifies libraries to be linked (Qt components, glew, etc)
@@ -120,11 +113,14 @@ qt6_add_resources(${PROJECT_NAME} "Resources"
         resources/shaders/passthrough.frag
         resources/shaders/texture.vert
         resources/shaders/ascii.frag
+        resources/shaders/dog.frag
+        resources/shaders/sobel.frag
         resources/shaders/brightpass.frag
         resources/shaders/blur.frag
         resources/shaders/bloomcombine.frag
         resources/shaders/tonemap.frag
         resources/images/ascii_atlas.png
+        resources/images/edge_atlas.png
 )
 
 # GLEW: this provides support for Windows (including 64-bit)

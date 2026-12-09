@@ -12,6 +12,8 @@ void PostProcessing::initialize(int width, int height, GLuint defaultFBO)
     m_ascii.initialize();
     m_bloom.initialize(width, height);
     m_tonemap_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/tonemap.frag");
+    m_dog_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/dog.frag");
+    m_sobel_shader = ShaderLoader::createShaderProgram(":/resources/shaders/texture.vert", ":/resources/shaders/sobel.frag");
 
     m_effects.push_back({"Bloom", 0, false});
     m_effects.push_back({"Tone Mapping", m_tonemap_shader, false});
@@ -144,6 +146,23 @@ GLuint PostProcessing::applyPingPong(GLuint texture){
             continue;
         }
 
+        // DoG edge mask, then Sobel edge direction, right before ASCII
+        if (effect.name == "ASCII") {
+            glDisable(GL_BLEND);
+            for (GLuint edgeShader : {m_dog_shader, m_sobel_shader}) {
+                if(writeToB){
+                    glBindFramebuffer(GL_FRAMEBUFFER, m_fbo_b);
+                    paintTexture(texture, edgeShader);
+                    texture = m_fbo_b_texture;
+                } else {
+                    glBindFramebuffer(GL_FRAMEBUFFER, m_fbo_a);
+                    paintTexture(texture, edgeShader);
+                    texture = m_fbo_a_texture;
+                }
+                writeToB = !writeToB;
+            }
+        }
+
         if(writeToB){
             glBindFramebuffer(GL_FRAMEBUFFER, m_fbo_b);
             paintTexture(texture, effect.shader);
@@ -186,6 +205,8 @@ void PostProcessing::finish(){
     m_ascii.finish();
     m_bloom.finish();
     glDeleteProgram(m_tonemap_shader);
+    glDeleteProgram(m_dog_shader);
+    glDeleteProgram(m_sobel_shader);
 
     glDeleteProgram(m_passthrough_shader);
     glDeleteVertexArrays(1, &m_fullscreen_vao);

@@ -10,9 +10,11 @@ void ASCII::initialize(){
 
     // Prepare filepath
     QString atlas_filepath = QString(":/resources/images/ascii_atlas.png");
+    QString edge_fileapth = QString(":/resources/images/edge_atlas.png");
 
     // Obtain image from filepath
     QImage atlas_image = QImage(atlas_filepath);
+    QImage edge_image = QImage(edge_fileapth);
 
     // Set cell size for upsampling
     m_cellSize = 8.f;
@@ -36,6 +38,25 @@ void ASCII::initialize(){
     GLint asciiLoc = glGetUniformLocation(m_ascii_shader, "asciiAtlas");
     glUniform1i(asciiLoc, 1);
     glUseProgram(0);
+
+    edge_image = edge_image.convertToFormat(QImage::Format_RGBA8888).mirrored();
+
+    glGenTextures(1, &m_edge_atlas);
+
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, m_edge_atlas);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, edge_image.width(), edge_image.height(), 0, GL_RGBA, GL_UNSIGNED_BYTE, edge_image.bits());
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glActiveTexture(GL_TEXTURE0);
+
+    glUseProgram(m_ascii_shader);
+    GLint edgeLoc = glGetUniformLocation(m_ascii_shader, "edgeAtlas");
+    glUniform1i(edgeLoc, 2);
+    glUseProgram(0);
 }
 
 void ASCII::bind(int width, int height){
@@ -49,9 +70,15 @@ void ASCII::bind(int width, int height){
 
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, m_ascii_atlas);
+    glActiveTexture(GL_TEXTURE2);
+    glBindTexture(GL_TEXTURE_2D, m_edge_atlas);
+
+    glActiveTexture(GL_TEXTURE0);
 }
 
 void ASCII::unbind(){
+    glActiveTexture(GL_TEXTURE2);
+    glBindTexture(GL_TEXTURE_2D, 0);
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, 0);
     glActiveTexture(GL_TEXTURE0);
@@ -60,6 +87,8 @@ void ASCII::unbind(){
 void ASCII::finish(){
     glDeleteProgram(m_ascii_shader);
     glDeleteTextures(1, &m_ascii_atlas);
+    glDeleteTextures(1, &m_edge_atlas);
+
 }
 
 GLuint ASCII::getShader() const {

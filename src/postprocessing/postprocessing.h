@@ -46,6 +46,8 @@ private:
 
     GLuint m_passthrough_shader;
     GLuint m_tonemap_shader;
+    GLuint m_dog_shader;
+    GLuint m_sobel_shader;
     Bloom m_bloom;
 
     GLuint m_fullscreen_vbo;
