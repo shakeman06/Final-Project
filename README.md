@@ -39,14 +39,6 @@
 | ASCII Contrast | 0.2 to 1.5 | Brightness curve before picking a character (lower is brighter and denser). |
 | ASCII Max Glyph | 1 to 9 | Highest character in the 10 glyph set the filter may use (9 is the densest). |
 
-## Only in settings.h
-
-| Setting | Range | What it does |
-|---|---|---|
-| `density` | any, keep `density * 60 * life` at 5000 or less | New spore particles spawned per frame. |
-| `life` | any, seconds | How long each particle lives. |
-| `iterations` | 1 to 8 | How many times the L-system rewrites itself (higher is bigger and denser plants). |
-
 ## References
 - [Video reference](https://www.youtube.com/watch?v=gg40RWiaHRY)
 - [LearnOpenGL: Instancing](https://learnopengl.com/Advanced-OpenGL/Instancing)
